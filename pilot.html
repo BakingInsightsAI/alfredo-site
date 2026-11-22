@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://bakinginsightsai.com/pilot.html">
 <meta property="og:image" content="https://bakinginsightsai.com/assets/hero-restaurant-1280.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#191715">
+<meta name="theme-color" content="#090B12">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" href="fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/brewery-960.webp" type="image/webp"
       imagesrcset="assets/brewery-480.webp 480w, assets/brewery-640.webp 640w, assets/brewery-960.webp 960w"
       imagesizes="(max-width: 900px) 100vw, 32vw" fetchpriority="high">
 
 <link rel="stylesheet" href="alfredo.css">
 <link rel="stylesheet" href="glossy.css">
+<link rel="stylesheet" href="ember.css">
 <script>document.documentElement.className += ' js';</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -32,7 +33,7 @@
   "alternateName": "BakingInsightsAI",
   "description": "Alfredo by BakingInsightsAI is software for restaurants, bars, breweries, cafes and bakeries that reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked.",
   "url": "https://bakinginsightsai.com/",
-  "logo": "https://bakinginsightsai.com/alfredo_logo_cream.svg",
+  "logo": "https://bakinginsightsai.com/alfredo_logo_ember.svg",
   "email": "contact@bakinginsightsai.com",
   "contactPoint": [
     {
@@ -54,7 +55,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="wordmark" href="index.html">
-      <img src="alfredo_logo_cream.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
+      <img src="alfredo_logo_ember.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <ul>
@@ -118,6 +119,61 @@
     <p class="body who-for">Restaurants, bars, cafes, bakeries, food trucks: if you ring sales through a POS, get in touch and we will tell you honestly where the fit stands today.</p>
   </div>
 </section>
+<section class="section places-band">
+  <div class="wrap">
+    <div class="places-head reveal">
+      <p class="eyebrow">Built for hospitality</p>
+      <h2 class="h3">Different places. The same ambition to do better.</h2>
+    </div>
+    <div class="places">
+      <figure class="place">
+        <div class="place-img">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
+                    srcset="assets/restaurant-kitchen-320.webp 320w, assets/restaurant-kitchen-480.webp 480w, assets/restaurant-kitchen-640.webp 640w">
+            <img src="assets/restaurant-kitchen-480.jpg" alt="A cook finishing a dish on a kitchen pass."
+                 width="480" height="640" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>Restaurants</figcaption>
+      </figure>
+      <figure class="place">
+        <div class="place-img">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
+                    srcset="assets/bar-320.webp 320w, assets/bar-480.webp 480w, assets/bar-640.webp 640w">
+            <img src="assets/bar-480.jpg" alt="A bar at night, a drink on the counter and bottles lit behind it."
+                 width="480" height="640" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>Bars</figcaption>
+      </figure>
+      <figure class="place">
+        <div class="place-img">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
+                    srcset="assets/brewery-320.webp 320w, assets/brewery-480.webp 480w, assets/brewery-640.webp 640w">
+            <img src="assets/brewery-480.jpg" alt="A brewer holding a glass of beer up to the light beside the tanks."
+                 width="480" height="640" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>Breweries</figcaption>
+      </figure>
+      <figure class="place">
+        <div class="place-img">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
+                    srcset="assets/bakery-320.webp 320w, assets/bakery-480.webp 480w, assets/bakery-640.webp 640w">
+            <img src="assets/bakery-480.jpg" alt="A baker shaping dough on a floured bench beside racks of bread."
+                 width="480" height="640" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>Cafes and bakeries</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="section paper-light" id="pilot">
   <div class="wrap form-layout">
     <aside class="form-aside">
@@ -172,7 +228,7 @@
           </select>
           <span class="field-error" id="posError" hidden
                 data-missing="Please pick the system you run." data-invalid="Please pick the system you run."></span>
-          <span class="field-hint">We connect Toast and Clover today. Choose anything else and we will tell you honestly whether yours is ready yet.</span>
+          <span class="field-hint">Choose your system. We will confirm your setup on the demo call.</span>
         </p>
         <fieldset class="field field-full pillset" aria-describedby="locationsError">
           <legend>Locations</legend>
@@ -213,7 +269,7 @@
     <div class="footer-top">
       <div>
         <a class="wordmark" href="index.html">
-          <img src="alfredo_logo_cream.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
+          <img src="alfredo_logo_ember.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
         </a>
       </div>
       <nav aria-label="Footer">

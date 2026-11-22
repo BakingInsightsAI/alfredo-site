@@ -1,233 +1,323 @@
 {% extends "base.html" %}
 
-{#- The hero photograph is the one image a reader waits for, so it is
-    preloaded at the size the layout will actually ask for. #}
-{% block preload %}
-<link rel="preload" as="image" href="assets/hero-restaurant-1280.webp" type="image/webp"
-      imagesrcset="assets/hero-restaurant-640.webp 640w, assets/hero-restaurant-960.webp 960w, assets/hero-restaurant-1280.webp 1280w, assets/hero-restaurant-1672.webp 1672w"
-      imagesizes="100vw" fetchpriority="high">
-{% endblock %}
+{#- The photograph in the band is the one image a reader waits for below the
+    fold; the hero is type and ember, so nothing above the fold is an image
+    at all and the first paint has nothing to wait for. #}
+{% block preload %}{% endblock %}
 
 {% block content %}
-{#- ======================================================== 01 the opening
-    The headline and the weekly board are one screen. The photograph runs
-    behind the headline and stops where the board begins, so the product is
-    the first thing a reader meets rather than the fourth. #}
 {%- set h = home.hero %}
-{%- set bd = home.board %}
-<section class="hero hero-short">
-  <div class="hero-photo">
-    <picture>
-      <source type="image/webp" sizes="100vw"
-              srcset="assets/hero-restaurant-640.webp 640w, assets/hero-restaurant-960.webp 960w, assets/hero-restaurant-1280.webp 1280w, assets/hero-restaurant-1672.webp 1672w">
-      <img src="assets/hero-restaurant-1280.jpg" alt="{{ h.alt }}"
-           width="1672" height="941" fetchpriority="high" decoding="async">
-    </picture>
+{%- set wk = home.week %}
+{%- set recs = product.weeklist.entries %}
+
+{#- ========================================================== 01 the hero
+    Ember behind the words, in one of the three places it is allowed. The
+    three discs are absolutely placed in their own layer and only ever move
+    by transform and opacity, so nothing they do can reach the layout. The
+    script adds is-glowing while the section is on screen, and takes it off
+    when it is not: nothing animates behind a reader who has scrolled past.
+
+    The order here is the order a phone needs, and it is the same order at
+    every width, so the hero is laid out once before anything paints. #}
+<section class="hero-surface" id="hero">
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i><i class="ember ember-c"></i>
   </div>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-inner">
+  <div class="wrap hero-layout">
     <div class="hero-copy">
-      <p class="eyebrow">{{ h.eyebrow }}</p>
-      <h1 class="display">{% for line in h.heading_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+      <a class="founding-pill" href="{{ h.pill_href }}">
+        <span class="spark" aria-hidden="true"></span>
+        {{ site.founding.label }} {{ site.founding_spots_open }} of 10 {{ site.founding.spots_tail }}
+      </a>
+      <h1 class="hero-heading">{{ h.heading }}
+        <span class="gradient-line">{{ h.heading_glow }}</span>
+      </h1>
       <p class="hero-sub">{{ h.sub }}</p>
-      <p class="hero-body">{{ h.body }}</p>
-      <div class="actions">
+      <p class="hero-who">{{ h.note }}</p>
+      <div class="hero-actions">
         <a class="btn" href="{{ h.cta_href }}">{{ h.cta }}</a>
         <a class="btn btn-ghost" href="{{ h.cta2_href }}">{{ h.cta2 }}</a>
       </div>
-      {#- The founding offer, on the first screen. The spot count is read
-          from site.yaml so this panel and the pricing offer cannot drift.
-          The link to pricing is the one place home points past the next
-          chapter. #}
-      <div class="offer-panel">
-        <p class="offer-panel-label">{{ h.offer_label }}</p>
-        <p class="offer-panel-body">{{ h.offer_body }} <b>{{ site.founding_spots_open }} of 10 spots open.</b></p>
-        <a class="textlink" href="{{ h.offer_href }}">{{ h.offer_link }}</a>
-      </div>
-      <p class="hero-note">{{ h.note }}</p>
     </div>
-  </div>
-  <p class="hero-chapter" aria-hidden="true">{{ h.chapter }}</p>
-</section>
-{#- The phone hero order, settled before anything paints.
 
-    This is parser blocking and sits directly after the hero markup, so it
-    runs while the rest of the document is still being parsed and the hero
-    is laid out once, in the right order. In the deferred bundle it ran
-    about 150ms after first contentful paint: with the entrance animation
-    on that was hidden, because the elements it moves had not faded in
-    yet, but with reduced motion, where that animation is off, the panel
-    jumped 256px and the body 283px in front of the reader. #}
-<script>
-(function () {
-  var hc = document.querySelector('.hero-copy');
-  if (!hc) return;
-  var body = hc.querySelector('.hero-body'),
-      actions = hc.querySelector('.actions'),
-      panel = hc.querySelector('.offer-panel'),
-      note = hc.querySelector('.hero-note');
-  if (!body || !actions || !panel || !note) return;
-  var mq = window.matchMedia('(max-width: 430px)');
-  function arrange() {
-    if (mq.matches) {
-      hc.insertBefore(panel, body);
-      hc.insertBefore(actions, body);
-    } else {
-      hc.insertBefore(body, actions);
-      hc.insertBefore(panel, note);
-    }
-  }
-  arrange();
-  if (mq.addEventListener) mq.addEventListener('change', arrange);
-  else if (mq.addListener) mq.addListener(arrange);
-})();
-</script>
-
-{#- ==================================================== 01b the weekly list
-    The board is the product. Five selectors in a wrapping grid so all five
-    are reachable at 320px without a horizontal scroller, and one detail
-    panel below them. The five records are read from product.weeklist, so
-    this page and What it does cannot drift apart: What it does explains
-    the shape of a suggestion and never names one. #}
-<section class="section board-section darkest" id="list">
-  <div class="wrap">
-    <p class="board-reality">{{ bd.reality }}</p>
-    <div class="board reveal">
-      <div class="board-head">
-        <div>
-          <p class="eyebrow">{{ bd.eyebrow }}</p>
-          <h2 class="board-title">{{ bd.heading }}<span class="board-sub">{{ bd.sub }}</span></h2>
+    {#- The product window. The four suggestions are weekly records read
+        from product.yaml, so the words here are the approved ones and this
+        page cannot drift from What it does. Choosing a row swaps the text
+        in the panel beside it; it never adds or removes an element, so the
+        window keeps its height and nothing below it moves. #}
+    <div class="hero-aside" id="week">
+      {#- The board is the product, so it is introduced before a reader meets
+          it rather than explained after. The line that used to sit under the
+          board, "Alfredo recommends. You decide.", is the last line here, so
+          it is read going in and appears once. #}
+      <div class="board-intro">
+        <p class="eyebrow">{{ wk.intro_label }}</p>
+        <p class="board-intro-body">{{ wk.intro_body }}</p>
+        <p class="board-intro-line">{{ wk.owner }}<strong>{{ wk.owner_em }}</strong></p>
+      </div>
+      <article class="app-window" aria-label="A week of suggestions, as an illustrative example">
+        <div class="app-top">
+          <h2>{{ wk.title }}</h2>
+          <span class="example-tag">{{ wk.label }}</span>
         </div>
-        <span class="tag-sample">{{ bd.label }}</span>
-      </div>
-
-      <p class="board-pick" id="boardPick">{{ bd.pick }}</p>
-      <div class="board-tabs" data-tabs aria-labelledby="boardPick">
-        {%- for r in product.weeklist.entries %}
-        <button class="board-tab" type="button" data-tab="rec-{{ loop.index0 }}">
-          <i aria-hidden="true">{{ "%02d"|format(loop.index) }}</i>
-          <span>{{ r.kind }}</span>
-        </button>
-        {%- endfor %}
-      </div>
-
-      {%- for r in product.weeklist.entries %}
-      <div class="board-panel" id="rec-{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
-        <h3 class="board-name">{{ r.name }}</h3>
-        <dl class="board-fields">
-          <div class="bf-wide"><dt>{{ bd.fields.why }}</dt><dd>{{ r.why }}</dd></div>
-          <div class="bf-chips">
-            <span class="bf-chip">{{ bd.fields.effort }} <b>{{ r.effort }}</b></span>
-            <span class="bf-chip">{{ bd.fields.risk }} <b>{{ r.risk }}</b></span>
+        <div class="week-script" hidden>
+          {%- for i in wk.entries %}
+          {%- set e = recs[i] %}
+          {%- set a = wk.answers[loop.index0] %}
+          <i data-kind="{{ e.kind }}" data-name="{{ e.name }}" data-why="{{ e.why }}"
+             data-effort="{{ e.effort }}" data-risk="{{ e.risk }}" data-how="{{ e.how }}"
+             data-verdict="{{ a.verdict }}" data-phase="{{ a.kind }}" data-body="{{ a.body }}"></i>
+          {%- endfor %}
+        </div>
+        <div class="app-inner">
+          <div class="week-list" role="group" aria-label="{{ wk.group_label }}">
+            {%- for i in wk.entries %}
+            {%- set e = recs[i] %}
+            <button class="week-row" type="button" data-index="{{ loop.index0 }}"
+                    aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                    style="--row-delay:{{ loop.index0 * 90 }}ms">
+              <span class="row-text">
+                <span class="category">{{ e.kind }}</span>
+                <span class="row-title">{{ e.name }}</span>
+              </span>
+              <span class="row-chevron" aria-hidden="true"></span>
+            </button>
+            {%- endfor %}
           </div>
-          <div><dt>{{ bd.fields.how }}</dt><dd>{{ r.how }}</dd></div>
-          <div><dt>{{ bd.fields.back }}</dt><dd>{{ r.back }}</dd></div>
-        </dl>
-      </div>
-      {%- endfor %}
 
-    </div>
-  </div>
-</section>
+          <div class="app-details">
+            {%- set first = recs[wk.entries[0]] %}
+            <p class="detail-overline" id="detailOverline">{{ wk.overline }} 01 / {{ first.kind }}</p>
+            <h3 class="detail-name" id="detailName">{{ first.name }}</h3>
+            <dl class="detail-grid">
+              <div class="detail detail-wide"><dt>{{ wk.fields.why }}</dt><dd id="detailWhy">{{ first.why }}</dd></div>
+              <div class="detail"><dt>{{ wk.fields.effort }}</dt><dd id="detailEffort">{{ first.effort }}</dd></div>
+              <div class="detail"><dt>{{ wk.fields.risk }}</dt><dd id="detailRisk">{{ first.risk }}</dd></div>
+              <div class="detail detail-wide"><dt>{{ wk.fields.how }}</dt><dd id="detailHow">{{ first.how }}</dd></div>
+            </dl>
+            <div class="detail-actions">
+              <button class="small-button primary" type="button" id="tryButton">{{ wk.try }}</button>
+              <button class="small-button secondary" type="button" id="dismissButton">{{ wk.skip }}</button>
+            </div>
 
-{#- =================================================== 01c ownership strip
-    The three stages the old walkthrough took a full screen to explain. The
-    brand line appears here once and nowhere else on this page. #}
-{%- set st = home.strip %}
-<section class="strip">
-  <div class="wrap strip-inner">
-    <p class="strip-claim">{{ st.statement }}<em>{{ st.statement_em }}</em></p>
-    <ol class="strip-steps">
-      {%- for s in st.steps %}
-      <li>{{ s }}</li>
-      {%- endfor %}
-    </ol>
-  </div>
-</section>
-
-{#- ========================================================== 02 the proof
-    A ledger, not three cards: three ruled rows across the whole measure,
-    with the verdict set oversized in serif on the left. #}
-{%- set p = home.proof %}
-<section class="section paper-light">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">{{ p.eyebrow }}</p>
-      <h2 class="h2">{{ p.heading }}</h2>
-      <p class="lead">{{ p.lede }}</p>
-    </div>
-    {#- disclosed once above the three rows rather than repeated on each #}
-    <p class="ledger-label"><span class="tag-sample">{{ p.label }}</span></p>
-    <div class="ledger">
-      {%- for r in p.rows %}
-      <div class="ledger-row">
-        <p class="ledger-state ledger-{{ r.kind }}">{{ r.state }}</p>
-        <p class="ledger-what">{{ r.what }}</p>
-        <p class="ledger-why">{{ r.why }}</p>
-      </div>
-      {%- endfor %}
-    </div>
-    <p class="proof-honest">{{ p.honest }}</p>
-  </div>
-</section>
-
-{#- ========================================================= 03 the places
-    One shallow band rather than two staggered rows of tall crops. #}
-{%- set pl = home.places %}
-<section class="section sand places-band">
-  <div class="wrap">
-    <div class="places-head reveal">
-      <p class="eyebrow">{{ pl.eyebrow }}</p>
-      <h2 class="h3">{{ pl.heading }}</h2>
-    </div>
-    <div class="places">
-      {%- for c in pl.cards %}
-      <figure class="place {{ c.cls }}">
-        <div class="place-img">
-          <picture>
-            <source type="image/webp" sizes="(max-width: 860px) 46vw, 24vw"
-                    srcset="assets/{{ c.stem }}-320.webp 320w, assets/{{ c.stem }}-480.webp 480w, assets/{{ c.stem }}-640.webp 640w">
-            <img src="assets/{{ c.stem }}-480.jpg" alt="{{ c.alt }}"
-                 width="480" height="640" loading="lazy" decoding="async">
-          </picture>
+            {#- The decision, one step at a time: a date the owner picks,
+                then Pending, then an illustrative answer. Nothing here
+                claims to be a real result and every panel says so. #}
+            <div class="decision-panel" id="decisionPanel" data-open="false"
+                 data-missing="{{ wk.date_missing }}" data-scheduled="{{ wk.scheduled }}"
+                 data-pending="{{ wk.pending }}" data-tail="{{ wk.tail }}">
+              <label class="decision-label" for="reviewDate">{{ wk.date_label }}</label>
+              <div class="date-row">
+                <input id="reviewDate" type="date" required>
+                <button class="small-button primary" type="button" id="setDateButton">{{ wk.date_set }}</button>
+              </div>
+              <p class="decision-hint">{{ wk.date_hint }}</p>
+              <div class="decision-feedback" id="decisionFeedback" data-show="false" aria-live="polite">
+                <p class="feedback-label" id="feedbackCopy">{{ wk.scheduled }}</p>
+                <span class="status-pill" id="decisionStatus" data-phase="pending">{{ wk.pending }}</span>
+              </div>
+              <button class="result-preview" type="button" id="previewResult" data-show="false">{{ wk.preview }}</button>
+              <p class="decision-result" id="decisionResult" data-show="false" role="status"></p>
+            </div>
+          </div>
         </div>
-        <figcaption>{{ c.label }}</figcaption>
-      </figure>
-      {%- endfor %}
+      </article>
     </div>
   </div>
 </section>
 
-{#- ============================================== 04 the proof and invite
-    The old trust band and the old closing scene, merged. The honesty rules
-    live in full on Why trust it; one line and the link ahead are enough
-    here. The chapter handoff is rendered by the shell after this. #}
-{%- set cl = home.close %}
-<section class="section invite darkest">
-  <div class="invite-photo" aria-hidden="true">
-    <picture>
-      <source type="image/webp" sizes="100vw"
-              srcset="assets/bar-640.webp 640w, assets/bar-960.webp 960w">
-      <img src="assets/bar-960.jpg" alt="" width="960" height="1200" loading="lazy" decoding="async">
-    </picture>
+{#- ==================================================== 02 the photograph
+    One picture, one slow swell, run once and only while it is on screen.
+    Setting hero_video in site.yaml swaps it for a muted loop, with this
+    same picture as the poster. #}
+{%- set ph = home.photo %}
+<section class="photo-band" id="hospitality">
+  {%- if site.hero_video %}
+  <video autoplay muted playsinline loop preload="metadata"
+         poster="assets/{{ ph.stem }}-960.jpg" src="{{ site.hero_video }}" aria-hidden="true"></video>
+  {%- else %}
+  <picture>
+    <source type="image/webp" sizes="100vw"
+            srcset="assets/{{ ph.stem }}-640.webp 640w, assets/{{ ph.stem }}-960.webp 960w">
+    <img src="assets/{{ ph.stem }}-960.jpg" alt="{{ ph.alt }}"
+         width="960" height="1200" loading="lazy" decoding="async">
+  </picture>
+  {%- endif %}
+  <div class="wrap photo-content">
+    <h2>{{ ph.heading }}</h2>
   </div>
-  <div class="invite-veil" aria-hidden="true"></div>
+</section>
+
+{#- =============================================== 03 what Alfredo notices #}
+<section class="wrap outcomes">
+  {%- for o in home.outcomes %}
+  <div class="outcome-row reveal">
+    <h3>{{ o.name }}</h3>
+    <p>{{ o.body }}</p>
+  </div>
+  {%- endfor %}
+</section>
+
+{#- ========================================================== 04 the film
+    The second half of the story. The board above ends at Try this; this is
+    what happens after it. Four steps, each one appearing and staying, so by
+    the end all four are on screen together.
+
+    Every step is laid out from the first paint and only ever changes in
+    opacity and transform, so the card is one size throughout and nothing
+    here can move the page. That is also why it reads correctly before it
+    plays, with no scripting at all, and for a reader who asked for less
+    motion: in each of those cases all four steps are simply visible. #}
+{%- set f = home.film %}
+<section class="film-section" id="film">
   <div class="wrap">
-    <div class="invite-inner">
-      <p class="eyebrow">{{ cl.eyebrow }}</p>
-      <h2 class="h2">{{ cl.heading }}</h2>
-      <p class="invite-sub">{{ cl.body }} <a class="textlink" href="{{ cl.link_href }}">{{ cl.link }}</a></p>
-      <ul class="invite-facts">
-        <li>{{ cl.proof }}</li>
-        <li>{{ cl.offer }}</li>
-      </ul>
-      <div class="actions">
-        <a class="btn" href="{{ cl.cta_href }}">{{ cl.cta }}</a>
-        <a class="nextlink nextlink-inline" href="{{ cl.next_href }}">
-          <span>Next</span>
-          <b>{{ cl.next_label }}</b>
-        </a>
+    <div class="section-intro reveal">
+      <p class="eyebrow">{{ f.eyebrow }}</p>
+      <h2>{{ f.heading }}</h2>
+      <p>{{ f.lede }}</p>
+    </div>
+    <article class="film-frame" id="filmFrame" data-playing="false" aria-label="{{ f.label }}: how Alfredo follows through">
+      <div class="film-topline">
+        <span>{{ f.topline }}</span>
+        <span>{{ f.label }}</span>
       </div>
+      <div class="film-area" id="filmArea">
+        <div class="film-script" hidden>
+          {%- for st in f.steps %}
+          <i data-at="{{ st.at }}"></i>
+          {%- endfor %}
+        </div>
+        <div class="film-stage" id="filmStage" data-scene="0">
+          <div class="film-origin">
+            <p class="eyebrow">{{ f.origin_label }}</p>
+            <p class="film-origin-name">{{ f.origin_name }}</p>
+          </div>
+          <ol class="film-steps">
+            {%- for st in f.steps %}
+            <li class="film-step">
+              <p class="film-step-label">{{ st.label }}</p>
+              <div class="film-step-panel">
+                {%- if st.get('title') %}
+                <p class="film-step-title">{{ st.title }}</p>
+                {%- endif %}
+                {%- if st.get('verdict') %}
+                <span class="ledger-verdict {{ st.kind }}">{{ st.verdict }}</span>
+                {%- endif %}
+                {%- if st.get('text') %}
+                <p class="film-step-text">{{ st.text }}</p>
+                {%- endif %}
+                {%- if st.get('fine') %}
+                <p class="film-step-fine">{{ st.fine }}</p>
+                {%- endif %}
+                {%- if st.get('row') %}
+                {#- the same markup and the same styles as a row of the track
+                    record further down the page, so an entry looks the same
+                    wherever a reader meets it #}
+                <div class="ledger-v9 film-ledger">
+                  <div class="ledger-row-v9">
+                    <span class="ledger-date">{{ st.row.date }}</span>
+                    <span class="ledger-action">{{ st.row.action }}</span>
+                    <span class="ledger-verdict {{ st.row.kind }}">{{ st.row.verdict }}</span>
+                  </div>
+                </div>
+                {%- endif %}
+              </div>
+            </li>
+            {%- endfor %}
+          </ol>
+        </div>
+      </div>
+      <div class="film-foot">
+        <div class="film-track" id="filmTrack" role="progressbar"
+             aria-label="{{ f.progress_label }}" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+          <div class="film-progress" id="filmProgress"></div>
+        </div>
+        <div class="film-controls">
+          <button type="button" id="filmPlay">{{ f.play }}</button>
+          <button type="button" id="filmPause">{{ f.pause }}</button>
+          <button type="button" id="filmReplay">{{ f.replay }}</button>
+          <span class="film-clock" id="filmClock">00:00 / 00:15</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{#- =================================================== 05 the track record #}
+{%- set rc = home.record %}
+<section class="record-section" id="record">
+  <div class="wrap">
+    <div class="record-heading reveal">
+      <h2>{{ rc.heading }}</h2>
+      <span class="illustrative">{{ rc.label }}</span>
+    </div>
+    <p class="record-intro">{{ rc.intro }}</p>
+    <div class="ledger-v9" id="ledger">
+      {%- for r in rc.rows %}
+      <div class="ledger-row-v9" style="--ledger-delay:{{ loop.index0 * 85 }}ms">
+        <span class="ledger-date">{{ r.date }}</span>
+        <span class="ledger-action">{{ r.action }}</span>
+        <span class="ledger-verdict {{ r.kind }}">{{ r.verdict }}</span>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="record-proof">{{ rc.proof }}</p>
+  </div>
+</section>
+
+{#- ================================================== 06 the pricing teaser
+    Sid approved this as the home page's one forward link to pricing. The
+    offer wording, the count and the dots all read from site.yaml, and the
+    three plans from the pricing data, so nothing here is typed twice. #}
+{%- set te = home.teaser %}
+{%- set pr = pages.pricing %}
+<section class="section pricing-teaser" id="pricing">
+  <div class="wrap">
+    <h2 class="h2 reveal">{{ te.heading }}</h2>
+    <div class="founding-block" id="foundingOffer">
+      <div class="ember-field" aria-hidden="true">
+        <i class="ember offer-orb-a"></i><i class="ember offer-orb-b"></i>
+      </div>
+      <div class="founding-content">
+        <h3>{{ site.founding.label }}</h3>
+        <p>{{ site.founding.body }}</p>
+        <div class="spots">
+          <span class="spot-dots" aria-hidden="true">
+            {%- for n in range(1, 11) %}
+            <i{% if n > site.founding_spots_open %} class="is-taken"{% endif %}></i>
+            {%- endfor %}
+          </span>
+          <strong>{{ site.founding_spots_open }} of 10 {{ site.founding.spots_tail }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="price-list">
+      {%- for t in pr.tiers %}
+      <div class="price-row">
+        <div class="price-label">
+          <h3 class="price-plan">{{ t.name }}</h3>
+          {%- if t.get('flag') %}<span class="house-note">{{ t.flag }}</span>{% endif %}
+          <small>{{ t.who }}</small>
+        </div>
+        <p class="price-value">{{ t.price }}<small>{{ pr.price_unit }}</small></p>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="price-fine">{{ te.fine }} <a class="textlink" href="{{ te.link_href }}">{{ te.link }}</a></p>
+  </div>
+</section>
+
+{#- ======================================================== 07 the closing #}
+{%- set cl = home.close %}
+<section class="closing-band" id="close">
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
+  <div class="wrap closing-inner">
+    <h2>{{ cl.heading }}</h2>
+    <p>{{ cl.body }}</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ cl.cta_href }}">{{ cl.cta }}</a>
     </div>
   </div>
 </section>

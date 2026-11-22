@@ -157,7 +157,7 @@ def organization_ld(site):
         # length costs nothing and a machine can take the whole sentence.
         "description": site["plain_sentence"],
         "url": base + "/",
-        "logo": base + "/alfredo_logo_cream.svg",
+        "logo": base + "/alfredo_logo_ember.svg",
         "email": site["contact"]["email"],
         "contactPoint": [{
             "@type": "ContactPoint",
@@ -307,7 +307,8 @@ def llms_txt(data):
         "then reports whether it worked, did nothing, or backfired. It recommends and",
         "you decide: nothing on your menu or your prices moves on its own.",
         "",
-        "Toast and Clover are connected today. Other POS systems on request.",
+        "Alfredo connects to the POS system you already use, with no new hardware and",
+        "no staff training.",
         "",
         "## Pages",
         "",

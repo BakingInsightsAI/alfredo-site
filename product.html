@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://bakinginsightsai.com/product.html">
 <meta property="og:image" content="https://bakinginsightsai.com/assets/hero-restaurant-1280.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#191715">
+<meta name="theme-color" content="#090B12">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" href="fonts/instrumentserif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/restaurant-kitchen-960.webp" type="image/webp"
       imagesrcset="assets/restaurant-kitchen-480.webp 480w, assets/restaurant-kitchen-640.webp 640w, assets/restaurant-kitchen-960.webp 960w"
       imagesizes="(max-width: 900px) 100vw, 32vw" fetchpriority="high">
 
 <link rel="stylesheet" href="alfredo.css">
 <link rel="stylesheet" href="glossy.css">
+<link rel="stylesheet" href="ember.css">
 <script>document.documentElement.className += ' js';</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -32,7 +33,7 @@
   "alternateName": "BakingInsightsAI",
   "description": "Alfredo by BakingInsightsAI is software for restaurants, bars, breweries, cafes and bakeries that reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked.",
   "url": "https://bakinginsightsai.com/",
-  "logo": "https://bakinginsightsai.com/alfredo_logo_cream.svg",
+  "logo": "https://bakinginsightsai.com/alfredo_logo_ember.svg",
   "email": "contact@bakinginsightsai.com",
   "contactPoint": [
     {
@@ -98,7 +99,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="wordmark" href="index.html">
-      <img src="alfredo_logo_cream.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
+      <img src="alfredo_logo_ember.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <ul>
@@ -137,6 +138,118 @@
              width="640" height="736" fetchpriority="high" decoding="async">
       </picture>
     </figure>
+  </div>
+</section>
+<section class="section paper-light demo-section" id="demo">
+  <div class="wrap">
+    <div class="proof-head reveal">
+      <p class="eyebrow">Try it here</p>
+      <h2 class="h2 demo-title">See the move. <em>Then see the answer.</em></h2>
+      <p class="lead">Pick a kind of change. Alfredo says what it noticed and what to try, and then leaves it with you. The answer comes only after you choose to try it and choose when to check back.</p>
+    </div>
+
+    <div class="tabstrip" role="tablist" aria-label="Try it here">
+      <button class="tabstrip-btn" id="dtab-0" type="button" role="tab"
+              aria-controls="demoPanel" aria-selected="true"
+              tabindex="0" data-case="0">Pairings</button>
+      <button class="tabstrip-btn" id="dtab-1" type="button" role="tab"
+              aria-controls="demoPanel" aria-selected="false"
+              tabindex="-1" data-case="1">Menu</button>
+      <button class="tabstrip-btn" id="dtab-2" type="button" role="tab"
+              aria-controls="demoPanel" aria-selected="false"
+              tabindex="-1" data-case="2">Prices</button>
+      <button class="tabstrip-btn" id="dtab-3" type="button" role="tab"
+              aria-controls="demoPanel" aria-selected="false"
+              tabindex="-1" data-case="3">Nearby</button>
+    </div>
+
+    <div class="demo" id="demoPanel" role="tabpanel" tabindex="0" aria-labelledby="dtab-0"
+         data-missing="Please choose when you want to check back.">
+      <div class="demo-top">
+        <span>Alfredo, your weekly list</span>
+        <span class="tag-sample">Illustrative example</span>
+      </div>
+      <div class="demo-script" hidden>
+        <i data-kind="Pairing" data-name="Suggest the carrot cake with the house IPA" data-why="The two leave the kitchen together more often than anything else on the dessert list."
+           data-how="Tell the floor, and put the two side by side on the dessert card." data-effort="Low" data-risk="Low"
+           data-back="Three weeks" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, the two were ordered together more often than before."
+           data-tone="worked"></i>
+        <i data-kind="Menu placement" data-name="Move the crab linguine higher on the menu" data-why="It earns well and sits below the fold on a long list of mains."
+           data-how="Move it up with the other mains guests read first." data-effort="Low" data-risk="Low"
+           data-back="Four weeks" data-verdict="No effect." data-result="Illustrative example. After the date the owner chose, the new position did not change what sold. Alfredo says so rather than dress it up."
+           data-tone="none"></i>
+        <i data-kind="Prices" data-name="Try fifty cents off the flatbread after nine" data-why="Late orders drop off sharply, and the flatbread costs little to make."
+           data-how="Fifty cents off from nine until close, nothing else changes." data-effort="Low" data-risk="Low"
+           data-back="Two weeks" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, late orders picked up and the lower price more than paid for itself."
+           data-tone="worked"></i>
+        <i data-kind="Neighborhood" data-name="Start the Sunday roast an hour earlier" data-why="The two places nearest you both list a midday sitting, and yours starts after theirs."
+           data-how="Open the kitchen an hour earlier on Sunday, and say so where your hours are listed." data-effort="Low" data-risk="Low"
+           data-back="Three weeks" data-verdict="Backfired." data-result="Illustrative example. The earlier sitting drew nobody, and the owner put the time back."
+           data-tone="back"></i>
+      </div>
+      <div class="demo-body">
+        <div class="demo-main">
+          <p class="demo-kind" id="demoKind">Pairing</p>
+          <h3 class="demo-head" id="demoHead">Suggest the carrot cake with the house IPA</h3>
+          <p class="demo-why" id="demoWhy">The two leave the kitchen together more often than anything else on the dessert list.</p>
+          <div class="demo-card">
+            <span>Worth trying</span>
+            <strong id="demoHow">Tell the floor, and put the two side by side on the dessert card.</strong>
+          </div>
+          <p class="demo-chips">
+            <span class="bf-chip">How much work <b id="demoEffort">Low</b></span>
+            <span class="bf-chip">What it risks <b id="demoRisk">Low</b></span>
+          </p>
+          <div class="demo-actions" id="demoActions">
+            <button class="btn" id="demoTry" type="button">Try this</button>
+            <button class="btn btn-ghost" id="demoSkip" type="button">Not right now</button>
+          </div>
+        </div>
+
+        <aside class="demo-side" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow">Yours to decide</p>
+          <div id="demoReady">
+            <h4 class="demo-side-h">Nothing moves until you say so.</h4>
+            <p>This is a drawing of the product. No account is connected here and nothing is changed anywhere.</p>
+          </div>
+          <div id="demoReview" hidden>
+            <h4 class="demo-side-h">Choose when to check back.</h4>
+            <p>The date is yours. Alfredo suggests one and you can make it shorter or longer.</p>
+            <label class="demo-label" for="demoDate">Your review date</label>
+            <input class="demo-date" id="demoDate" type="date">
+            <p class="demo-hint">Suggested by Alfredo: <b id="demoBack">Three weeks</b></p>
+            <button class="btn" id="demoShow" type="button">See the example answer</button>
+          </div>
+          <div id="demoResult" hidden>
+            <h4 class="demo-side-h">After the date you chose</h4>
+            <p class="demo-verdict ledger-worked" id="demoVerdict">Worked.</p>
+            <p id="demoResultText">Illustrative example. After the date the owner chose, the two were ordered together more often than before.</p>
+            <button class="btn btn-ghost" id="demoAgain" type="button">Try another kind of change</button>
+          </div>
+          <div id="demoDeclined" hidden>
+            <h4 class="demo-side-h">Not right now.</h4>
+            <p>That is your call. It stays an idea, and there is nothing to report.</p>
+            <button class="btn btn-ghost" id="demoReconsider" type="button">Look at it again</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <p class="demo-note">Every example on this page is illustrative. No account is connected and nothing is changed.</p>
+    <div class="apart">
+      <p class="eyebrow">The difference</p>
+      <h3 class="h3 apart-h">A report tells you what happened. Alfredo tells you what happened next.</h3>
+      <div class="apart-cols">
+        <article>
+          <strong>A reporting tool</strong>
+          <p>Shows you what already happened. What to try, and whether it worked, is left to you.</p>
+        </article>
+        <article class="apart-ours">
+          <strong>Alfredo</strong>
+          <p>Suggests one change worth trying, says what it risks, leaves the decision with you, and comes back with worked, no effect, or backfired.</p>
+        </article>
+      </div>
+      <p class="apart-wider">It is not only the POS either. Your recipes and ingredient costs, once you share them, what your guests order together, and what the places down the street list publicly all feed the same weekly list.</p>
+    </div>
   </div>
 </section>
 <section class="section paper" id="board">
@@ -178,7 +291,7 @@
 <section class="section paper-light">
   <div class="wrap">
     <div class="proof-head reveal">
-      <h2 class="h3">Five kinds of changes, and one on the way.</h2>
+      <h2 class="h3">Seven kinds of changes, and one on the way.</h2>
       <p class="lead">Price is one of them, not the whole of it.</p>
     </div>
     <ul class="index-list">
@@ -187,6 +300,8 @@
       <li><h3>Menu placement</h3><p>What to show off on the menu and what to quietly move down.</p></li>
       <li><h3>How you run the day</h3><p>Opening and closing times, busy and quiet hours, and how long people stay.</p></li>
       <li><h3>Costs</h3><p>Which ingredients went up, which plates they are squeezing, and what to do about it.</p></li>
+      <li><h3>Guests</h3><p>Regulars who have gone quiet, and what might bring them back, where your POS records who is who.</p></li>
+      <li><h3>Reviews</h3><p>What guests say about you in public reviews, and what they say about the places nearby.</p></li>
       <li class="index-soon">
         <h3>Inventory <span class="chip-soon">Coming soon</span></h3>
         <p>Know what you have on hand. We are building inventory tracking now.</p>
@@ -272,7 +387,7 @@
     <div class="footer-top">
       <div>
         <a class="wordmark" href="index.html">
-          <img src="alfredo_logo_cream.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
+          <img src="alfredo_logo_ember.svg" alt="Alfredo" width="3909" height="1484" decoding="async">
         </a>
       </div>
       <nav aria-label="Footer">

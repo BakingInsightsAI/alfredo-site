@@ -1,6 +1,6 @@
 # Site wide configuration. Copy lives here so layout edits never touch wording.
 
-staging: false         # live: no banner, no noindex, robots.txt allows indexing
+staging: false         # staging only: banner, noindex, robots.txt, test form subject
 form_subject: "Demo request from bakinginsightsai.com"
 web3forms_key: "6ce52bfe-d286-44ff-992c-bb7565c31fb6"
 app_url: "https://app.bakinginsightsai.com"
@@ -26,6 +26,12 @@ analytics_token: "ffcafa6e6d0c4d6cb2c519c7fc777fa6"
 # The picture a link to this site shows when it is shared.
 og_image: "assets/hero-restaurant-1280.jpg"
 
+# The hero can play a muted video instead of the two still frames. Set this
+# to the file's address and the hero swaps; leave it empty and the stills
+# stay. That is the whole switch. The first still remains the poster, so a
+# video that never arrives looks like no change at all.
+hero_video: ""
+
 google_site_verification: ""
 bing_site_verification: ""
 
@@ -33,6 +39,15 @@ bing_site_verification: ""
 # number is written: the home panel and the pricing offer both read it, so
 # when a spot fills, one edit updates every page.
 founding_spots_open: 9
+
+# The founding offer, in Sid's words, written once. The home teaser, the
+# pricing card and the questions page all read it from here, so the three
+# cannot drift apart. The count above fills the dots and the sentence.
+founding:
+  label: "Founding offer."
+  body: "The first 10 businesses get every feature, with no limits, free for six months."
+  support: "However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year."
+  spots_tail: "spots open"
 
 footer_line: "\u00a9 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers."
 
@@ -67,9 +82,9 @@ pages:
     template: index.html
     output: index.html
     legacy: false
-    hero: true
     title: "Restaurant analytics | Alfredo by BakingInsightsAI"
     description: "Alfredo reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked."
+    next: { label: "What Alfredo does", href: "product.html" }
 
   - key: product
     template: product.html
@@ -99,7 +114,7 @@ pages:
     output: faq.html
     legacy: false
     title: "Questions and answers | Alfredo by BakingInsightsAI"
-    description: "Answers about Alfredo: what it is, who it is for, which POS systems it connects to, what it costs, and how it tells you whether a change worked."
+    description: "Answers about Alfredo: what it is, who it is for, how it works with your POS, what it costs, and how it tells you whether a change worked."
 
   - key: pilot
     template: pilot.html
