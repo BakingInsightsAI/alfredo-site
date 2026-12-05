@@ -30,7 +30,11 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
   const b = await launch();
   console.log(`\n  engine: ${ENGINE}`);
   for (const w of WIDTHS) {
-    const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 700, hasTouch: w < 700 });
+    /* 844 on a phone, which is the screen the fixes were asked for. The in app
+       browsers leave about 700 of it once their own chrome is counted, so a
+       frame that only just fits 844 is still cropped there: the figure this
+       prints is the one to read against both. */
+    const ctx = await b.newContext({ viewport: { width: w, height: w < 700 ? 844 : 900 }, isMobile: w < 700, hasTouch: w < 700 });
     const pg = await ctx.newPage();
     await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
     await pg.waitForTimeout(600);
@@ -123,6 +127,62 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     ok(r.emptyBelow <= roomFor,
        `${String(w).padStart(4)}px  the list fills the screen, ${r.emptyBelow}px of its own padding under the lowest words` +
        (r.emptyBelow > roomFor ? `, OVER the ${roomFor}px allowed` : ''));
+    /* On a phone the frame itself has to fit, not only the list inside it.
+       The tab row carried all eight tabs in a 328px box, 763px of them, and
+       cut "Discounts and comps" through the middle of a word; the frame and
+       its caption came to 758px, taller than a phone screen with the header
+       over it, so the top and bottom were cropped as the page went past; and
+       a drawn mouse pointer was on a screen that has no mouse. */
+    if (w === 390) {
+      /* Back to the start of the clip. The checks above skip to the end,
+         and at the end the report is hidden behind the list, so the tab row
+         is not on the screen at all: measuring it there asked a question of
+         something that was not drawn, and passed on a tab row that was
+         cutting a word in half. The tabs are what the report shows FIRST. */
+      await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+      await pg.waitForTimeout(900);
+      const phone = await pg.evaluate(() => {
+        const dev = document.querySelector('.dev'), cap = document.querySelector('.cap');
+        if (!dev || !cap) return null;
+        const d = dev.getBoundingClientRect(), c = cap.getBoundingClientRect();
+        const row = document.querySelector('.side');
+        const wide = [];
+        const seen = (e) => { const cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
+        if (d.left < -0.5 || d.right > innerWidth + 0.5) wide.push(`the frame (${Math.round(d.left)}..${Math.round(d.right)})`);
+        if (c.left < -0.5 || c.right > innerWidth + 0.5) wide.push(`the caption (${Math.round(c.left)}..${Math.round(c.right)})`);
+        /* A label is cut if any part of it is outside the row that holds it.
+           Half a word showing is the fault, whether the edge is hard or
+           faded. */
+        const cutLabels = [];
+        if (row) {
+          const r = row.getBoundingClientRect();
+          for (const t of row.querySelectorAll('.si')) {
+            if (!seen(t)) continue;
+            const b = t.getBoundingClientRect();
+            if (b.right > r.right + 0.5 || b.left < r.left - 0.5)
+              cutLabels.push(`"${t.textContent.trim()}"`);
+            if (b.left < -0.5 || b.right > innerWidth + 0.5)
+              wide.push(`the tab "${t.textContent.trim()}"`);
+          }
+        }
+        const cur = document.querySelector('.cur');
+        return { wide, cutLabels,
+                 tall: Math.round(c.bottom - d.top), room: innerHeight,
+                 pointer: cur ? getComputedStyle(cur).display : 'none' };
+      });
+      if (phone) {
+        ok(phone.wide.length === 0,
+           `${String(w).padStart(4)}px  the frame, its tabs and its caption are all inside the viewport width` +
+           (phone.wide.length ? `, BUT ${phone.wide.join(', ')} is not` : ''));
+        ok(phone.cutLabels.length === 0,
+           `${String(w).padStart(4)}px  no tab label is cut` +
+           (phone.cutLabels.length ? `: ${phone.cutLabels.join(', ')}` : ''));
+        ok(phone.tall <= phone.room,
+           `${String(w).padStart(4)}px  the frame and its caption fit one screen (${phone.tall}px of ${phone.room})`);
+        ok(phone.pointer === 'none',
+           `${String(w).padStart(4)}px  no mouse pointer is drawn on a touch screen (display: ${phone.pointer})`);
+      }
+    }
     /* Zero means this width stacks the hero and reserves nothing, which is
        right: on the phone the clip is under the text and has nothing above
        it to push. */

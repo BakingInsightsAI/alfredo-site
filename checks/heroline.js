@@ -159,6 +159,33 @@ const LOOK = (THIN) => {
         ok(r.logo, `${p.padEnd(13)} the hero carries the logo`);
         ok(r.logoTrouble.length === 0,
            `${p.padEnd(13)} and it is clear of Introducing and the lede, and none of it is cut off${r.logoTrouble.length ? ', BUT ' + r.logoTrouble.join(' | ') : ''}`);
+        /* The same logo again, in the circle at the middle of the diagram.
+           It is sized in pixels no longer: it was 30px tall whatever the
+           circle was, which on a phone made it as wide as the circle it sits
+           in and put the dot after it on the stroke.
+           A circle is not a box. The corners of the wordmark are its closest
+           points to the curve, and the line underneath pushes the wordmark
+           above the middle, so a gap measured to the widest point of the
+           circle flatters it: at 390 the box had 19px of room and the corners
+           had 8. This measures corner to curve. */
+        const core = await pg.evaluate(() => {
+          const circle = document.querySelector('.brain');
+          const logo = document.querySelector('.brain svg');
+          if (!circle || !logo) return null;
+          const c = circle.getBoundingClientRect(), l = logo.getBoundingClientRect();
+          const R = c.width / 2, cx = (c.left + c.right) / 2, cy = (c.top + c.bottom) / 2;
+          const corners = [[l.left, l.top], [l.right, l.top], [l.left, l.bottom], [l.right, l.bottom]];
+          const worst = Math.max(...corners.map(([x, y]) => Math.hypot(x - cx, y - cy)));
+          return { off: ((l.left + l.right) / 2) - cx, clear: R - worst,
+                   circle: Math.round(c.width), logo: Math.round(l.width) };
+        });
+        ok(core !== null, `${p.padEnd(13)} the diagram has a circle with the logo in it`);
+        if (core) {
+          ok(Math.abs(core.off) <= 2,
+             `${p.padEnd(13)} the logo is centred in the circle (${core.off.toFixed(2)}px off, 2px allowed)`);
+          ok(core.clear >= 16,
+             `${p.padEnd(13)} and no corner of it comes within 16px of the curve (${core.clear.toFixed(1)}px, circle ${core.circle}, logo ${core.logo})`);
+        }
       }
     }
     await ctx.close();

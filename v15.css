@@ -562,7 +562,18 @@ html[data-theme="light"] .hdr::after {
 .lg { display: block; width: auto; overflow: visible; aspect-ratio: 3830 / 770; color: #F7F8FB; --dot: #F4A340; }
 .wordmark .lg { height: 26px; }
 .ah .lg, .sh .lg { height: 24px; }
-.brain .lg { height: 30px; margin: 0 auto 6px; }
+/* The wordmark is sized FROM the circle, not in fixed pixels.
+   It used to be 30px tall whatever the circle was, which is 148px of width
+   inside a circle 190px across on a laptop and 150px across on a phone: on
+   the phone the wordmark was as wide as the circle it sits in, and the dot
+   after it sat on the stroke. A circle is not a box, either. The corners of
+   the wordmark are its closest points to the curve, and they are higher than
+   its centre because the line under it pushes the wordmark up, so the gap
+   that matters is to the curve at that height and not to the widest point.
+   58% leaves about 19px of it at 390 and 768 and 26px at 1440. 62% met the
+   16px rule by a tenth of a pixel, which is a rule met by luck. 
+   checks/heroline.js measures it against the curve. */
+.brain .lg { width: 58%; height: auto; margin: 0 auto 6px; }
 /* The hero one is sized by width, because it is the thing the eye lands
    on and it has to hold its share of the column at every size rather
    than track a font. */
@@ -887,6 +898,16 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   .ar strong { font-size: var(--t-lead); line-height: 1.25; }
   .ar-chips { margin-top: 4px; }
 }
+/* A phone screen is narrower still, about 328px inside the frame, and the
+   same three findings need another step down to leave the frame short enough
+   to be seen whole on one phone screen. Body, which is the smallest size the
+   scale allows for running text, and tighter rows with it. */
+@container (max-width: 380px) {
+  .ar { padding: 7px 4px; }
+  .ar strong { font-size: var(--t-body); line-height: 1.25; }
+  .ar-chips { margin-top: 3px; }
+  .ah { padding-bottom: 7px; }
+}
 .tryl { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
 .tryl > div { overflow: hidden; }
 .ar.is-ex .tryl { grid-template-rows: 1fr; }
@@ -907,6 +928,10 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   filter: drop-shadow(0 2px 3px #0006); pointer-events: none;
 }
 .is-pull .cur { opacity: 0; }
+/* A drawn mouse pointer on a touch screen is a picture of a thing the reader
+   does not have. The clip still shows what it is doing: the tab it is on
+   lights up and the figures pull into the point. */
+@media (hover: none) { .cur { display: none; } }
 .cap {
   position: relative;
   /* A grid, not a flex row. The caption changes with every beat of the
@@ -915,7 +940,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
      grid the columns are fixed shares and the text changes inside its
      own box. */
   display: grid; grid-template-columns: 1fr auto auto; align-items: center;
-  gap: 8px 12px; margin-top: 30px; font-size: var(--t-small); color: var(--mute);
+  gap: 8px 12px; margin-top: var(--cap-gap, 30px); font-size: var(--t-small); color: var(--mute);
 }
 .cap .prog { grid-column: 1 / -1; order: 3; }
 @media (min-width: 720px) {
@@ -952,9 +977,22 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 
 /* phone: a width, not a class the script adds after the fact */
 @media (max-width: 639px) {
-  .screen { --dw: 360; --dh: 660; --sh: 652px; }
+  /* The frame is as short as the list inside it allows, so the whole of it
+     and its caption can be seen on one phone screen. At 652px the frame and
+     caption came to 758px, which is taller than a phone screen once the
+     header is over it, and the top and bottom were cropped as the page went
+     past. 616px is what the list needs: the Try this buttons inside it are
+     44px tap targets and do not shrink. The caption sits closer too. */
+  .screen { --dw: 360; --dh: 660; --sh: 616px; }
+  :root { --cap-gap: 8px; }
   .ah .lg { height: 22px; }
-  .dev .lid { border-radius: 40px; padding: 10px; max-width: 360px; margin: 0 auto; }
+  /* Eight pixels of frame on each side rather than ten, written into the rule
+     that already sets the padding. A second `.dev .lid` higher up this block
+     loses to this one and does nothing at all, which is the quiet way a fix
+     reads as though it worked. The six pixels that took the frame and its
+     caption from 706 to 700 came from the caption gap above, not from here;
+     these four are the headroom under it. */
+  .dev .lid { border-radius: 40px; padding: 8px; max-width: 360px; margin: 0 auto; }
   .dev .base { display: none; }
   /* The frame is as wide as the page gives it. aspect-ratio with a fixed
      height turned 652px into a fixed 356px of width whatever the page was,
@@ -963,7 +1001,20 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
      every width, which is what keeps the whole list in view down there. */
   .dev .screen { aspect-ratio: auto; width: 100%; height: var(--sh); border-radius: 30px; }
   .dev .pos { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .dev .side { display: flex; gap: 6px; padding: 40px 10px 10px; overflow: hidden; }
+  /* The tab row showed all eight tabs in a 328px box, 763px of them, and
+     clipped the rest: "Discounts and comps" was cut mid word, which reads as
+     a broken page rather than a list that carries on. The report is on one
+     tab at a time, so the phone shows that one and the next, and fades the
+     right edge to say there are more. Nothing is ever cut through a word. */
+  .dev .side { display: flex; gap: 6px; padding: 40px 10px 10px; overflow: hidden;
+               -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+               mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); }
+  /* Exactly one tab carries .on in the markup the server sends, before any
+     script runs, so this needs no no-script fallback and no :not() with a
+     combinator inside it, which is the kind of selector that silently
+     invalidates a whole rule in an older WebKit. */
+  .dev .side .si { display: none; }
+  .dev .side .si.on, .dev .side .si.on + .si { display: block; }
   .dev .loc { display: none; }
   .dev .si { white-space: nowrap; flex: none; }
   .dev .kpis { grid-template-columns: 1fr 1fr; }
@@ -1652,7 +1703,14 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hero { padding-top: 104px; }
   .bw { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .srcs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  /* Three and two, said out loud rather than left to wrapping.
+     Five chips of different widths wrapped four onto the first row and left
+     Around you by itself on the second, which reads as a mistake rather than
+     a list. A six column grid gives the first three two columns each and the
+     last two three each: two rows, both full, whatever the names are. */
+  .srcs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .srcs .node { grid-column: span 2; }
+  .srcs .node:nth-child(4), .srcs .node:nth-child(5) { grid-column: span 3; }
   .node { padding: 9px 12px; }
   .node small { display: none; }
   .brain { width: 150px; }
