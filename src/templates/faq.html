@@ -12,6 +12,10 @@
     search, and a page that reads the same to a person and to a machine is
     the whole point of this one. #}
 <section class="pagehead darkest">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
   <div class="wrap">
     <div class="pagehead-copy">
       <p class="eyebrow">{{ f.eyebrow }}</p>
@@ -27,34 +31,31 @@
         this one list, so an answer cannot be changed in one and not the
         other. The prices and the count of open founding places are filled
         in by build.py from the single place each of them lives. #}
-    <ul class="qa">
-      {%- for e in f.entries %}
-      <li>
-        <h2 class="qa-q">{{ e.q }}</h2>
-        <p class="qa-a">{{ e.a }}</p>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-{#- ============================================= ask somebody independent
-    The question is written once, in the data, and both links carry the
-    same one. It is encoded at build time, so neither link needs scripting
-    to work and both are ordinary links a reader can see the target of. #}
-{%- set ak = faq.ask %}
-<section class="section ask-band">
-  <div class="wrap">
-    <p class="eyebrow">{{ ak.eyebrow }}</p>
-    <h2 class="h3 ask-heading">{{ ak.heading }}</h2>
-    <p class="body ask-body">{{ ak.body }}</p>
-    <p class="ask-question">{{ ak.question }}</p>
-    <div class="ask-links">
-      {%- for l in ak.links %}
-      <a class="btn btn-ghost" href="{{ l.base }}{{ ak.question | urlencode }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>
-      {%- endfor %}
+    {#- Three groups, one flat list. The loop picks the questions for each
+        heading out of faq.entries, which is also what the structured data
+        is built from, so a question is written once and cannot say one
+        thing to a reader and another to a machine. The list is kept in the
+        order it is shown in, so the two read the same way round as well. #}
+    {%- for sec in f.sections %}
+    <div class="qa-group">
+      <h2 class="qa-h">{{ sec.heading }}</h2>
+      <ul class="qa">
+        {#- Each question opens and closes. The first in each group is
+            open, so a reader always has something to read without
+            tapping, and the rest are one tap away. The summary carries
+            the question and the panel the answer, which is what the
+            structured data reads too. #}
+        {%- for e in f.entries if e.section == sec.key %}
+        <li>
+          <details class="qa-item"{% if loop.first %} open{% endif %}>
+            <summary><h3 class="qa-q">{{ e.q }}</h3></summary>
+            <p class="qa-a">{{ e.a }}</p>
+          </details>
+        </li>
+        {%- endfor %}
+      </ul>
     </div>
-    <p class="ask-note">{{ ak.note }}</p>
+    {%- endfor %}
   </div>
 </section>
 

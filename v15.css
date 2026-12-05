@@ -1,0 +1,1721 @@
+/* ===========================================================================
+   v15, the whole theme.
+
+   One layer, used by every page. It is taken from astro/reference/
+   alfredo-homepage-v4.html and alfredo-product-v4.html, which are the
+   source of truth for layout, colour, glass, buttons and motion.
+
+   It does NOT extend the site's alfredo.css / glossy.css / ember.css.
+   Those three are the v13 look and the root site still serves them
+   unchanged; v15 is a different theme, so it is a separate file and the
+   preview is self contained. The only thing both builds share is the
+   fonts, the logo and the photographs, one directory up.
+
+   This file is served verbatim from astro/public/, not bundled, so the
+   font paths below are known and stable. On the day the preview becomes
+   the site, these are 'fonts/': the same one line change as
+   SHARED in src/lib/shared.js.
+
+   Reading order
+     1  the type
+     2  tokens, dark and light
+     3  the ground: grain, drifting light
+     4  layout and text
+     5  buttons
+     6  glass
+     7  the header and the menu sheet
+     8  the hero
+     9  the clip
+    10  the whole business scene
+    11  the close band and the founding offer
+    12  the product page
+    13  pricing, why trust it, about, questions
+    14  the footer
+   ======================================================================== */
+
+/* ----------------------------------------------------------- 1. the type --
+   The same two families, from the same self hosted files the site already
+   serves. No third party stylesheet: checks/external.js allows nothing
+   off this origin, and a web font from someone else's CDN is a request
+   to someone else's server on every visit.
+
+   Newsreader is cut to one weight and has no italic face. Where the
+   mockups set display text in italic, this sets it upright and lets
+   colour carry the emphasis, rather than ask the browser to slant a
+   serif it was not drawn to slant. */
+/* Metric matched fallbacks. The fonts are self hosted and swap in when
+   they arrive; on a slow connection that is seconds after the text has
+   been drawn in whatever the system had. If the stand in sits on
+   different metrics the text re lays out when the real font lands,
+   which the speed gate counts as layout shift and allows none of.
+   These give the stand in the real font's proportions, so the swap
+   changes the letterforms and not the layout.
+ */
+@font-face {
+  font-family: 'Newsreader fallback'; src: local('Georgia'), local('Times New Roman');
+  size-adjust: 103%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter fallback'; src: local('Arial'), local('Helvetica');
+  size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader'; font-style: normal; font-weight: 500;
+  font-display: swap; src: url('fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader'; font-style: normal; font-weight: 500;
+  font-display: swap; src: url('fonts/newsreader-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 400 700;
+  font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 400 700;
+  font-display: swap; src: url('fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------- 2. tokens, dark first --
+   Dark is the default and the ground is a near black neutral, not a
+   purple. The brand colours appear as light on top of it. */
+@property --ember-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:root {
+  color-scheme: dark;
+
+  /* ---------------------------------------------------- the type scale --
+     Eight sizes, desktop and phone, and nothing else anywhere. The site
+     had thirty one sizes between 11.5px and 140px, which is what made it
+     read as things placed at random rather than a hierarchy. A size is a
+     decision about what matters; thirty one sizes is no decision at all.
+     Nothing goes below 13px. checks/type.js measures every text node on
+     every page against this list and fails on anything else. */
+  --t-display: 96px;   /* the close only */
+  --t-h1: 64px;
+  --t-h2: 44px;
+  --t-h3: 28px;
+  --t-lead: 21px;      /* the paragraph under an h1 or h2 */
+  --t-body: 17px;
+  --t-small: 15px;     /* supporting lines, chips, source labels, notes */
+  --t-label: 13px;     /* eyebrows, tags, table headers, nothing else */
+  --lh-tight: 1.02;
+  --lh-head: 1.05;
+  --lh-body: 1.6;
+  --measure: 62ch;     /* body text never runs wider */
+
+  /* ------------------------------------------------------ the rhythm --
+     One gap between sections, one card padding, one card gap. Section
+     gaps ran from 40px to 300px, which is why the page read as a pile
+     rather than a sequence. Each section carries half the gap top and
+     bottom, so the distance between any two is the token itself.
+     checks/rhythm.js measures it. */
+  --gap-sec: 104px;
+  --clip-reserve: 686px;
+  --gap-card: 16px;
+  --pad-card: 28px;
+  --gap-lead: 16px;    /* heading to its lead */
+  --gap-content: 40px; /* lead to the content under it */
+  --col-gap: 24px;     /* between grid columns */
+
+  /* ground and ink */
+  --bg: #000;
+  --bg-2: #0a0a0c;
+  --ink: #f7f5f2;
+  --ink-strong: #ffffff;
+  --mute: #9e9aa4;
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .18);
+
+  /* the brand, as light */
+  --plum: #7B2A6B;
+  --rasp: #D8436A;
+  --amber: #F4A340;
+  --gold: #F9C47D;
+  /* The accent as INK. Amber is a light on a black ground and a smudge
+     on a bone one: #F4A340 on #f3efe9 is 1.8 to 1, and the wordmark's
+     dot is text. The brand colour stays the brand colour everywhere it
+     is a light, a border or a dot; this is the one for letters. */
+  --accent-ink: #F4A340;
+
+  /* the four answers, unchanged from v13 */
+  --worked: #83E1B6;
+  --noeffect: #D9DFE9;
+  --backfired: #FFAB96;
+  --unclear: #C9B6F0;
+  /* The same four answers as INK. The colours above are lights: a dot,
+     a border, a rule along the top of a card. Set as letters on a bone
+     ground they measure 1.3 to 1.8 against a floor of 4.5, so the word
+     itself takes these and the colour stays the identity. */
+  --worked-ink: var(--worked);
+  --noeffect-ink: var(--noeffect);
+  --backfired-ink: var(--backfired);
+  --unclear-ink: var(--unclear);
+
+  /* glass */
+  --glass-fill: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-edge: rgba(255, 255, 255, .12);
+  --glass-top: rgba(255, 255, 255, .22);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+
+  /* a ground solid enough to read body text on */
+  --solid: #101014;
+  --solid-2: #16161b;
+
+  /* motion, the v13 tokens, unchanged */
+  --t-press: 100ms;
+  /* The Reviews toggle crossfades one set of chips into the other. */
+  --t-fade: 150ms;
+  --t-hover: 150ms;
+  --t-expand: 200ms;
+  --t-panel: 250ms;
+  --ease-arrive: cubic-bezier(.16, 1, .3, 1);
+  --ease-leave: cubic-bezier(.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+
+  /* The page's own gutter, declared so a check can read it rather than
+     guess. 5vw everywhere it is wider than this floor; never less than
+     20px, because 16 is close enough to the edge of a phone that a
+     thumb resting on the screen covers the first letter. */
+  --gutter: 20px;
+
+  /* the dark product stage, which keeps its ember whichever theme is on */
+  --stage-ink: #f6eef0;
+  --stage-mute: #bfb1ba;
+  --stage-bg: #140e16;
+}
+
+/* The phone half of the scale. One breakpoint, so at any width every
+   token resolves to one set or the other and nothing lands between. */
+@media (max-width: 640px) {
+  :root { --clip-reserve: 0px; }
+  :root {
+    --t-display: 56px;
+    --t-h1: 40px;
+    --t-h2: 30px;
+    --t-h3: 22px;
+    --t-lead: 18px;
+    --t-body: 16px;
+    --t-small: 14px;
+    --t-label: 13px;
+    --gap-sec: 64px;
+    --pad-card: 20px;
+  }
+}
+
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --accent-ink: #8a4c12;
+  --worked-ink: #10674a;
+  --noeffect-ink: #4a525c;
+  --backfired-ink: #a33c22;
+  --unclear-ink: #5c42a0;
+  --bg: #f3efe9;
+  --bg-2: #ebe6de;
+  --ink: #141117;
+  --ink-strong: #000000;
+  --mute: #5f5763;
+  --line: rgba(20, 17, 23, .12);
+  --line-strong: rgba(20, 17, 23, .22);
+  --glass-fill: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.6));
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-edge: #ffffff;
+  --glass-top: #ffffff;
+  --glass-shadow: 0 12px 30px rgba(70, 40, 60, .12);
+  --solid: #ffffff;
+  --solid-2: #faf7f2;
+}
+
+/* ------------------------------------------------------- 3. the ground --- */
+* { box-sizing: border-box; min-width: 0; }
+html { overflow-x: clip; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A still grain over the whole page. It never moves and it is under
+   nothing that carries text contrast: 3.5% of a noise tile cannot shift
+   a ratio that checks/pixels.js measures to two decimals. */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 60;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="light"] body::after { opacity: .055; mix-blend-mode: multiply; }
+
+/* Slow drifting colour behind the glass, lower down the page. Fixed and
+   behind everything, so it cannot move the layout. */
+.orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.orbs i {
+  position: absolute; border-radius: 50%;
+  filter: blur(110px);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(5vw, 4vh) scale(1.08); } }
+.orbs i:nth-child(1) { width: 36vw; height: 36vw; right: 4vw;   top: 150vh; background: var(--plum); opacity: .35; }
+.orbs i:nth-child(2) { width: 30vw; height: 30vw; left: -8vw;   top: 190vh; background: var(--rasp); opacity: .18; }
+.orbs i:nth-child(3) { display: none; }
+html[data-theme="light"] .orbs i { filter: blur(120px); animation-duration: 26s; }
+html[data-theme="light"] .orbs i:nth-child(1) { width: 42vw; height: 42vw; right: -6vw; left: auto; top: 4vh;   background: var(--amber); opacity: .3; }
+html[data-theme="light"] .orbs i:nth-child(2) { width: 30vw; height: 30vw; right: 18vw; left: auto; top: 40vh;  background: var(--rasp);  opacity: .14; }
+html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; height: 36vw; left: -10vw; top: 110vh; background: var(--plum); opacity: .1; }
+
+/* --------------------------------------------------- 4. layout and text -- */
+.band {
+  padding-left: max(5vw, var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, var(--gutter), env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1240px; margin: 0 auto; width: 100%; }
+
+/* ------------------------------------------------------- the one grid --
+   Every section's content starts on the container's left edge. Narrow
+   content (a form, a list of questions, a reading column) takes 7 or 8
+   of 12 columns from that edge and leaves the rest to something useful;
+   it is never a narrow column centred in the middle of the page, which
+   is what made the left edge jump from section to section.
+   checks/grid.js holds the edge at 1440, 1024 and 390. */
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--col-gap); align-items: start; }
+.c7  { grid-column: 1 / span 7; }
+.c8  { grid-column: 1 / span 8; }
+.c12 { grid-column: 1 / -1; }
+.aside5 { grid-column: 8 / span 5; }
+/* Row 1, said out loud. An aside has a definite column but no row, and grid
+   places such items with a cursor that only ever moves forward: the aside is
+   put in column 9, the cursor lands on column 9, and the content beside it,
+   which starts at column 1, is behind the cursor and goes to the NEXT row.
+   So the FAQ's index sat alone on one row with the questions underneath it,
+   216px below the hero, although both had the columns they were meant to
+   have. Giving the aside a definite row takes it out of that pass entirely
+   and the content is free to take row 1. */
+.aside4, .aside5 { grid-row: 1; }
+.aside4 { grid-column: 9 / span 4; }
+@media (max-width: 900px) {
+  .g12 > * { grid-column: 1 / -1; grid-row: auto; }
+  .g12 { row-gap: var(--gap-content); }
+}
+/* A reading column never runs wider than the measure, whatever holds it. */
+.measure { max-width: var(--measure); }
+
+/* Type classes, so no template ever writes a size inline again. Every
+   inline font declaration on this site has been replaced by one of these. */
+.t-h2     { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.t-h3     { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.t-lead   { font: 400 var(--t-lead)/1.45 Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-body   { font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-strong { font: 600 var(--t-body)/1.45 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
+.t-small  { font: 400 var(--t-small)/1.5 Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-label  { font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; }
+
+/* <small> has a browser default of 0.833em, which is how 12.5px and
+   11.7px text survived a stylesheet that names no size under 13px.
+   Every small on the site carries a token now. */
+/* Headings carry a token by default too. <small> and the heading levels
+   are the two places a browser default can walk back into a stylesheet
+   that names no size outside the scale: .plan h2 became .plan h3 and the
+   card's name instantly rendered at the browser's 1.17em. */
+h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
+h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+h3 { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
+h4 { font: 600 var(--t-body)/1.4 Inter, 'Inter fallback', system-ui, sans-serif; }
+small { font-size: var(--t-small); }
+.tip small { font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+
+/* The same reaction on keyboard focus as on hover, and outside the
+   hover guard on purpose. A cue written only inside @media (hover:
+   hover) gives a keyboard user on a touch screen the ring and nothing
+   else: the one visitor the cue is most for. checks/motion.js holds
+   this, and it held it for v13 before this theme existed. */
+.btn:focus-visible { border-color: rgba(255,255,255,.4); background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.1)); }
+html[data-theme="light"] .btn:focus-visible { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.7)); }
+.row:focus-visible, .mi:focus-visible { background: rgba(255,255,255,.08); }
+.out:focus-visible, .node:focus-visible { border-color: var(--amber); }
+.chnav a:focus-visible, .qa summary:focus-visible { background: rgba(255,255,255,.1); }
+html[data-theme="light"] .chnav a:focus-visible, html[data-theme="light"] .qa summary:focus-visible { background: rgba(20,17,23,.07); }
+.sb:focus-visible { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.12)); }
+.a4:focus-visible { background: rgba(255,255,255,.1); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  padding: 12px 16px; background: var(--solid); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: 0 0 10px 0;
+}
+.skip:focus { left: 0; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.display {
+  font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif;
+  letter-spacing: -.035em;
+}
+/* The wordmark headline: white to gold in the dark, solid ink in light. */
+.gradline {
+  background: linear-gradient(180deg, #fff 30%, var(--gold) 135%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-theme="light"] .gradline { background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); }
+.lede { font-size: var(--t-lead); line-height: 1.55; color: var(--mute); max-width: 52ch; }
+.lede strong { color: var(--ink); font-weight: 500; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--t-small); font-weight: 500; color: var(--mute);
+}
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+.note { font-size: var(--t-label); color: var(--mute); }
+/* A link inside a sentence still has to be big enough to press. Padding
+   on an inline box grows the box a finger hits without changing the
+   line it sits on, which is the only way to have both. */
+.note a, .lede a, .ans a, .compare a { padding: 14px 2px; }
+
+/* ------------------------------------------------------------ 5. buttons --
+   Pill shaped glass. The primary one in the dark carries an ember edge
+   that turns slowly: a conic gradient in the border box, with the angle
+   animated through @property so it can be interpolated at all. In light
+   mode it is solid ink with white text and no turning edge. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600; font-size: var(--t-small); text-decoration: none; color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.35);
+  transition: transform var(--t-press) var(--ease-in-out),
+              background var(--t-hover) var(--ease-in-out),
+              border-color var(--t-hover) var(--ease-in-out),
+              box-shadow var(--t-hover) var(--ease-in-out);
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, .34);
+    background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 30px rgba(0,0,0,.4);
+  }
+}
+.btn:active { transform: scale(.97); }
+
+.btn.pri {
+  position: relative; color: #fff;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(rgba(18,16,20,.88), rgba(18,16,20,.88)) padding-box,
+    conic-gradient(from var(--ember-angle), var(--amber), var(--rasp), var(--plum), var(--gold), var(--amber)) border-box;
+  box-shadow: 0 0 28px rgba(244,163,64,.22), inset 0 1px 0 rgba(255,255,255,.12);
+  animation: emberTurn 6s linear infinite;
+}
+@keyframes emberTurn { to { --ember-angle: 360deg; } }
+@media (hover: hover) {
+  .btn.pri:hover {
+    box-shadow: 0 0 40px rgba(244,163,64,.38), inset 0 1px 0 rgba(255,255,255,.16);
+    background:
+      linear-gradient(rgba(30,24,28,.92), rgba(30,24,28,.92)) padding-box,
+      conic-gradient(from var(--ember-angle), var(--amber), var(--rasp), var(--plum), var(--gold), var(--amber)) border-box;
+  }
+}
+html[data-theme="light"] .btn {
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, .95);
+  background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.5));
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(20,17,23,.08), 0 8px 24px rgba(70,40,60,.12);
+}
+@media (hover: hover) {
+  html[data-theme="light"] .btn:hover {
+    border-color: #fff;
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(20,17,23,.1), 0 14px 30px rgba(70,40,60,.16);
+  }
+}
+html[data-theme="light"] .btn.pri {
+  background: var(--ink); border: 1px solid var(--ink); color: #fff;
+  animation: none;
+  box-shadow: 0 10px 30px rgba(20,17,23,.28), inset 0 1px 0 rgba(255,255,255,.18);
+}
+@media (hover: hover) { html[data-theme="light"] .btn.pri:hover { background: #000; } }
+.btn-small { min-height: 44px; padding: 9px 16px; font-size: var(--t-small); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ------------------------------------------------------------- 6. glass --
+   One rule, used by the header, cards, chips, panels and form fields.
+   Body text never sits on glass alone: .glass-solid puts a solid enough
+   ground under the translucent fill so contrast does not depend on what
+   happens to be scrolling behind it. */
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
+  border-radius: 16px;
+}
+.glass-solid { background: var(--solid); background-image: var(--glass-fill); }
+@supports not (backdrop-filter: blur(1px)) {
+  .glass { background: var(--solid); }
+}
+
+/* ----------------------------------------- 7. the header and the sheet ---
+   A floating glass pill. Once the page scrolls it snaps flush to the top
+   edge as a full width strip: never a pinned bar with a gap above it,
+   and never two pinned bars at once. checks/pin.js holds both. */
+/* The header is always the full width of the window and always at the
+   top edge. What changes on scroll is which of its two skins is showing:
+   a floating pill inset from the edges, or a strip flush to them. They
+   crossfade, and neither of them ever moves.
+
+   This is the only way to have both the design and a layout shift of
+   zero. Moving the bar itself, or narrowing it, moves the links inside
+   it, and a bar that rearranges itself while a reader scrolls past is
+   counted against the page even though no text changed. Opacity is
+   painted; position is laid out. */
+.hdr {
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+.hdr::before, .hdr::after {
+  content: ""; position: absolute; z-index: -1;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: opacity var(--t-panel) var(--ease-in-out);
+}
+/* the pill */
+.hdr::before {
+  inset: calc(14px + env(safe-area-inset-top, 0px)) max(12px, calc(50% - 500px)) 0;
+  border-radius: 999px;
+  background: rgba(10, 9, 12, .5);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 30px rgba(0,0,0,.45);
+  opacity: 1;
+}
+/* the strip */
+.hdr::after {
+  inset: 0;
+  background: rgba(10, 9, 12, .78);
+  border-bottom: 1px solid var(--glass-edge);
+  opacity: 0;
+}
+.hdr.is-stuck::before { opacity: 0; }
+.hdr.is-stuck::after { opacity: 1; }
+html[data-theme="light"] .hdr::before {
+  background: rgba(255, 255, 255, .62);
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 1px rgba(20,17,23,.06), 0 10px 30px rgba(70,40,60,.12);
+}
+html[data-theme="light"] .hdr::after {
+  background: rgba(255, 255, 255, .86);
+  border-bottom-color: rgba(20, 17, 23, .1);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .hdr::before { background: #0a090c; }
+  .hdr::after { background: #0a090c; }
+  html[data-theme="light"] .hdr::before, html[data-theme="light"] .hdr::after { background: #fbf9f6; }
+}
+.hdr nav.nav-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 58px; gap: 16px;
+  max-width: 1000px; margin: 0 auto;
+  padding: 0 max(12px, calc(50% - 500px + 20px));
+  padding-left: 20px; padding-right: 8px;
+}
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); }
+
+/* ------------------------------------------------------- the logo ---
+   One drawing, used in five places, read from the file at the root at
+   build time. The letters take currentColor and the dot takes --dot,
+   so a logo picks up whatever it is sitting in rather than being
+   switched between two files.
+
+   The screens inside the product, which is the clip's list, the
+   diagram's core and the stages on the product page, stay dark ember in
+   both themes, so they are left alone below: only the header and the
+   hero follow the page into light. */
+.lg { display: block; width: auto; overflow: visible; aspect-ratio: 3830 / 770; color: #F7F8FB; --dot: #F4A340; }
+.wordmark .lg { height: 26px; }
+.ah .lg, .sh .lg { height: 24px; }
+.brain .lg { height: 30px; margin: 0 auto 6px; }
+/* The hero one is sized by width, because it is the thing the eye lands
+   on and it has to hold its share of the column at every size rather
+   than track a font. */
+.word .lg { width: min(100%, 560px); height: auto; }
+@media (max-width: 980px) { .word .lg { width: min(100%, 420px); } }
+@media (max-width: 640px)  { .word .lg { width: min(100%, 320px); } }
+html[data-theme="light"] .wordmark .lg, html[data-theme="light"] .word .lg { color: #241A1D; --dot: #D9A441; }
+.navr { display: flex; gap: 18px; align-items: center; font-size: var(--t-small); }
+.navr a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; transition: color var(--t-hover) var(--ease-in-out); }
+@media (hover: hover) { .navr a:not(.btn):hover { color: var(--ink); } }
+.navr a[aria-current="page"] { color: var(--ink); }
+
+.themeT {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, .07);
+  transition: background var(--t-hover) var(--ease-in-out), transform var(--t-press) var(--ease-in-out);
+}
+@media (hover: hover) { .themeT:hover { background: rgba(255, 255, 255, .16); } }
+.themeT:active { transform: scale(.97); }
+.themeT svg { width: 18px; height: 18px; }
+.themeT .sun { display: none; }
+html[data-theme="light"] .themeT { background: rgba(255,255,255,.7); border-color: rgba(20,17,23,.14); }
+html[data-theme="light"] .themeT .sun { display: block; }
+html[data-theme="light"] .themeT .moon { display: none; }
+
+.menuT { display: none; width: 44px; height: 44px; border-radius: 50%; place-items: center; border: 1px solid var(--line-strong); background: rgba(255,255,255,.07); }
+.menuT b { display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; margin: 2px 0; }
+html[data-theme="light"] .menuT { background: rgba(255,255,255,.7); border-color: rgba(20,17,23,.14); }
+
+/* the phone sheet */
+.sheet {
+  position: fixed; inset: 0; z-index: 45;
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 84px max(5vw, var(--gutter)) 24px;
+  background: rgba(0, 0, 0, .5);
+}
+.sheet[open] { display: flex; }
+html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
+.sheet-card { width: 100%; max-width: 520px; padding: 10px; border-radius: 22px; }
+.sheet-card a {
+  display: block; padding: 14px 16px; min-height: 48px;
+  font-size: var(--t-body); text-decoration: none; color: var(--ink);
+  border-radius: 14px;
+}
+@media (hover: hover) { .sheet-card a:hover { background: rgba(255,255,255,.08); } }
+@media (hover: hover) { html[data-theme="light"] .sheet-card a:hover { background: rgba(20,17,23,.06); } }
+.sheet-card .btn { width: 100%; margin-top: 8px; }
+
+@media (max-width: 900px) {
+  /* The real logo is wider than the word was when it was set in a
+     serif, and on a phone the header has no room to spare: at 390 it
+     took enough of the row that Book a call wrapped onto three lines.
+     checks/header.js caught that. The logo comes down a little and the
+     button's sides come in, which is enough for the four things in the
+     row to sit on one line with room over. */
+  .wordmark .lg { height: 20px; }
+  .hdr .navr .btn { padding-left: 16px; padding-right: 16px; }
+
+  /* .hdr is on the front of this so it outweighs the rule that lays the
+     links out, which is `.navr a:not(.btn)`. That one counts two classes
+     and an element, this one counted two classes, so the links stayed on
+     at every width: on a phone they were squeezed to about 20px each
+     with their words hanging out of them, over the wordmark, and Book a
+     call wrapped onto three lines. checks/header.js measures that now. */
+  .hdr .navr .nav-link { display: none; }
+  .menuT { display: grid; }
+  .hdr nav.nav-inner { padding-left: 16px; padding-right: 6px; }
+  .navr { gap: 8px; }
+}
+
+/* --------------------------------------------------------- 8. the hero --
+   One spotlight cone and one warm floor glow, over a black stage. */
+.hero {
+  position: relative; overflow: hidden;
+  padding-block: 130px calc(var(--gap-sec) / 2);
+  background:
+    radial-gradient(42% 60% at 70% 0%, rgba(249,196,125,.2), transparent 70%),
+    radial-gradient(36% 24% at 70% 86%, rgba(216,67,106,.16), transparent 70%);
+}
+.hero::before {
+  content: ""; position: absolute; left: 44%; top: -10%; width: 56%; height: 100%;
+  background: conic-gradient(from 180deg at 50% 0%, transparent 158deg,
+    rgba(249,196,125,.1) 170deg, rgba(249,196,125,.16) 180deg,
+    rgba(249,196,125,.1) 190deg, transparent 202deg);
+  filter: blur(16px); pointer-events: none;
+}
+/* There was a full width hairline here, at a fixed percentage of the
+   hero's height. Wherever that percentage landed it drew a line through
+   whatever text happened to be there: the proof line under the buttons
+   at 1440, the clip caption and its Skip and Replay at 1024, the
+   findings inside the frame at 390. A floor under the product is a good
+   idea; a rule across the words is not, and the two are not the same
+   thing. The floor it was imitating is .dev::after, a soft glow that
+   reaches only as far as the laptop. checks/heroline.js fails anything
+   drawn as a line that crosses a run of text. */
+html[data-theme="light"] .hero { background: none; }
+html[data-theme="light"] .hero::before { display: none; }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 56px; align-items: center; }
+.intro-word { font: 500 var(--t-h3)/1.15 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--gold); }
+html[data-theme="light"] .intro-word { color: var(--plum); }
+/* The name here is the real logo, not the word set in a serif. The
+   heading carries the name as visually hidden text so it is still read
+   and still indexed; the drawing beside it is what is seen. The box is
+   the drawing's own, so there is no line height to leave a gap above
+   or below it. */
+.word { margin: 14px 0 0; font-size: 0; line-height: 0; }
+.hero .lede { margin-top: 26px; max-width: 36ch; }
+.hero .cta { margin-top: 30px; }
+.proofline { margin-top: 20px; font-size: var(--t-small); color: var(--mute); max-width: 46ch; }
+
+/* ----------------------------------------------------------- 9. the clip --
+   A laptop on a desk, a phone on a phone. The report is cold grey and
+   blue; Alfredo's list is warm. Everything inside the screen is drawn at
+   a fixed size and scaled, so one set of numbers works at every width. */
+/* The document streams. On a slow connection the hero text lays out before the
+   clip's markup has arrived, so the grid row is only as tall as the text; when
+   the clip lands the row grows and the centred text drops 84.5px. Reserving the
+   clip's height on #app, which is in the page itself and not in the island,
+   means the row is its final height from the first layout.
+   572 screen + 22 lid padding + 44 caption + 44 gap. */
+.hero-grid > #app { min-height: var(--clip-reserve, 0px); }
+.dev { position: relative; }
+.dev::before {
+  content: ""; position: absolute; inset: 10% 6% -8%;
+  background: radial-gradient(closest-side, rgba(216,67,106,.32), transparent);
+  filter: blur(50px); z-index: -1;
+}
+.dev::after {
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -40px; height: 60px;
+  background: radial-gradient(closest-side, rgba(249,196,125,.28), transparent);
+  filter: blur(14px); pointer-events: none;
+}
+html[data-theme="light"] .dev::before { background: radial-gradient(closest-side, rgba(244,163,64,.35), transparent); }
+/* Shorter and lighter in light mode: at the mockup's size and strength
+   it reached under the caption row below the laptop, and grey text on a
+   grey wash measures 1.07 to 1. */
+html[data-theme="light"] .dev::after { bottom: -14px; height: 34px; background: radial-gradient(closest-side, rgba(70,40,60,.14), transparent); }
+.lid {
+  border-radius: 18px 18px 8px 8px; padding: 10px;
+  background: linear-gradient(160deg, #2c2c31, #0c0c0e 45%, #1d1d22);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 50px 120px #000, 0 -20px 80px rgba(249,196,125,.12);
+}
+.base { height: 14px; margin: 0 -4%; border-radius: 0 0 16px 16px; background: linear-gradient(#2a2a2f, #0e0e10); box-shadow: 0 20px 40px #0009; }
+/* The laptop keeps its dark ember in light mode, because it is a
+   drawing of the product and the product is dark. Its shadow does not:
+   a 120px black one is invisible on a black page and is the ground
+   under the caption on a bone one, where grey text on it measures 1.14
+   to 1. */
+html[data-theme="light"] .lid {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 16px 34px rgba(40,20,35,.18), 0 0 0 1px rgba(0,0,0,.14);
+}
+html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); box-shadow: 0 20px 40px rgba(40,20,35,.2); }
+/* The stage's own size, declared here rather than set by script. It
+   used to be a class the island added after it mounted, which changed
+   the frame's aspect ratio one frame into the visit: a 0.139 layout
+   shift on a phone, and the only one on the site. The script reads
+   these back and scales to them.
+
+   It lives on the screen, not on the report, because the report and
+   Alfredo's list are siblings inside it and both have to be laid out at
+   this size and scaled by the same --k. */
+/* The screen is its own container. How much room the list has is set by the
+   frame, not by the window: at 1440 the screen is 677px wide, at 1280 it is
+   625px, and at 1024 it is 489px, because the hero is still two columns at
+   1024 while at 768 it has stacked and the clip has the full width back. So
+   the step down in type is keyed to the screen and not to a viewport
+   breakpoint, which would get 1024 and 768 the wrong way round. */
+.screen { container-type: inline-size; }
+.screen { --dw: 900; --dh: 580; --sh: 572px; }
+.screen {
+  /* A real height, not a proportion. The type inside is written as the
+     token divided by the scale, so it reaches the reader at the token
+     size whatever the frame's width: the content's height in real
+     pixels barely moves between a narrow laptop and a wide one, even
+     though its height in the design box's own units doubles. So the
+     box is given that real height in the stylesheet and nothing writes
+     to it after the page has painted. checks/clipfit.js holds the
+     content inside it at every width; the speed gate holds the shift
+     at zero. */
+  height: var(--sh);
+  position: relative; border-radius: 8px; overflow: hidden;
+  background: #eef0f3;
+  transition: background var(--t-panel) var(--ease-in-out);
+}
+.screen.is-dark { background: #120c14; }
+.pos {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 168px 1fr;
+  font: var(--t-label)/1.35 Inter, 'Inter fallback', system-ui, sans-serif; color: #1f2430;
+}
+.side { background: #262b36; color: #c9ced8; padding: 14px 10px; transition: background var(--t-panel) var(--ease-in-out); }
+.is-dark .side { background: transparent; }
+.loc { color: #fff; font-weight: 600; padding: 4px 8px 12px; border-bottom: 1px solid #ffffff1a; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* One line, always. These sit in a narrow sidebar inside the product
+   screen, and when the web font arrived on a slow connection a label
+   that had fitted on one line in the stand in font wrapped onto two,
+   which moved everything below it. The speed gate allows no shift, and
+   a label that cannot rewrap cannot cause one. */
+.si {
+  padding: 7px 8px; border-radius: 6px; font-size: var(--t-small);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.si.on { background: #ffffff1f; color: #fff; }
+.pmain { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.ptop b { font-size: var(--t-body); }
+.ptop span { font-size: var(--t-label); color: #6b7280; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.kpi {
+  background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px;
+  /* A fixed height, because the labels are different lengths and a
+     label that wraps on one report and not the next moves the chart
+     under it every time the clip changes screen. */
+  height: 58px; overflow: hidden;
+}
+.kpi small { display: block; color: #6b7280; font-size: var(--t-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi b { display: block; font-size: var(--t-lead); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row2 { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; min-height: 0; }
+.cardx { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; overflow: hidden; }
+.cardx .cardx-h { margin: 0 0 8px; font-size: var(--t-small); font-weight: 600; }
+.pbars { flex: 1; display: flex; align-items: flex-end; gap: 5px; }
+.pbars i {
+  flex: 1; height: 100%; background: #4f6bed; border-radius: 3px 3px 0 0;
+  /* scaleY, not height. A bar that grows by changing its height
+     relayouts the chart around it, and every one of those counts
+     against the page's layout shift even though it is a drawing inside
+     a frame that never moves. Scale is painted, not laid out. */
+  transform-origin: bottom; transform: scaleY(var(--h, 0));
+  transition: transform var(--t-panel) var(--ease-arrive);
+}
+/* A fixed row height. These rows sit inside the product screen and
+   the clip animates them away; anything that changed their height mid
+   flight moved the rows below, which the speed gate counts. */
+.tr { display: grid; grid-template-columns: 1fr 54px 74px; gap: 6px; padding: 5px 2px; border-bottom: 1px solid #f1f2f5; font-size: var(--t-label); font-variant-numeric: tabular-nums; height: 30px; box-sizing: border-box; align-items: center; }
+.tr span:not(:first-child) { text-align: right; }
+/* The reason column is one line. When it wrapped, the row grew past its 30px and
+   align-items: center moved the two number columns down by 8.05px: a real layout
+   shift mid animation (0.0003 on the homepage at 1440). */
+.tr span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr.h { color: #6b7280; }
+
+/* the dissolve: every piece of the report is pulled into one point */
+.px { transition: transform .8s cubic-bezier(.55, 0, .25, 1), opacity .7s linear, color var(--t-panel) linear, background var(--t-panel) linear; }
+.is-pull .px { transform: translate(var(--dx), var(--dy)) scale(.05); opacity: 0; color: var(--gold); transition-delay: var(--dl); }
+.is-pull .pbars i { background: var(--amber); }
+.is-pull .kpi, .is-pull .cardx { background: transparent; border-color: transparent; transition: background var(--t-panel) linear, border-color var(--t-panel) linear; }
+.is-pull .ptop, .is-pull .loc { opacity: 0; transition: opacity var(--t-panel) linear; }
+.core {
+  position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 30px 10px #f4a34088, 0 0 80px 30px #d8436a55;
+  transform: scale(0); transition: transform var(--t-panel) var(--ease-arrive);
+}
+.is-lit .core { transform: scale(1); animation: coreBeat 1s ease-in-out infinite; }
+@keyframes coreBeat { 50% { transform: scale(1.35); } }
+
+/* Alfredo's list, which opens out of the point */
+.alf {
+  position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 30% 0, #7b2a6b55, transparent 70%), var(--stage-bg);
+  color: var(--stage-ink); padding: 20px 26px;
+  /* A column, so the footer line sits on the bottom edge of the screen
+     rather than directly under the last finding. The list is the same
+     height whatever the frame; the screen is not, and at 768 that left
+     161px of dead glass under the words. */
+  display: flex; flex-direction: column;
+  /* No script, no clip: the list is simply there and readable. The
+     stylesheet only hides it once the document says it is scripted, and
+     then the clip is what opens it. Nothing a reader needs is built by
+     JavaScript. */
+  transition: clip-path .8s cubic-bezier(.7, 0, .3, 1);
+  font: var(--t-small)/1.4 Inter, 'Inter fallback', system-ui, sans-serif;
+  display: flex; flex-direction: column;
+}
+/* visibility as well as the clip. A sweep that measures contrast off
+   the rendered pixels cannot tell that a clip-path has taken the text
+   away, so it reads the ground twice and calls a ratio of 1.14 a
+   failure. visibility is the one way of hiding that every tool
+   understands, and it comes back the moment the clip opens. */
+/* Alfredo's list fills the screen, scripted or not.
+
+   It used to be laid out at the report's design size, 900 by 580, and
+   scaled to the frame by --k along with everything else inside the
+   screen. The scale is gone: it made every label on the screen reach the
+   reader smaller than the type scale said, and it set --k after paint,
+   which moved the page. What was left behind was the design size without
+   the scale, so the list was laid out for a 900px box inside a screen
+   677px wide at 1440 and 489px at 1024, and the findings ran up to 385px
+   past the right edge with the Try this button cut in half.
+
+   inset: 0, like the report beside it. The list is as wide as the screen
+   and its text wraps inside it. checks/clipfit.js holds every text box
+   inside the screen on all four sides, at every width, in both engines. */
+.js .alf { clip-path: circle(0 at 50% 50%); visibility: hidden; }
+.js .is-open .alf { visibility: visible; }
+/* Once the list is open the report has been pulled into the point and
+   is behind it at opacity zero. Taking it out of sight as well means a
+   pixel sweep does not try to read a ratio off letters that are not
+   there. */
+.js .is-open .pos { visibility: hidden; }
+.js .is-open .alf { clip-path: circle(140% at 50% 50%); }
+.ah { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #ffffff1a; }
+.ah b { font: 500 var(--t-h3)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
+.ah b i { color: var(--amber); font-style: normal; }
+.ah span { font-size: var(--t-label); color: var(--stage-mute); }
+.ah em { font-style: normal; color: var(--gold); }
+.afoot { margin-top: auto; display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--stage-mute); padding-top: 8px; }
+.ar { padding: 13px 4px; border-bottom: 1px solid #ffffff14; }
+.js .ar { transform: translateY(14px); opacity: 0; transition: transform var(--t-panel) var(--ease-arrive), opacity var(--t-expand) linear; }
+.js .ar.is-in { transform: none; opacity: 1; }
+.ar strong { display: block; font: 500 var(--t-h3)/1.22 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.01em; }
+.ar-chips { display: flex; gap: 6px; margin-top: 5px; }
+.ar-chips em { font-style: normal; font-size: var(--t-label); color: var(--stage-mute); border: 1px solid #ffffff26; border-radius: 20px; padding: 2px 9px; }
+/* A narrow frame gets one step less type, so the three findings and the open
+   one's Try this block still fit between the top of the list and the footer
+   line. At 489px wide they ran 78px past the bottom of the screen. */
+@container (max-width: 560px) {
+  .ar { padding: 10px 4px; }
+  .ar strong { font-size: var(--t-lead); line-height: 1.25; }
+  .ar-chips { margin-top: 4px; }
+}
+.tryl { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
+.tryl > div { overflow: hidden; }
+.ar.is-ex .tryl { grid-template-rows: 1fr; }
+.tryin { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tryin p { flex: 1 1 220px; padding: 9px 12px; border-radius: 10px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); font-size: var(--t-small); }
+/* These are a drawing of what the product offers, not controls: there
+   is nothing behind them to press. Drawn as pill buttons they invited a
+   click that could never happen, so they are labels now: a tag shape,
+   no raised fill, no button height. */
+.fb { font-weight: 600; font-size: var(--t-small); border-radius: 8px; padding: 5px 10px; display: inline-flex; align-items: center; background: rgba(249,196,125,.16); color: var(--gold); border: 1px solid rgba(249,196,125,.34); }
+.fb.q { background: transparent; color: var(--stage-mute); border: 1px solid rgba(255,255,255,.18); }
+.cur.is-click { animation: curClick var(--t-panel) var(--ease-in-out); }
+@keyframes curClick { 50% { scale: .8; } }
+.cur {
+  position: absolute; left: 0; top: 0; width: 22px; height: 22px;
+  transform: translate(var(--cx, 600px), var(--cy, 360px));
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1), opacity var(--t-panel) linear;
+  filter: drop-shadow(0 2px 3px #0006); pointer-events: none;
+}
+.is-pull .cur { opacity: 0; }
+.cap {
+  position: relative;
+  /* A grid, not a flex row. The caption changes with every beat of the
+     clip, and in a flex row a longer caption squeezes the progress line
+     beside it: a layout shift three times a visit, for nothing. In a
+     grid the columns are fixed shares and the text changes inside its
+     own box. */
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+  gap: 8px 12px; margin-top: 30px; font-size: var(--t-small); color: var(--mute);
+}
+.cap .prog { grid-column: 1 / -1; order: 3; }
+@media (min-width: 720px) {
+  /* The progress bar has a minimum of its own, so its column needs the same
+     floor: in a plain 1fr it was laid out 40px narrower than the bar and the
+     bar ran across the word Skip. The caption is what yields. */
+  .cap { grid-template-columns: minmax(0, 18em) minmax(80px, 1fr) auto auto; }
+  .cap .prog { grid-column: auto; order: 0; }
+}
+/* At laptop widths the caption gets a column wide enough for the
+   longest of the three on one line. It was 18em, about 234px, at every
+   width above 720, and the longest caption measures 295px, so on a 1440
+   screen it wrapped to two lines beside a progress line with room to
+   spare next to it. The column is a fixed 300px rather than max-content
+   so that it does not change size as the caption changes, which is the
+   layout shift the share based columns were chosen to avoid in the
+   first place. Below this it may wrap, and the reserved height keeps
+   that from moving anything. */
+@media (min-width: 1024px) {
+  .cap { grid-template-columns: minmax(0, 300px) minmax(80px, 1fr) auto auto; }
+}
+/* Room for the longest caption, reserved. The three captions are
+   different lengths and the last one wraps where the first does not, so
+   without this the row grows by a line part way through the clip. */
+.cap-text { min-width: 0; display: flex; align-items: center; min-height: 2.9em; }
+/* One line fits up here, so there is no second line to reserve. This
+   has to come after the rule above, not beside the columns it belongs
+   with: same specificity, and the later one wins. */
+@media (min-width: 1024px) { .cap-text { min-height: 1.6em; } }
+.prog { flex: 1; min-width: 80px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); }
+.clipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); font-weight: 600; color: var(--mute); padding: 10px 8px; min-height: 44px; border-radius: 999px; }
+@media (hover: hover) { .clipbtn:hover { color: var(--ink); } }
+
+/* phone: a width, not a class the script adds after the fact */
+@media (max-width: 639px) {
+  .screen { --dw: 360; --dh: 660; --sh: 652px; }
+  .ah .lg { height: 22px; }
+  .dev .lid { border-radius: 40px; padding: 10px; max-width: 360px; margin: 0 auto; }
+  .dev .base { display: none; }
+  /* The frame is as wide as the page gives it. aspect-ratio with a fixed
+     height turned 652px into a fixed 356px of width whatever the page was,
+     so below about 392px the screen hung over the edge and the cards inside
+     it reached the gutter and then ran past it. The height is the same at
+     every width, which is what keeps the whole list in view down there. */
+  .dev .screen { aspect-ratio: auto; width: 100%; height: var(--sh); border-radius: 30px; }
+  .dev .pos { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .dev .side { display: flex; gap: 6px; padding: 40px 10px 10px; overflow: hidden; }
+  .dev .loc { display: none; }
+  .dev .si { white-space: nowrap; flex: none; }
+  .dev .kpis { grid-template-columns: 1fr 1fr; }
+  .dev .kpi:nth-child(n+3) { display: none; }
+  .dev .row2 { grid-template-columns: 1fr; grid-template-rows: 120px 1fr; }
+  .dev .alf { padding: 44px 18px 18px; }
+  .dev .ah { flex-wrap: wrap; gap: 6px; }
+  .dev .ar strong { font-size: var(--t-lead); }
+}
+
+/* ------------------------------------------ 10. the whole business scene -- */
+.scene { position: relative; padding-block: calc(var(--gap-sec) / 2); background: radial-gradient(40% 50% at 50% 55%, rgba(123,42,107,.14), transparent 70%); }
+html[data-theme="light"] .scene { background: none; }
+.scene .say { margin-top: 14px; font-size: var(--t-lead); color: var(--mute); }
+.bw { position: relative; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,.5fr) minmax(0,1.15fr); gap: 56px; align-items: center; margin-top: 36px; }
+#wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.srcs, .outs { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
+.node {
+  border-radius: 14px; padding: 11px 14px;
+  background: var(--glass-fill); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
+  transition: border-color var(--t-panel) var(--ease-in-out), box-shadow var(--t-panel) var(--ease-in-out), filter var(--t-panel) var(--ease-in-out);
+}
+.node b { display: block; font-size: var(--t-body); font-weight: 600; }
+.node small { display: block; font-size: var(--t-small); color: var(--mute); margin-top: 1px; }
+.node.on { border-color: rgba(244,163,64,.75); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }
+.bw.is-act .node:not(.on) { filter: brightness(.82); }
+.bw.is-act .node:not(.on) small { color: var(--mute); }
+html[data-theme="light"] .node.on { border-color: var(--rasp); box-shadow: 0 0 0 1px var(--rasp), 0 14px 34px rgba(216,67,106,.18); }
+html[data-theme="light"] .bw.is-act .node:not(.on) { filter: none; opacity: .5; }
+.brain {
+  position: relative; z-index: 1; justify-self: center;
+  width: min(100%, 190px); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle, #2e1a2c, #0a080b 72%);
+  border: 1px solid rgba(249,196,125,.4);
+  box-shadow: 0 0 70px rgba(216,67,106,.4), inset 0 1px 0 rgba(255,255,255,.14);
+  color: var(--stage-ink);
+}
+html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #120c14 72%); border-color: rgba(123,42,107,.5); }
+.brain b { font: 500 var(--t-h3)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
+.brain b i { color: var(--amber); font-style: normal; }
+.brain span { font-size: var(--t-label); color: var(--stage-mute); margin-top: 8px; padding: 0 18px; }
+.ring { position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(244,163,64,.27); animation: ringOut 3s ease-out infinite; }
+@keyframes ringOut { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.18); opacity: 0; } }
+.out {
+  position: relative;
+  display: block; width: 100%; text-align: left; border-radius: 16px; padding: 13px 16px;
+  background: var(--glass-fill); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
+  transition: border-color var(--t-panel) var(--ease-in-out), filter var(--t-panel) var(--ease-in-out), transform var(--t-press) var(--ease-in-out);
+}
+.out:active { transform: scale(.98); }
+/* ------------------------------------------- the two growth labels ---
+   Every finding in the diagram says which of the two reasons it is
+   there for: more people through the door, or more of what they already
+   spend staying with you. Green for the first, gold for the second, and
+   in light mode both go darker, because a pale green on bone is a
+   colour rather than a word anyone can read. */
+.kind {
+  display: inline-block; margin-bottom: 6px;
+  font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; letter-spacing: .01em;
+  padding: 4px 9px; border-radius: 20px;
+  border: 1px solid rgba(131,225,182,.45); color: var(--worked);
+}
+.kind.keep { border-color: rgba(249,196,125,.45); color: var(--gold); }
+html[data-theme="light"] .kind { color: var(--worked-ink); border-color: rgba(16,103,74,.4); }
+html[data-theme="light"] .kind.keep { color: #8a4c12; border-color: rgba(138,76,18,.4); }
+
+.out strong { display: block; font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.out small { display: block; margin-top: 5px; font-size: var(--t-small); color: var(--mute); }
+.out .do { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
+.out .do > span { overflow: hidden; display: block; font-size: var(--t-small); }
+.out .do > span i { display: block; margin-top: 8px; font-style: normal; padding: 8px 11px; border-radius: 9px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); }
+/* Heavier, without changing the box. Growing the border from 1px to
+   2px moved every finding beside it, which the speed gate counts as a
+   layout shift and allows none of. An inset shadow draws the same
+   extra weight and takes no space. */
+.out.on { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber), inset 0 1px 0 var(--glass-top), var(--glass-shadow); }
+.out.on::after {
+  content: "Selected"; position: absolute; top: 10px; right: 12px;
+  font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--accent-ink);
+}
+.node.on { box-shadow: inset 0 0 0 1px rgba(244,163,64,.75), inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }
+.out.is-picked .do { grid-template-rows: 1fr; }
+.bw.is-act .out:not(.on) { filter: brightness(.6); }
+html[data-theme="light"] .out.on { border-color: var(--rasp); box-shadow: 0 0 0 1px var(--rasp), 0 14px 34px rgba(216,67,106,.18); }
+html[data-theme="light"] .bw.is-act .out:not(.on) { filter: none; opacity: .5; }
+.steps { display: flex; gap: 6px; margin-top: 22px; align-items: center; font-size: var(--t-label); color: var(--mute); flex-wrap: wrap; }
+.steps i { width: 22px; height: 3px; border-radius: 3px; background: var(--line-strong); transition: background var(--t-panel) var(--ease-in-out), width var(--t-panel) var(--ease-in-out); }
+.steps i.on { background: var(--amber); width: 36px; }
+
+/* --------------------------------- 11. the close band and the offer ------ */
+.close {
+  position: relative;
+  padding-block: calc(var(--gap-sec) / 2);
+  background: radial-gradient(50% 70% at 50% 0, rgba(249,196,125,.14), transparent 70%);
+}
+/* In light the close is an ink slab with a rounded top, and it used to float
+   40px below the section above it. That 40px sat on top of the section gap
+   token, so the one place on the site where light and dark had different
+   rhythm was the last thing a reader sees: 144px against 104px at 1440, and
+   104px against 64px on a phone. The rounded corners are what mark the slab;
+   they do not need the margin to do it. */
+html[data-theme="light"] .close { background: var(--ink); color: #f5f1ec; border-radius: 40px 40px 0 0; }
+.close .back { font: 500 var(--t-display)/.95 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.05em; }
+.close .back i { font-style: normal; color: var(--gold); }
+.close .lead { margin-top: 26px; font: 500 var(--t-h3)/1.3 Newsreader, 'Newsreader fallback', Georgia, serif; max-width: 30ch; }
+html[data-theme="light"] .close .lead { color: #f5f1ec; }
+.offer {
+  margin-top: 48px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: 32px; align-items: center; border-radius: 22px; padding: 28px;
+  background: var(--glass-fill); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(244,163,64,.3);
+  box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
+}
+html[data-theme="light"] .offer {
+  background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.16); color: #f5f1ec;
+}
+.offer h3 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; }
+.offer p { margin-top: 10px; color: var(--mute); }
+html[data-theme="light"] .offer p { color: #c3bac0; }
+html[data-theme="light"] .offer .btn { color: var(--ink); }
+html[data-theme="light"] .offer .btn.pri { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.spots { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 5px; margin-top: 16px; }
+.spots i { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); }
+.spots i.t { background: var(--amber); }
+.offer .cta { margin-top: 0; justify-content: flex-end; }
+
+/* ------------------------------------------------ 12. the product page ---- */
+/* The page hero. It used to be a headline in the left half and nothing
+   at all in the right, followed by a gap: at 1440 that left about half
+   the width empty on four pages, which checks/heroes.js now refuses.
+   Each one carries something on the right built from what is already
+   further down that page, so the hero says what the page is about
+   rather than only naming it. On a phone the two stack and the visual
+   sits under the lede. The bottom padding is ordinary section spacing
+   now rather than the larger gap it had. */
+.phero { position: relative; padding-block: 150px calc(var(--gap-sec) / 2); background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
+/* The product hero is one column and the chapter strip follows it
+   immediately, so the strip is on the first screen of a phone. */
+.phero + .band .chwrap { margin-top: 0; }
+body:has(.phero > .wrap:not(.phero-grid)) .phero { padding-bottom: 28px; }
+/* The first part follows the strip, not a section gap: the strip is the
+   thing between them and it has its own padding. */
+.chwrap + .ch { padding-top: 20px; }
+html[data-theme="light"] .phero { background: none; }
+.phero h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
+.phero .lede { margin-top: 20px; }
+.phero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 56px; align-items: center; }
+@media (max-width: 980px) { .phero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* ------------------------------------------- what sits in a hero ---
+   Four shapes, each made of the page's own content: the plan prices,
+   the four answers, the three steps, and a couple of questions. They
+   share the glass and the ember of everything else. */
+.hero-vis { display: grid; gap: 10px; }
+.hero-vis .vis-label { font-size: var(--t-label); color: var(--mute); }
+
+/* the plan prices */
+.vis-plans { display: grid; gap: 8px; }
+.vis-plan {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-radius: 16px;
+}
+.vis-plan b { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.vis-plan .vis-price { font: 500 var(--t-h2)/1 Newsreader, 'Newsreader fallback', Georgia, serif; font-variant-numeric: tabular-nums; }
+.vis-plan .vis-price small { font: 400 var(--t-small)/1 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); margin-left: 6px; }
+.vis-plan.is-best { border-color: rgba(244,163,64,.45); }
+.vis-plan.is-best .vis-price { color: var(--accent-ink); }
+
+/* the four answers */
+.vis-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vis-answer {
+  display: flex; align-items: center; gap: 9px; padding: 13px 15px; border-radius: 14px;
+  font-size: var(--t-small); border-color: color-mix(in srgb, var(--c) 40%, transparent);
+}
+.vis-answer i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.vis-answer i.h { background: transparent; border: 2px solid var(--c); }
+.vis-answer span { color: var(--c-ink); font-weight: 500; }
+
+/* the three steps */
+.vis-steps { display: grid; gap: 8px; counter-reset: vs; }
+.vis-step { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; }
+.vis-step::before {
+  counter-increment: vs; content: counter(vs);
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-size: var(--t-label); font-weight: 600;
+  background: rgba(244,163,64,.16); color: var(--accent-ink);
+}
+.vis-step b { display: block; font-size: var(--t-small); }
+.vis-step small { display: block; margin-top: 2px; font-size: var(--t-label); color: var(--mute); }
+
+/* a question or two, already open */
+.vis-qs { display: grid; gap: 8px; }
+.vis-q { padding: 15px 17px; border-radius: 16px; }
+.vis-q b { display: block; font-size: var(--t-small); }
+.vis-q p { margin-top: 6px; font-size: var(--t-small); color: var(--mute); }
+
+/* the one real number on the product page */
+.vis-real { padding: 22px 24px; border-radius: 18px; }
+.vis-real .figure { font: 500 var(--t-h2)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--worked); }
+html[data-theme="light"] .vis-real .figure { color: var(--worked-ink); }
+.vis-real p { margin-top: 10px; font-size: var(--t-small); }
+
+/* The chapter strip is the only thing that pins on this page, and it
+   pins flush to the top edge. The header above it scrolls away: two
+   pinned bars is what checks/pin.js refuses. */
+body.pins-chapters .hdr, body.pins-chapters .hdr.is-stuck { position: absolute; }
+.chwrap {
+  position: sticky; top: 0; z-index: 30;
+  margin: 0 calc(50% - 50vw);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(5vw, var(--gutter)) 10px;
+  background: rgba(8, 7, 10, .82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+}
+html[data-theme="light"] .chwrap { background: rgba(243, 239, 233, .9); }
+@supports not (backdrop-filter: blur(1px)) {
+  .chwrap { background: #08070a; }
+  html[data-theme="light"] .chwrap { background: #f3efe9; }
+}
+.chnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 1240px; margin: 0 auto; }
+.chnav::-webkit-scrollbar { display: none; }
+.chnav a {
+  flex: none; padding: 10px 15px; min-height: 44px; display: inline-flex; align-items: center;
+  border-radius: 999px; font-size: var(--t-small); font-weight: 500; color: var(--mute); text-decoration: none;
+  transition: background var(--t-hover) var(--ease-in-out), color var(--t-hover) var(--ease-in-out);
+}
+@media (hover: hover) { .chnav a:hover { color: var(--ink); } }
+.chnav a.on { background: rgba(255,255,255,.12); color: var(--ink); }
+html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
+
+.ch { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 56px; align-items: center; padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
+.ch.flip .txt { order: 2; }
+.ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
+.ch .txt p { margin-top: 16px; font-size: var(--t-lead); color: var(--mute); max-width: 42ch; }
+.proof { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(131,225,182,.35); background: rgba(131,225,182,.08); font-size: var(--t-small); max-width: 46ch; color: var(--ink); }
+.proof b { color: var(--worked); font-weight: 600; }
+html[data-theme="light"] .proof { border-color: rgba(21,106,73,.4); background: rgba(21,106,73,.07); }
+html[data-theme="light"] .proof b { color: #156a49; }
+
+/* The stage keeps its dark ember in both themes: it is a drawing of the
+   product, and the product is dark. */
+.stage {
+  --ink: var(--stage-ink); --mute: var(--stage-mute);
+  position: relative; color: var(--stage-ink);
+  border-radius: 24px; padding: 24px; min-height: 380px;
+  background: radial-gradient(80% 70% at 20% 0, rgba(123,42,107,.5), transparent 70%), var(--stage-bg);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 40px 100px rgba(0,0,0,.55), 0 0 80px rgba(216,67,106,.12);
+}
+html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
+.sh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: var(--t-label); color: var(--stage-mute); }
+.sh b { font: 500 var(--t-h3)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--stage-ink); letter-spacing: -.04em; }
+.sh b i { font-style: normal; color: var(--amber); }
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  width: 100%; text-align: left; padding: 13px 6px; min-height: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.08); font-size: var(--t-small); border-radius: 8px;
+  color: var(--stage-ink);
+  transition: background var(--t-hover) var(--ease-in-out);
+}
+@media (hover: hover) { .row:hover { background: rgba(255,255,255,.05); } }
+.row > span:last-child { font-variant-numeric: tabular-nums; color: var(--stage-mute); white-space: nowrap; }
+.row.hot, .row.hot > span:last-child { color: var(--gold); }
+.det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
+.det > div { overflow: hidden; }
+.det.open { grid-template-rows: 1fr; }
+.tip { margin: 10px 6px 6px; padding: 12px 14px; border-radius: 12px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); font-size: var(--t-small); }
+.tip small { display: block; color: var(--stage-mute); margin-bottom: 4px; }
+.sb {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 16px; border-radius: 999px;
+  font-weight: 600; font-size: var(--t-small);
+  border: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+  color: #fff;
+  transition: transform var(--t-press) var(--ease-in-out), background var(--t-hover) var(--ease-in-out);
+}
+@media (hover: hover) { .sb:hover { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08)); } }
+.sb:active { transform: scale(.97); }
+.sb.go { background: var(--stage-ink); color: #120c14; border-color: #fff; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bars2 { display: grid; gap: 14px; margin-top: 18px; }
+.b2 { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; font-size: var(--t-small); color: var(--stage-mute); }
+.b2 b { color: var(--stage-ink); font-weight: 600; white-space: nowrap; }
+.trk { grid-column: 1/-1; height: 12px; border-radius: 12px; background: rgba(255,255,255,.08); overflow: hidden; }
+.trk i { display: block; height: 100%; border-radius: 12px; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); transform-origin: left; transition: transform var(--t-panel) var(--ease-arrive); }
+.js .trk i { transform: scaleX(0); }
+.js .is-seen .trk i { transform: scaleX(1); }
+.trk i.cost { background: linear-gradient(90deg, var(--rasp), var(--backfired)); }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); margin: 6px 0 16px; }
+.seg button { padding: 10px 15px; min-height: 44px; border-radius: 999px; font-size: var(--t-small); font-weight: 600; color: var(--stage-mute); transition: background var(--t-hover) var(--ease-in-out), color var(--t-hover) var(--ease-in-out); }
+.seg button[aria-pressed="true"] { background: rgba(255,255,255,.16); color: #fff; }
+/* Both sets of chips live in the same grid cell, so the row is as tall as
+   the taller of the two and pressing the toggle moves nothing below it. The
+   set that is off is at visibility: hidden once it has faded, which takes it
+   out of the page for a reader, for a screen reader and for every check that
+   walks the document, rather than leaving words sitting at opacity 0. */
+.chipstack, .saystack { display: grid; }
+.chipstack > .chipset, .saystack > .vs { grid-area: 1 / 1; }
+.chipset, .vs {
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--t-fade) linear, visibility 0s linear var(--t-fade);
+}
+.chipset.is-on, .vs.is-on {
+  opacity: 1; visibility: visible;
+  transition: opacity var(--t-fade) linear, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chipset, .vs, .chipset.is-on, .vs.is-on { transition: none; }
+}
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 9px 13px; border-radius: 999px; font-size: var(--t-small); border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+.chip.g { border-color: rgba(131,225,182,.5); color: var(--worked); }
+.chip.r { border-color: rgba(255,171,150,.5); color: var(--backfired); }
+.vs { margin-top: 18px; font-size: var(--t-small); color: var(--stage-mute); }
+.pair { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 28px 0 18px; flex-wrap: wrap; }
+.pill { padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font: 500 var(--t-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
+.plus { font-size: var(--t-h3); color: var(--amber); }
+.dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--amber); }
+.dots i.o { background: transparent; border: 2px solid rgba(255,255,255,.35); }
+.kp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 10px; }
+.kp div { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 12px 14px; background: rgba(255,255,255,.05); }
+.kp small { display: block; font-size: var(--t-small); color: var(--stage-mute); }
+.kp b { font: 500 var(--t-h3)/1.1 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.mi { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 6px; min-height: 48px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: var(--t-small); color: var(--stage-ink); }
+.mi .tag { font-size: var(--t-label); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,.2); color: var(--stage-mute); white-space: nowrap; }
+.mi .tag.f { border-color: var(--amber); color: var(--gold); }
+.mi .tag.ok { border-color: var(--worked); color: var(--worked); }
+.ans4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.a4 { text-align: left; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: var(--pad-card); background: rgba(255,255,255,.05); color: var(--stage-ink); transition: border-color var(--t-hover) var(--ease-in-out), background var(--t-hover) var(--ease-in-out), transform var(--t-press) var(--ease-in-out); }
+.a4:active { transform: scale(.98); }
+.a4 b { display: flex; align-items: center; gap: 8px; font-size: var(--t-small); }
+.a4 b i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.a4 b i.h { background: transparent; border: 2px solid var(--c); }
+.a4 span { display: block; margin-top: 6px; font-size: var(--t-small); color: var(--stage-mute); }
+.a4[aria-pressed="true"] { border-color: var(--c); background: rgba(255,255,255,.1); }
+.a4ex { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.05); font-size: var(--t-small); min-height: 72px; }
+.chat { display: flex; flex-direction: column; gap: 12px; min-height: 220px; }
+.bub { max-width: 86%; padding: 12px 14px; border-radius: 16px; font-size: var(--t-small); line-height: 1.45; }
+.bub.me { align-self: flex-end; background: rgba(255,255,255,.14); border-bottom-right-radius: 4px; }
+.bub.al { align-self: flex-start; background: rgba(244,163,64,.12); border: 1px solid rgba(244,163,64,.32); border-bottom-left-radius: 4px; }
+.typing { display: inline-flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: typeDot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typeDot { 50% { opacity: .25; } }
+.qs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); }
+.stage-foot { font-size: var(--t-small); color: var(--stage-mute); margin-top: 14px; }
+.wdate { background: #1d1520; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 10px; font: inherit; min-height: 44px; }
+
+.endcta { padding-block: calc(var(--gap-sec) / 2); text-align: center; background: radial-gradient(45% 70% at 50% 100%, rgba(216,67,106,.16), transparent 70%); }
+html[data-theme="light"] .endcta { background: none; }
+.endcta h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.035em; }
+.endcta p { margin: 16px auto 0; color: var(--mute); font-size: var(--t-lead); max-width: 48ch; }
+.endcta .cta { justify-content: center; margin-top: 26px; }
+
+/* ----------------------- 13. pricing, why trust it, about, questions ----- */
+.sec { padding-block: calc(var(--gap-sec) / 2); }
+.sec > .wrap > .lede, .sec .sec-lede { margin-top: var(--gap-lead); max-width: var(--measure); }
+.sec h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.sec > .wrap > .lede, .sec .sec-lede { margin-top: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; align-items: stretch; }
+/* The margin above clears a heading. A grid that is the first
+   thing in its section has no heading to clear. */
+.sec > .wrap > .grid3:first-child { margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+
+.plan { border-radius: 20px; padding: var(--pad-card); display: flex; flex-direction: column; gap: 12px; }
+.plan.is-best { border-color: rgba(244,163,64,.45); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 50px rgba(244,163,64,.14), var(--glass-shadow); }
+/* No text-transform. The YAML says "The full picture" and the page used
+   to shout it back as THE FULL PICTURE, which was the one thing on the
+   site set in capitals. The tracking goes with it: letter spacing is
+   for capitals, and sentence case does not want it. */
+.plan-flag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: var(--t-label); font-weight: 600; color: var(--gold); border: 1px solid rgba(244,163,64,.45); }
+html[data-theme="light"] .plan-flag { color: #8a4c12; border-color: rgba(138,76,18,.4); }
+.plan h3 { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.plan .who { color: var(--mute); font-size: var(--t-small); }
+.plan .price { font: 500 var(--t-h1)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.plan .price small { font: 400 var(--t-small)/1 Inter, 'Inter fallback', sans-serif; color: var(--mute); margin-left: 8px; }
+.plan ul { display: grid; gap: 12px; align-content: start; margin-top: 4px; }
+.plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: var(--t-body); line-height: 1.45; color: var(--ink); }
+.plan li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--amber); }
+.plan .btn { margin-top: auto; }
+.band-offer {
+  margin-top: 36px; border-radius: 22px; padding: 26px;
+  background: var(--glass-fill); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(244,163,64,.35);
+  box-shadow: inset 0 1px 0 var(--glass-top), 0 0 60px rgba(244,163,64,.14), var(--glass-shadow);
+}
+.compare { display: grid; gap: 10px; margin-top: 24px; }
+.compare li { padding: 14px 16px; border-radius: 14px; font-size: var(--t-small); color: var(--ink); }
+.compare-gold { border-color: rgba(244,163,64,.4); }
+.compare-gold b { color: var(--gold); }
+html[data-theme="light"] .compare-gold b { color: #8a4c12; }
+
+.qa { border-radius: 16px; overflow: hidden; }
+.qa + .qa { margin-top: 10px; }
+.qa summary {
+  list-style: none; cursor: pointer; padding: 16px 18px; min-height: 48px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  font-size: var(--t-body); font-weight: 500;
+  transition: background var(--t-hover) var(--ease-in-out);
+}
+.qa summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .qa summary:hover { background: rgba(255,255,255,.06); } }
+@media (hover: hover) { html[data-theme="light"] .qa summary:hover { background: rgba(20,17,23,.05); } }
+.qa summary b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); font-weight: 400; transition: transform var(--t-expand) var(--ease-arrive); }
+.qa[open] summary b { transform: rotate(45deg); }
+.qa .ans { padding: 0 18px 18px; color: var(--mute); font-size: var(--t-body); }
+.qa-group + .qa-group { margin-top: 36px; }
+.qa-group h3 { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; margin-bottom: 14px; }
+
+/* The index of the groups, beside the list rather than above it, so the
+   four columns the questions do not use carry something a reader wants. */
+.qa-index { position: sticky; top: 96px; display: grid; gap: 10px; align-content: start; }
+.qa-index a { font-size: var(--t-small); color: var(--mute); padding: 12px 0 12px 12px; min-height: 44px; display: flex; align-items: center; border-left: 2px solid var(--line); }
+.qa-index a:hover { color: var(--ink); border-left-color: var(--amber); }
+
+/* The five columns beside the form. */
+.form-aside { border-left: 1px solid var(--line); padding-left: 20px; }
+.form-aside ul { display: grid; gap: 10px; margin-top: 14px; }
+.form-aside li { font-size: var(--t-body); color: var(--ink); padding-left: 18px; position: relative; }
+.form-aside li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.form-aside .note { margin-top: 18px; }
+
+/* ------------------------------------------------- the price comparison --
+   The same figures as the rows they replace, drawn to one scale so the
+   difference is visible rather than calculated. */
+.bars { display: grid; gap: var(--gap-card); margin-top: var(--gap-content); }
+.bar { display: grid; grid-template-columns: minmax(0, 20ch) minmax(0, 1fr) minmax(0, 24ch); gap: 18px; align-items: center; }
+.bar-name { font-size: var(--t-body); color: var(--ink); }
+.bar-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+html[data-theme="light"] .bar-track { background: rgba(20,17,23,.07); }
+.bar-track i { display: block; height: 100%; border-radius: 999px; background: rgba(255,255,255,.22); }
+html[data-theme="light"] .bar-track i { background: rgba(20,17,23,.22); }
+.bar.is-ours .bar-track i { background: linear-gradient(90deg, var(--amber), var(--gold)); }
+.bar.is-ours .bar-name { font-weight: 600; }
+.bar-fig { display: grid; }
+.bar-fig b { font-size: var(--t-body); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar-fig small { color: var(--mute); }
+.bar.is-ours .bar-fig b { color: var(--accent-ink); }
+@media (max-width: 760px) {
+  .bar { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bar-track { height: 14px; }
+}
+/* The one line under the scale, and the plan cards' held badge space. */
+.compare-gold { color: var(--ink); max-width: var(--measure); }
+/* A fixed height, so the held space is identical whether the badge has
+   words in it or not: an empty span has no line box and the middle card
+   sat four pixels lower than its neighbours. */
+.plan-flag { box-sizing: border-box; height: 30px; align-items: center; }
+.plan-flag:empty { visibility: hidden; }
+.plan-flag[aria-hidden="true"] { visibility: hidden; }
+.plan-lead { font-size: var(--t-small); color: var(--mute); margin-top: 4px; }
+/* The food truck card: the same frame as the photographed ones, with a
+   drawing where their photograph is. */
+.place-drawn .place-art {
+  aspect-ratio: 3 / 2; display: grid; place-items: center; color: var(--amber);
+  background: radial-gradient(70% 70% at 50% 40%, rgba(244,163,64,.16), transparent 70%);
+}
+.place-drawn .place-art svg { width: 62%; height: auto; }
+html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); background: radial-gradient(70% 70% at 50% 40%, rgba(244,163,64,.2), transparent 70%); }
+/* The hero cards that replaced heroes repeating the section below. */
+.vis-record, .vis-ask { padding: var(--pad-card); border-radius: 18px; }
+.vis-record-date { color: var(--mute); }
+.vis-record-answer { color: var(--c-ink, var(--ink)); }
+.vis-ask .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+/* The weekly list in miniature, in the product hero. */
+/* The five sources, in the product hero. Five rows of one line each, so the
+   column reads as a list of inputs rather than as three findings, which is
+   what the This week part below it is. */
+.vis-srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vis-src { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: baseline;
+           padding: 12px 16px; border-radius: 12px; }
+.vis-src small { color: var(--mute); }
+@media (max-width: 640px) { .vis-src { grid-template-columns: 1fr; gap: 2px; } }
+
+.vis-week { display: grid; gap: var(--gap-card); }
+.vis-wrow { padding: 16px 18px; border-radius: 14px; display: grid; gap: 4px; }
+.vis-wrow b { font-size: var(--t-body); font-weight: 600; }
+.vis-wrow small { color: var(--mute); }
+/* The header button sits in a fixed row: it keeps to one line. */
+.nav-cta { white-space: nowrap; }
+
+/* The price is a term of the offer, so it is not set in the colour the
+   page uses for what a reader may skip. */
+.offer .t-strong, .close .t-strong { color: var(--ink-strong); }
+html[data-theme="light"] .close .t-strong { color: #ffffff; }
+.card-label { margin-top: 14px; color: var(--mute); }
+.card-label:first-letter { text-transform: none; }
+.lede-setup { color: var(--mute); }
+.hero .lede strong { font-weight: 500; color: var(--ink-strong); }
+.close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
+html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
+/* Equal heights, and the buttons on one baseline across the three. */
+.plan { height: 100%; }
+.plan ul { flex: 1 1 auto; }
+.plan .btn { margin-top: auto; }
+@media (max-width: 900px) { .form-aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
+@media (max-width: 900px) {
+  .qa-index { position: static; grid-auto-flow: column; justify-content: start; gap: 14px; margin-bottom: 8px; overflow-x: auto; }
+  .qa-index a { border-left: 0; padding: 10px 0; min-height: 44px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+}
+
+.promise { border-radius: 18px; padding: var(--pad-card); }
+.promise h3 { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.promise p { margin-top: 8px; color: var(--mute); font-size: var(--t-small); }
+.verdicts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 28px; }
+.verdict { border-radius: 16px; padding: var(--pad-card); border-top: 3px solid var(--c); }
+.verdict b { display: flex; align-items: center; gap: 8px; font-size: var(--t-body); color: var(--c-ink, var(--ink)); }
+.verdict b i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.verdict b i.h { background: transparent; border: 2px solid var(--c); }
+.verdict p { margin-top: 8px; font-size: var(--t-small); color: var(--mute); }
+.real { border-radius: 20px; padding: 24px; border-color: rgba(131,225,182,.4); }
+.real .figure { font: 500 var(--t-h1)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--worked); letter-spacing: -.03em; }
+html[data-theme="light"] .real .figure { color: #156a49; }
+.ledger { display: grid; gap: 2px; margin-top: 18px; }
+/* The change is the row's content, so it is set at body. The date beside it is
+   metadata and stays at small. Every row is the same height. */
+.lrow { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 16px; padding: 16px 4px 8px; border-bottom: 0; font-size: var(--t-body); line-height: var(--lh-body); align-items: baseline; }
+.lrow .date { color: var(--mute); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.lrow .verdict-word { font-weight: 600; color: var(--c-ink, var(--c)); white-space: nowrap; }
+/* A shade lighter than the muted token. At 14px over glass the token
+   measures 4.30 and 4.43 against a floor of 4.5, which is the kind of
+   miss that only a sweep of the rendered pixels finds. */
+/* The note belongs to the row above it, so the pair is the unit that carries the
+   rule between entries, not the row on its own. */
+.lnote { grid-column: 2 / -1; color: var(--mute); font-size: var(--t-small); line-height: var(--lh-body); margin: 0 0 0 112px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+.steps-list { display: grid; gap: 14px; margin-top: 24px; counter-reset: s; }
+.step { border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,163,64,.45); color: var(--gold); font: 500 var(--t-body)/1 Newsreader, 'Newsreader fallback', Georgia, serif; }
+html[data-theme="light"] .step::before { color: #8a4c12; border-color: rgba(138,76,18,.35); }
+.step b { font-size: var(--t-body); }
+.step p { margin-top: 4px; color: var(--mute); font-size: var(--t-small); }
+
+.form { border-radius: 20px; padding: 24px; display: grid; gap: 16px; margin-top: 28px; }
+.field { display: grid; gap: 7px; }
+.field > span, .field > legend { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px;
+  font: inherit; color: var(--ink);
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--line-strong);
+  transition: border-color var(--t-hover) var(--ease-in-out), background var(--t-hover) var(--ease-in-out);
+}
+html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: rgba(255,255,255,.78); }
+/* Typing in a field lights its border. That is the writing state, not
+   the focus cue: it was taking outline off as well, which took the ring
+   with it, and a field reached by Tab had nothing to see but a 1px line
+   changing colour. The ring goes back on for a keyboard arrival. */
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--amber); outline: none; background: rgba(255,255,255,.1); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 2px;
+}
+html[data-theme="light"] .field input:focus, html[data-theme="light"] .field select:focus, html[data-theme="light"] .field textarea:focus { background: #fff; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field-note { font-size: var(--t-label); color: var(--mute); }
+fieldset { border: 0; padding: 0; margin: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px;
+  border-radius: 999px; font-size: var(--t-small); cursor: pointer;
+  border: 1px solid var(--line-strong); background: rgba(255,255,255,.05);
+  transition: border-color var(--t-hover) var(--ease-in-out), background var(--t-hover) var(--ease-in-out);
+}
+.pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pills input:checked + span, .pills label:has(input:checked) { color: var(--ink); }
+.pills label:has(input:checked) { border-color: var(--amber); background: rgba(244,163,64,.14); }
+.pills label:has(input:focus-visible) { outline: 2px solid var(--amber); outline-offset: 2px; }
+html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
+.places { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 26px; }
+.place { border-radius: 16px; overflow: hidden; }
+.place img { display: block; width: 100%; height: 170px; object-fit: cover; }
+.place span { display: block; padding: 12px 14px; font-size: var(--t-small); }
+
+/* --------------------------------------------- the area, by the hour --
+   Two bars an hour: what the area around you is doing, and what you
+   are. The hours where the area is busy and you are not are lit, since
+   that gap is the whole point of the part. */
+.area {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
+  align-items: end; height: 170px; margin-top: 36px; position: relative;
+}
+.area .col { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.area .a {
+  position: absolute; bottom: 0; left: 0; right: 0; border-radius: 6px 6px 0 0;
+  background: rgba(249,196,125,.22);
+  transform-origin: bottom;
+  transition: transform .8s var(--ease-arrive);
+}
+.area .y {
+  position: relative; width: 46%; border-radius: 4px 4px 0 0; background: var(--rasp);
+  transform-origin: bottom;
+  transition: transform .8s var(--ease-arrive) .15s;
+}
+/* Drawn is the resting state. Only a page whose script is running may
+   start the bars collapsed, because only that page can put is-seen on
+   the stage and let them grow back. With no script there is nothing to
+   restore them, so they are never taken away. */
+.js .area .a, .js .area .y { transform: scaleY(0); }
+.js .is-seen .area .a, .js .is-seen .area .y { transform: scaleY(1); }
+.area .gap .a { background: rgba(249,196,125,.45); box-shadow: 0 0 18px rgba(244,163,64,.35); }
+/* Above the chart, not across it. The note sat at the top of the plot
+   area, which was empty only because the bars were never drawn. With
+   the chart working, the two bars it points at reach to within 14px
+   of the top and carry an 18px glow, so gold text over them measured
+   3.19 against a floor of 4.5. The note belongs on the stage, clear
+   of the bars; the plot area gives it the room. */
+.gapnote { position: absolute; top: -24px; font-size: var(--t-small); color: var(--gold); white-space: nowrap; }
+.hrs {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
+  font-size: var(--t-label); color: var(--stage-mute); text-align: center; margin-top: 6px;
+}
+.legend2 { display: flex; gap: 16px; font-size: var(--t-label); color: var(--stage-mute); margin-top: 12px; }
+.legend2 span { display: inline-flex; align-items: center; gap: 6px; }
+.legend2 i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.near { display: grid; gap: 8px; margin-top: 16px; }
+.np {
+  display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.04); font-size: var(--t-small);
+}
+.np span:last-child { color: var(--backfired); text-align: right; }
+@media (max-width: 520px) {
+  .hrs span:nth-child(even) { visibility: hidden; }
+  .np { flex-direction: column; gap: 2px; }
+  .np span:last-child { text-align: left; }
+}
+
+/* -------------------------------------------------------- 14. the footer - */
+.foot { padding-block: 40px 28px; border-top: 1px solid var(--line); margin-top: 0; }
+html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198; border-top-color: rgba(255,255,255,.08); }
+.foot-top { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: start; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
+@media (hover: hover) { .foot a:hover { color: var(--ink); } }
+@media (hover: hover) { html[data-theme="light"] .close + .foot a:hover { color: #fff; } }
+.foot h3 { font-size: var(--t-label); font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
+/* Links at body with 10px between them. They were small type with the
+   gap of a list of notes, which made the footer read as fine print
+   rather than as the way out of the page. */
+.foot ul { display: grid; gap: 10px; font-size: var(--t-body); }
+.foot .social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.foot .social svg { width: 18px; height: 18px; fill: currentColor; }
+.foot-foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--t-label); color: var(--mute); display: grid; gap: 6px; }
+
+/* staging only */
+/* Staging only, and it is a bar at the very top of the document, so the
+   floating header has to start below it rather than on top of it. */
+.staging-bar { margin: 0; padding: 10px 16px; text-align: center; font-size: var(--t-label); background: var(--plum); color: #fff; position: relative; z-index: 50; }
+/* The banner sits in the flow at the top of the page and scrolls away
+   with it. The header used to be moved down by it with padding, which
+   moved the painted glass down too: once the banner had scrolled off,
+   the pinned bar was still sitting about a hundred pixels below the top
+   edge with the page sliding past above it. checks/pin.js measures the
+   painted edge now and would fail that.
+
+   So the offset is a transform, not padding, and it is only there while
+   the header is floating. The moment it pins, the transform goes and
+   the bar is flush. A transform also moves nothing in the layout, so
+   this costs no shift. --banner-h is measured by v15.js, because the
+   line wraps on a narrow phone; with no script it is zero, and a
+   header flush to the top edge is the safe way to be wrong.
+
+   The move itself is not animated. WebKit caught why: with a 250ms
+   transition on it, there is a quarter of a second during which the bar
+   has pinned and is still sliding up, and for that quarter second it is
+   a pinned bar with a gap above it. The glass already crossfades over
+   the same moment, which is what carries the change; the offset simply
+   goes. */
+body:has(.staging-bar) .hdr { transform: translateY(var(--banner-h, 0px)); }
+body:has(.staging-bar) .hdr.is-stuck { transform: none; }
+
+/* ------------------------------------------------------------- widths ---- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero { padding-top: 104px; }
+  .bw { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .srcs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .node { padding: 9px 12px; }
+  .node small { display: none; }
+  .brain { width: 150px; }
+  .outs { padding-left: 18px; }
+  .offer { grid-template-columns: minmax(0, 1fr); }
+  .offer .cta { justify-content: flex-start; }
+  .ch { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .ch.flip .txt { order: 0; }
+  .phero { padding-top: 104px; }
+  .phero-grid { gap: 22px; }
+  .phero .lede { margin-top: 16px; font-size: var(--t-body); }
+  .phero .note { margin-top: 12px !important; }
+  /* The figure card stays, smaller. It is the one real number on the
+     page and it earns its place; it does not earn a third of a phone
+     screen. */
+  .vis-real { padding: 14px 16px; border-radius: 14px; }
+  .vis-real .figure { font-size: var(--t-h3); line-height: 1.14; margin-top: 8px !important; }
+  .vis-real p { margin-top: 8px; font-size: var(--t-small); }
+  .stage { padding: 18px; min-height: 0; }
+  .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .verdicts { grid-template-columns: 1fr 1fr; }
+  .places { grid-template-columns: 1fr 1fr; }
+  .foot-top { grid-template-columns: 1fr; gap: 24px; }
+}
+/* On the narrowest phones the top of the frame has to be on the first
+   screen: the clip is what the page is introducing, and a hero that
+   fills seven hundred pixels with words alone asks the reader to take
+   it on trust. Thirty pixels, taken from the padding and the gaps. */
+@media (max-width: 640px) {
+  /* The lede grew: it says what the two reasons to change anything are,
+     which takes four lines on a phone where it used to take three. The
+     laptop has to stay on the first screen all the same, which is what
+     checks/fold.js holds, so the air around it comes in and the lede
+     sets a size smaller. */
+  .hero { padding-top: 76px; }
+  .hero-grid { gap: 20px; }
+  .hero .lede { margin-top: 18px; font-size: var(--t-body); }
+  .hero .cta { margin-top: 20px; }
+  .proofline { margin-top: 10px; }
+  .intro-word { font-size: var(--t-h3); }
+}
+@media (max-width: 620px) {
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .kp { grid-template-columns: 1fr 1fr; }
+  .lrow { grid-template-columns: 1fr; gap: 4px; }
+  .lnote { grid-column: 1 / -1; margin: 0; }
+  .pill { font-size: var(--t-body); padding: 13px 15px; }
+  .row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .row > span:last-child { white-space: normal; }
+}
+
+/* ------------------------------------------------------- reduced motion --
+   Every change is instant. Nothing is left mid way: the rules that
+   depend on a transition to arrive are given their end state outright. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .orbs i { animation: none !important; transform: none !important; }
+  .js .ar { transform: none; opacity: 1; }
+  .js .trk i { transform: scaleX(1); }
+  .js .area .a, .js .area .y { transform: scaleY(1); transition: none; }
+}

@@ -1,258 +1,342 @@
 {% extends "base.html" %}
-{%- set v = product.v4 %}
-
-{% block preload %}
-<link rel="preload" as="image" href="assets/restaurant-kitchen-960.webp" type="image/webp"
-      imagesrcset="assets/restaurant-kitchen-480.webp 480w, assets/restaurant-kitchen-640.webp 640w, assets/restaurant-kitchen-960.webp 960w"
-      imagesizes="(max-width: 900px) 100vw, 32vw" fetchpriority="high">
-{% endblock %}
+{%- set p = product %}
 
 {% block content %}
+{#- What it does, as one chapter viewer.
+
+    Eight chapters, the same eight the Action Center has, behind one
+    tablist. The home page's "See more details" links carry a hash, and
+    the script opens the matching chapter and scrolls to the viewer. With
+    scripting off every chapter is simply visible, stacked, which is also
+    what the anchors land on.
+
+    Each chapter's id is on its own panel, so #discounts is a real
+    element whether the script has run or not, and checks/anchors.js can
+    find it either way. #}
 <section class="pagehead darkest pagehead-short">
-  <div class="wrap grid12 pagehead-grid">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
+  <div class="wrap">
     <div class="pagehead-copy">
-      <p class="eyebrow">{{ v.eyebrow }}</p>
-      <h1 class="display">{{ v.heading_a }}{{ v.heading_em }}</h1>
-      <p class="lead">{{ v.lede }}</p>
-      <div class="actions">
-        <a class="btn" href="{{ site.cta.href }}">{{ site.cta.label }}</a>
-      </div>
-    </div>
-    <figure class="pagehead-fig">
-      <picture>
-        <source type="image/webp" sizes="(max-width: 900px) 100vw, 32vw"
-                srcset="assets/restaurant-kitchen-480.webp 480w, assets/restaurant-kitchen-640.webp 640w, assets/restaurant-kitchen-960.webp 960w">
-        <img src="assets/restaurant-kitchen-640.jpg" alt="A cook finishing a dish on a kitchen pass."
-             width="640" height="736" fetchpriority="high" decoding="async">
-      </picture>
-    </figure>
-  </div>
-</section>
-
-{#- ======================================================= the demonstration
-    The centrepiece of this page. Four kinds of change, one at a time, each
-    one of the approved weekly records. The reader picks one, decides, picks
-    a date, and only then sees what Alfredo would say about it.
-
-    The suggestion, why it came up and how to do it are read from the same
-    weekly records the rest of the site uses. The verdict and the line under
-    it are the only new words, because the records stop at the suggestion
-    and this page is about what comes after.
-
-    With scripting off, the first case is on the page in full and the
-    controls are not shown, so nothing here is a dead button. #}
-{%- set dm = product.demo %}
-<section class="section paper-light demo-section" id="demo">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">{{ dm.eyebrow }}</p>
-      <h2 class="h2 demo-title">{{ dm.heading }}<em>{{ dm.heading_em }}</em></h2>
-      <p class="lead">{{ dm.lede }}</p>
-    </div>
-
-    <div class="tabstrip" role="tablist" aria-label="{{ dm.eyebrow }}">
-      {%- for c in dm.cases %}
-      <button class="tabstrip-btn" id="dtab-{{ loop.index0 }}" type="button" role="tab"
-              aria-controls="demoPanel" aria-selected="{{ 'true' if loop.first else 'false' }}"
-              tabindex="{{ '0' if loop.first else '-1' }}" data-case="{{ loop.index0 }}">{{ c.tab }}</button>
-      {%- endfor %}
-    </div>
-
-    <div class="demo" id="demoPanel" role="tabpanel" tabindex="0" aria-labelledby="dtab-0"
-         data-missing="{{ dm.review_missing }}">
-      <div class="demo-top">
-        <span>{{ dm.strip_label }}</span>
-        <span class="tag-sample">{{ dm.label }}</span>
-      </div>
-      {#- the four cases, as data. The script reads these and holds no copy.
-          Each case names a record: three written for this page, and one from
-          the shared pool. Looked up by name in both, so a case that names a
-          record neither holds stops the build rather than rendering blank. #}
-      <div class="demo-script" hidden>
-        {%- for c in dm.cases %}
-        {%- set e = product.demo_entries.get(c.entry) or product.weeklist.entries[c.entry] %}
-        <i data-kind="{{ e.kind }}" data-name="{{ e.name }}" data-why="{{ e.why }}"
-           data-how="{{ e.how }}" data-effort="{{ e.effort }}" data-risk="{{ e.risk }}"
-           data-back="{{ e.back }}" data-verdict="{{ c.verdict }}" data-result="{{ c.result }}"
-           data-tone="{{ 'worked' if c.verdict.startswith('Worked') else ('back' if c.verdict.startswith('Backfired') else 'none') }}"></i>
-        {%- endfor %}
-      </div>
-      {%- set k0 = dm.cases[0].entry %}
-      {%- set first = product.demo_entries.get(k0) or product.weeklist.entries[k0] %}
-      <div class="demo-body">
-        <div class="demo-main">
-          <p class="demo-kind" id="demoKind">{{ first.kind }}</p>
-          <h3 class="demo-head" id="demoHead">{{ first.name }}</h3>
-          <p class="demo-why" id="demoWhy">{{ first.why }}</p>
-          <div class="demo-card">
-            <span>{{ dm.worth }}</span>
-            <strong id="demoHow">{{ first.how }}</strong>
-          </div>
-          <p class="demo-chips">
-            <span class="bf-chip">{{ v.anatomy[2].name }} <b id="demoEffort">{{ first.effort }}</b></span>
-            <span class="bf-chip">{{ v.anatomy[3].name }} <b id="demoRisk">{{ first.risk }}</b></span>
-          </p>
-          <div class="demo-actions" id="demoActions">
-            <button class="btn" id="demoTry" type="button">{{ dm.try }}</button>
-            <button class="btn btn-ghost" id="demoSkip" type="button">{{ dm.skip }}</button>
-          </div>
-        </div>
-
-        <aside class="demo-side" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow">{{ dm.owner_eyebrow }}</p>
-          <div id="demoReady">
-            <h4 class="demo-side-h">{{ dm.ready_heading }}</h4>
-            <p>{{ dm.ready_body }}</p>
-          </div>
-          <div id="demoReview" hidden>
-            <h4 class="demo-side-h">{{ dm.review_heading }}</h4>
-            <p>{{ dm.review_body }}</p>
-            <label class="demo-label" for="demoDate">{{ dm.review_label }}</label>
-            <input class="demo-date" id="demoDate" type="date">
-            <p class="demo-hint">{{ dm.review_hint }}: <b id="demoBack">{{ first.back }}</b></p>
-            <button class="btn" id="demoShow" type="button">{{ dm.review_go }}</button>
-          </div>
-          <div id="demoResult" hidden>
-            <h4 class="demo-side-h">{{ dm.result_heading }}</h4>
-            <p class="demo-verdict ledger-worked" id="demoVerdict">{{ dm.cases[0].verdict }}</p>
-            <p id="demoResultText">{{ dm.cases[0].result }}</p>
-            <button class="btn btn-ghost" id="demoAgain" type="button">{{ dm.result_again }}</button>
-          </div>
-          <div id="demoDeclined" hidden>
-            <h4 class="demo-side-h">{{ dm.declined_heading }}</h4>
-            <p>{{ dm.declined_body }}</p>
-            <button class="btn btn-ghost" id="demoReconsider" type="button">{{ dm.declined_back }}</button>
-          </div>
-        </aside>
-      </div>
-    </div>
-    <p class="demo-note">{{ dm.note }}</p>
-
-    {#- what a report stops at, and what this page has just shown instead #}
-    <div class="apart">
-      <p class="eyebrow">{{ dm.apart_eyebrow }}</p>
-      <h3 class="h3 apart-h">{{ dm.apart_heading }}</h3>
-      <div class="apart-cols">
-        {%- for a in dm.apart %}
-        <article{% if loop.last %} class="apart-ours"{% endif %}>
-          <strong>{{ a.name }}</strong>
-          <p>{{ a.body }}</p>
-        </article>
-        {%- endfor %}
-      </div>
-      <p class="apart-wider">{{ dm.wider }}</p>
+      <p class="eyebrow">{{ p.intro.eyebrow }}</p>
+      <h1 class="display">{{ p.intro.heading }}</h1>
+      <p class="lead">{{ p.intro.lede }}</p>
     </div>
   </div>
 </section>
 
-{#- The shape of a suggestion. The five suggestions themselves live on the
-    home page and are deliberately not repeated here: this section explains
-    what every one of them carries, without naming any. The anchor the
-    outreach links point at is kept. #}
-<section class="section paper" id="board">
+<section class="chapters" id="chapters">
   <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">{{ v.board_eyebrow }}</p>
-      <h2 class="h2">{{ v.board_heading }}</h2>
-      <p class="lead">{{ v.board_lede }}</p>
+
+    {#- ------------------------------------------------- the overview
+        Seven tiles above the viewer: the weekly list across the top and
+        the six things Alfredo looks at under it. Each one is an ordinary
+        link to its chapter's own id, so it works with scripts off, and
+        the viewer picks the hash up and opens that chapter when they are
+        on. The little drawings are the same shapes the chapters use. #}
+    <div class="bento-head">
+      <p class="eyebrow">{{ p.overview.eyebrow }}</p>
+      <h2 class="h3">{{ p.overview.heading }}</h2>
     </div>
-    <ol class="anatomy">
-      {%- for a in v.anatomy %}
-      <li>
-        <p class="an-n" aria-hidden="true">{{ "%02d"|format(loop.index) }}</p>
-        <p class="an-line"><b>{{ a.name }}.</b> {{ a.body }}</p>
+    <ul class="bento">
+      {%- for t in p.overview.tiles %}
+      <li{% if t.get("wide") %} class="is-wide"{% endif %}>
+        <a class="bento-tile" href="#{{ t.id }}" data-bento="{{ t.key }}">
+          <span class="bento-art bento-{{ t.art }}" aria-hidden="true">
+            {%- if t.art == 'list' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="3" rx="1.5"/><rect x="2" y="10.5" width="14" height="3" rx="1.5"/><rect x="2" y="17" width="17" height="3" rx="1.5"/></svg>
+            {%- elif t.art == 'bars' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="6" width="9" height="4" rx="2"/><rect x="2" y="14" width="20" height="4" rx="2"/></svg>
+            {%- elif t.art == 'step' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="13" width="7" height="8" rx="2"/><rect x="14" y="4" width="7" height="17" rx="2"/></svg>
+            {%- elif t.art == 'dots' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3" opacity=".32"/></svg>
+            {%- elif t.art == 'split' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="9" width="9" height="6" rx="3"/><rect x="13" y="9" width="9" height="6" rx="3" opacity=".42"/></svg>
+            {%- elif t.art == 'pair' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" opacity=".42"/></svg>
+            {%- else %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="4" rx="2"/><rect x="2" y="10" width="20" height="4" rx="2" opacity=".42"/><rect x="2" y="16" width="20" height="4" rx="2" opacity=".42"/></svg>
+            {%- endif %}
+          </span>
+          <span class="bento-words">
+            <span class="bento-name">{{ t.name }}</span>
+            <span class="bento-line">{{ t.line }}</span>
+          </span>
+        </a>
       </li>
       {%- endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section paper-light">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <h2 class="h3">{{ v.kinds_heading }}</h2>
-      <p class="lead">{{ v.kinds_lede }}</p>
-    </div>
-    <ul class="index-list">
-      {%- for k in product.board_types %}
-      <li><h3>{{ k.name }}</h3><p>{{ k.body }}</p></li>
-      {%- endfor %}
-      {#- quieter than the seven above it, because it is not here yet #}
-      <li class="index-soon">
-        <h3>{{ v.inventory.name }} <span class="chip-soon">{{ v.inventory.tag }}</span></h3>
-        <p>{{ v.inventory.body }}</p>
-      </li>
     </ul>
-  </div>
-</section>
 
-{#- The House Lager, walked through once. The figure is the one the home
-    page quotes for the same sample, and it is a price coming down. #}
-<section class="section-tight dark">
-  <div class="wrap">
-    <div class="head-row">
-      <h2 class="h3">{{ product.measured.heading }}</h2>
-      <span class="tag-sample">{{ product.weeklist.label }}</span>
-    </div>
-    <div class="result">
-      <p class="result-line">{{ product.measured.lead }} <b>{{ product.measured.amount }}</b> {{ product.measured.tail }}</p>
-      <p class="note">{{ product.measured.detail }}. {{ product.measured.after }}</p>
-    </div>
-  </div>
-</section>
+    <div class="chapter-frame" id="chapterFrame">
+      <div class="chapter-nav" role="tablist" aria-label="{{ p.intro.nav_label }}" id="chapterNav">
+        {%- for c in p.chapters %}
+        <button class="chapter-tab" type="button" role="tab" id="chtab-{{ c.key }}"
+                aria-controls="{{ c.id }}"
+                aria-selected="{{ 'true' if loop.first else 'false' }}"
+                tabindex="{{ '0' if loop.first else '-1' }}"
+                data-key="{{ c.key }}" data-id="{{ c.id }}">{{ c.name }}</button>
+        {%- endfor %}
+      </div>
 
-{#- Beyond the list. The three capability areas that used to be three full
-    sections, merged into one band of three blocks. Each keeps the anchor
-    its own section used to carry, so every outreach link still lands. #}
-<section class="section sand beyond">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">{{ v.beyond_eyebrow }}</p>
-      <h2 class="h2">{{ v.beyond_heading }}</h2>
-    </div>
+      <div class="chapter-main">
+        {%- for c in p.chapters %}
+        <section class="chapter" id="{{ c.id }}" role="tabpanel" aria-labelledby="chtab-{{ c.key }}" tabindex="0">
+          {%- if c.key == 'week' %}
+          <span class="anchor-alias" id="board"></span>
+          <span class="anchor-alias" id="demo"></span>
+          {%- elif c.key == 'reviews' %}
+          <span class="anchor-alias" id="intel"></span>
+          {%- endif %}
 
-    <div class="beyond-grid">
-      <article class="beyond-block" id="menu">
-        <h3 class="h4">{{ v.menu_heading }}</h3>
-        <p class="body">{{ v.menu_lede }}</p>
-        <div class="plate-card">
-          <div class="plate-head">
-            <h4>{{ product.plate.dish }}<span class="pui-sub">One plate, taken apart</span></h4>
-            <span class="tag-sample">{{ product.weeklist.label }}</span>
-          </div>
-          <table class="plate-table">
-            <caption class="sr-only">What one plate earns once the extras are counted</caption>
-            <tbody>
-              <tr><th scope="row">{{ product.plate.dish }}</th><td>{{ product.plate.make }}</td></tr>
-              {%- for a in product.plate.addons %}
-              <tr><th scope="row">{{ a.name }}</th><td>{{ a.make }}</td></tr>
+          <p class="eyebrow">{{ c.eyebrow }}</p>
+          <h2 class="chapter-head">{{ c.heading }}</h2>
+          <p class="chapter-body">{{ c.body }}</p>
+
+          <div class="panel">
+            <div class="panel-top">
+              <span class="panel-kind">{{ c.name }}</span>
+              <span class="tag-sample">{{ p.label }}</span>
+            </div>
+
+            {#- ------------------------------------------- this week #}
+            {%- if c.art == 'week' %}
+            <h3 class="panel-title">{{ c.card.title }}</h3>
+            <p class="panel-kindline">{{ c.card.kind }}</p>
+            <p class="panel-label">{{ c.card.what_label }}</p>
+            <p class="panel-text">{{ c.card.what }}</p>
+            <p class="panel-label">{{ c.card.why_label }}</p>
+            <p class="panel-text">{{ c.card.why }}</p>
+            <p class="panel-label">{{ c.card.do_label }}</p>
+            <p class="panel-text">{{ c.card.do }}</p>
+            <dl class="panel-facts">
+              <div><dt>{{ c.card.work_label }}</dt><dd>{{ c.card.work }}</dd></div>
+              <div><dt>{{ c.card.risk_label }}</dt><dd>{{ c.card.risk }}</dd></div>
+              <div><dt>{{ c.card.back_label }}</dt><dd>{{ c.card.back }}</dd></div>
+            </dl>
+
+            {#- ------------------------------------------- discounts #}
+            {%- elif c.art == 'discounts' %}
+            <ul class="bars">
+              {%- for b in c.bars %}
+              <li class="bar-row">
+                <p class="bar-name">{{ b.name }}</p>
+                <p class="bar-track"><span class="bar-fill bar-{{ b.kind }}" style="width:{{ b.width }}%"></span></p>
+                <p class="bar-figure">{{ b.figure }}</p>
+              </li>
               {%- endfor %}
-              <tr><th scope="row">{{ product.plate.total_label }}</th><td>{{ product.plate.total_make }}</td></tr>
-            </tbody>
-          </table>
-          <p class="pui-caption">{{ product.plate.note }}</p>
-        </div>
-      </article>
+            </ul>
+            <p class="panel-label">{{ c.rows_label }}</p>
+            <p class="panel-hint">{{ c.open_hint }}</p>
+            <ul class="itemrows" data-rows="discounts">
+              {%- for r in c.rows %}
+              <li>
+                <button class="itemrow-head" type="button" aria-expanded="false" aria-controls="drow-{{ loop.index }}">
+                  <span class="item-name">{{ r.name }}</span>
+                  <span class="item-figure">{{ r.figure }}</span>
+                  <span class="acard-chev" aria-hidden="true"></span>
+                </button>
+                <p class="item-note" id="drow-{{ loop.index }}" hidden>{{ r.note }}</p>
+              </li>
+              {%- endfor %}
+            </ul>
 
-      <article class="beyond-block" id="intel">
-        <h3 class="h4">{{ v.intel_heading }}</h3>
-        <p class="body">{{ v.intel_lede }}</p>
-      </article>
+            {#- ----------------------------------------------- costs #}
+            {%- elif c.art == 'costs' %}
+            <p class="panel-count"><span>{{ c.count_label }}</span><b data-costcount>{{ c.flags | length }}</b></p>
+            <ul class="flags" data-flags>
+              {%- for f in c.flags %}
+              <li class="flag" data-flag>
+                <div class="flag-head">
+                  <span class="flag-name">{{ f.name }}</span>
+                  <span class="flag-move"><s>{{ f.was }}</s> {{ f.now }}</span>
+                </div>
+                <p class="flag-note">{{ f.note }}</p>
+                <p class="flag-acts">
+                  <button class="chip-button chip-yes" type="button" data-confirm>{{ c.confirm }}</button>
+                  <button class="chip-button" type="button" data-dismiss>{{ c.dismiss }}</button>
+                  <span class="chip-state" data-state hidden></span>
+                </p>
+              </li>
+              {%- endfor %}
+            </ul>
+            <p class="panel-note" data-confirmed-word hidden>{{ c.confirmed }}</p>
+            <p class="panel-note" data-dismissed-word hidden>{{ c.dismissed }}</p>
 
-      <article class="beyond-block" id="chat">
-        <h3 class="h4">{{ v.chat_heading }}</h3>
-        <p class="body">{{ v.chat_lede }}</p>
-        <div class="ask-card">
-          <div class="plate-head">
-            <h4>Ask it anything<span class="pui-sub">The way you would ask a manager</span></h4>
-            <span class="tag-sample">{{ product.weeklist.label }}</span>
+            {#- ---------------------------------------------- guests #}
+            {%- elif c.art == 'guests' %}
+            <div class="tiles">
+              {%- for t in c.tiles %}
+              <div class="tile">
+                <p class="tile-name">{{ t.name }}</p>
+                <p class="tile-figure">{{ t.figure }}</p>
+                <p class="tile-note">{{ t.note }}</p>
+              </div>
+              {%- endfor %}
+            </div>
+            <div class="quiet">
+              <p class="quiet-head"><span>{{ c.quiet_name }}</span><b>{{ c.quiet_figure }}</b></p>
+              <p class="quiet-note">{{ c.quiet_note }}</p>
+              <p class="flag-acts">
+                <button class="chip-button" type="button" data-showwho
+                        aria-expanded="false" aria-controls="whoList"
+                        data-show="{{ c.show }}" data-hide="{{ c.hide }}">{{ c.show }}</button>
+              </p>
+              <div id="whoList" hidden>
+                <ul class="wholist">
+                  {%- for w in c.who %}
+                  <li>{{ w }}</li>
+                  {%- endfor %}
+                </ul>
+                <p class="panel-note">{{ c.who_note }}</p>
+              </div>
+            </div>
+
+            {#- --------------------------------------------- reviews #}
+            {%- elif c.art == 'reviews' %}
+            <div class="switchrow" role="group" aria-label="{{ c.switch_label }}">
+              {%- for pr in c.pairs %}
+              <button class="chip-button{% if loop.first %} chip-on{% endif %}" type="button"
+                      data-pair="{{ pr.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ pr.name }}</button>
+              {%- endfor %}
+            </div>
+            {%- for pr in c.pairs %}
+            <div class="pairview" data-pairview="{{ pr.key }}"{% if not loop.first %} hidden{% endif %}>
+              <ul class="pairbars">
+                <li>
+                  <p class="pb-line">
+                    <span class="pb-label">{{ c.you_label }}</span>
+                    <span class="bar-track"><span class="bar-fill bar-you" style="width:{{ pr.you_width }}%"></span></span>
+                    <b>{{ pr.you }}</b>
+                  </p>
+                  <p class="pb-line">
+                    <span class="pb-label">{{ c.near_label }}</span>
+                    <span class="bar-track"><span class="bar-fill bar-near" style="width:{{ pr.near_width }}%"></span></span>
+                    <b>{{ pr.near }}</b>
+                  </p>
+                </li>
+              </ul>
+              <p class="panel-label">{{ c.themes_label }}</p>
+              <div class="themes">
+                <div>
+                  <p class="theme-who">{{ c.you_label }}</p>
+                  <ul class="chips">{% for t in pr.themes_you %}<li>{{ t }}</li>{% endfor %}</ul>
+                </div>
+                <div>
+                  <p class="theme-who">{{ c.near_label }}</p>
+                  <ul class="chips">{% for t in pr.themes_near %}<li>{{ t }}</li>{% endfor %}</ul>
+                </div>
+              </div>
+            </div>
+            {%- endfor %}
+
+            {#- -------------------------------------------- pairings #}
+            {%- elif c.art == 'pairings' %}
+            <ul class="pairrows">
+              {%- for r in c.rows %}
+              <li>
+                <p class="pair-name">{{ r.pair }}</p>
+                <p class="pair-facts">
+                  <span><i>{{ c.rate_label }}</i> <b>{{ r.rate }}</b></span>
+                  <span><i>{{ c.missed_label }}</i> <b>{{ r.missed }}</b></span>
+                </p>
+                <p class="flag-acts">
+                  <button class="chip-button" type="button" data-suggest
+                          aria-expanded="false" aria-controls="made-{{ loop.index }}">{{ c.suggest }}</button>
+                </p>
+                <div class="made" id="made-{{ loop.index }}" hidden>
+                  <p class="panel-label">{{ c.made_label }}</p>
+                  <p class="made-text">{{ r.made }}</p>
+                </div>
+              </li>
+              {%- endfor %}
+            </ul>
+
+            {#- ------------------------------------------------ menu #}
+            {%- elif c.art == 'menu' %}
+            <div class="score">
+              <p class="score-name">{{ c.score_name }}</p>
+              <p class="score-figure">{{ c.score }}</p>
+              <p class="score-note">{{ c.score_note }}</p>
+            </div>
+            <ul class="menurows" data-menurows>
+              {%- for r in c.rows %}
+              <li class="menurow" data-menurow>
+                <span class="menu-name">{{ r.name }}</span>
+                <span class="menu-price">{{ r.price }}</span>
+                <span class="menu-state" data-menustate>{{ r.state }}</span>
+                <span class="flag-acts">
+                  <button class="chip-button" type="button" data-feature
+                          data-word="{{ c.featured_state }}">{{ c.feature }}</button>
+                  <button class="chip-button" type="button" data-demote
+                          data-word="{{ c.demoted_state }}">{{ c.demote }}</button>
+                </span>
+              </li>
+              {%- endfor %}
+            </ul>
+            <div class="bundle">
+              <p class="panel-label">{{ c.bundle_label }}</p>
+              <p class="bundle-name">{{ c.bundle_name }}</p>
+              <p class="bundle-prices"><s>{{ c.bundle_apart }}</s> <b>{{ c.bundle_together }}</b></p>
+              <p class="flag-acts">
+                <button class="chip-button chip-yes" type="button" data-approve
+                        data-word="{{ c.approved }}">{{ c.approve }}</button>
+                <span class="chip-state" data-state hidden></span>
+              </p>
+            </div>
+
+            {#- ---------------------------------------- track record #}
+            {%- elif c.art == 'record' %}
+            <div class="ledger-v9">
+              {%- for r in record.rows %}
+              <div class="ledger-row-v9">
+                <span class="ledger-date">{{ r.date }}</span>
+                <span class="ledger-action">{{ r.action }}</span>
+                <span class="ledger-verdict {{ r.phase }}">{{ r.answer }}</span>
+              </div>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+
+            <p class="panel-demo-note">{{ p.demo_note }}</p>
           </div>
-          <ul class="asks">
-            {%- set c = product.chat_chips[0] %}
-            <li><b>{{ c.q }}</b><p>{{ c.a }}</p></li>
-          </ul>
-        </div>
-      </article>
+        </section>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ------------------------------------------- ask it anything, compact #}
+{%- set as_ = p.ask %}
+<section class="section-tight askblock" id="ask">
+  <span class="anchor-alias" id="chat"></span>
+  <div class="wrap askgrid">
+    <div>
+      <p class="eyebrow">{{ as_.eyebrow }}</p>
+      <h2 class="h3">{{ as_.heading }}</h2>
+      <p class="body">{{ as_.body }}</p>
+    </div>
+    <div class="panel">
+      <div class="panel-top">
+        <span class="panel-kind">{{ as_.eyebrow }}</span>
+        <span class="tag-sample">{{ p.label }}</span>
+      </div>
+      <p class="ask-q">{{ as_.question }}</p>
+      <p class="ask-a">{{ as_.answer }}</p>
+      <p class="panel-note">{{ as_.note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing-band" id="close">
+  <div class="wrap closing-inner">
+    <h2 class="closing-heading">{{ p.close.heading }}</h2>
+    <p class="lead">{{ p.close.body }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ p.close.cta_href }}">{{ p.close.cta }}</a>
     </div>
   </div>
 </section>

@@ -1,195 +1,488 @@
-# The home page, v9 "ember".
+# The home page.
 #
-# Order: the hero with the product window in it, the photograph, three
-# outcome lines, the film, the track record, the pricing teaser, the
-# closing, the handoff.
+# The page is the product. On a laptop the copy sits on the left and
+# Alfredo's Action Center on the right, both whole in the first screen,
+# with the first suggestion already open so a visitor sees a finished
+# insight before touching anything. On a phone the same thing stacks.
 #
-# Where the examples live, so nothing is shown twice:
-#   this page   five weekly records in the product window and the film,
-#               which follows the first of them through to a verdict
-#   What it does  three suggestions of its own and flatbread_late, in its demo
-#   the record  five finished tests, none of which is a current suggestion
-#               except the one the film is in the middle of
+# The track record is not here: it is in record.yaml, which Home, What it
+# does and Why trust it all read, so no two pages can tell a different
+# history of the same business.
+#
+# Rules that bind this file:
+#   - the four answers, and nothing else;
+#   - an answer is a result, never the action that produced it;
+#   - prices only ever come down;
+#   - the owner chooses the date, and no line names a period as the rule;
+#   - never a sentence about how Alfredo reaches a finding;
+#   - never a claim the data behind the example cannot carry;
+#   - the count of open founding places lives in site.yaml, never here.
 
-# ------------------------------------------------------------ 01 the hero --
-hero:
-  pill_label: "Founding offer."
-  pill_tail: "spots open"
-  pill_href: "pricing.html"
-  heading: "Every business has a story."
-  heading_glow: "Your numbers know what comes next."
-  sub: "Alfredo tells you what to try each week, then tells you honestly whether it worked."
-  note: "For restaurants, bars, breweries, cafes and bakeries."
+# ------------------------------------------------------------- 01 intro
+intro:
+  heading: "Alfredo finds what"
+  heading_glow: "your reports miss."
+  tap: "Here is a week of what it found."
+  wide: "Your sales, costs, guests, reviews and the places nearby, in one place. A few changes worth trying each week, and an honest answer on each one."
   cta: "Request a demo"
   cta_href: "pilot.html#pilot"
-  cta2: "See this week"
-  cta2_href: "#week"
-  chapter: "01 / The story"
+  pill_href: "pricing.html#foundingOffer"
 
-# --------------------------------------------------- 01b the weekly window --
-# The product, as the hero object. The four suggestions are weekly records
-# 0, 1, 2 and 4, read from product.yaml rather than copied. What is written
-# here is only what the record does not carry: the answer a reader sees
-# after choosing a date, which is this page's own illustration.
-week:
-  title: "This week"
+# ------------------------------------------------- 02 the Action Center
+app:
+  title: "Action Center"
   label: "Illustrative example"
-  group_label: "Choose a suggestion"
-  overline: "Recommendation"
-  fields:
-    why: "Why it came up"
-    effort: "How much work"
-    risk: "What it risks"
-    how: "How to do it"
-  # The introduction that sits above the board, in the board's own column.
-  # The label is sentence case here and set in capitals by the stylesheet,
-  # like every other label on this site.
-  intro_label: "What you see each week"
-  intro_body: "A short list of things to try, picked from your own sales. Open one to see why it came up and how to do it."
-  try: "Try this"
-  skip: "Not right now"
-  date_label: "Choose when to check back"
-  date_set: "Set review date"
-  date_hint: "You choose the date. This is an illustrative example."
-  date_missing: "Please choose when you want to check back."
-  scheduled: "Review set"
-  pending: "Pending"
-  preview: "Preview an illustrative answer"
-  tail: "This preview skips ahead to the date you chose. Illustrative example."
-  owner: "Alfredo recommends. "
-  owner_em: "You decide."
-  # The five rows, in the order a reader meets them, each named rather than
-  # numbered. The answers below are in the same order: one per row.
-  entries: [sourdough_board, costs_tart, guests_quiet, reviews_speed, quiz_later]
-  answers:
-    - verdict: "Worked"
-      kind: "worked"
-      body: "In this illustrative result, the two were ordered together more often than before."
-    - verdict: "Worked"
-      kind: "worked"
-      body: "In this illustrative result, the costs were confirmed and the tart was priced to cover them."
-    - verdict: "No effect"
-      kind: "none"
-      body: "In this illustrative result, a few came back, not enough to call it a difference. Alfredo says so rather than dress it up."
-    - verdict: "Worked"
-      kind: "worked"
-      body: "In this illustrative result, lunch covers came up."
-    - verdict: "Backfired"
-      kind: "back"
-      body: "In this illustrative result, the later start lost the early crowd."
+  updated: "Updated Monday"
+  nav_label: "Sections of the Action Center"
+  back: "Back to this week"
+  more: "See more details"
 
-# --------------------------------------------------------- 02 the photograph
-photo:
-  heading: "You run the room. Alfredo watches the numbers."
-  stem: "bar"
-  alt: "A bar at night, a drink on the counter and bottles lit behind it."
-
-# --------------------------------------------------------- 03 the outcomes
-outcomes:
-  - name: "Sell more of what already sells together."
-    body: "Pairings your guests are already ordering."
-  - name: "Catch a cost before it eats the week."
-    body: "The ingredient that went up, and the plate it is squeezing."
-  - name: "Know what the place down the street is doing."
-    body: "Their prices, their hours, and what their guests say."
-  - name: "Win back the regulars who have gone quiet."
-    body: "Who stopped coming, and what might bring them back."
-  - name: "Hear what guests are saying."
-    body: "About you, and about the place down the street."
-
-# --------------------------------------------------------------- 04 the film
-# Fifteen seconds that pick up where the board above leaves off: the owner
-# has tapped Try this on the first suggestion, and this is what happens
-# next. Four steps, about 3.75 seconds each, and each one stays on screen,
-# so at the end all four are there to read.
-#
-# What it does not say is as deliberate as what it does. No number of weeks,
-# no starting point, nothing about counting or comparing: that is how
-# Alfredo works, and this page is about what an owner sees. The owner chose
-# the date, and the date is written the way every date on this site is
-# written, the way the record below writes it.
-#
-# The steps are laid out from the first paint and only fade in, so the card
-# is the same height throughout and the animation cannot move the page.
-# Before it plays, without scripting, and for a reader who asked for less
-# motion, all four are simply visible.
-#
-# The figures are illustrative and sit under the card's own label.
-film:
-  eyebrow: "In 15 seconds"
-  heading: "A suggestion. A decision. An answer."
-  lede: "The owner chooses what to try and when to review. Alfredo comes back with the answer."
-  topline: "How Alfredo follows through"
-  label: "Illustrative example"
-  origin_label: "Picks up from the board above"
-  origin_name: "Offer the sourdough board with the cheese plate"
-  play: "Play"
-  pause: "Pause"
-  replay: "Replay"
-  progress_label: "How far through the film"
+  # The guided first step. Three things to do, each ticking off as it is
+  # done, and a quiet line once they all are. It replaces a cue a visitor
+  # had to read and believe with one they can watch themselves finish.
+  steps_label: "Three steps"
   steps:
-    - at: 0
-      label: "01 / You tap Try this"
-      title: "Test started"
-      text: "You chose to check back on Dec 1."
-    - at: 3750
-      label: "02 / Service runs as normal"
-      text: "Nothing changes on your menu unless you say so."
-    - at: 7500
-      label: "03 / The answer"
-      verdict: "Worked"
-      kind: "worked"
-      text: "26% of cheese plate orders added the sourdough board, up from 15%."
-      fine: "After what you would have sold anyway."
-    - at: 11250
-      label: "04 / It goes on your record"
-      row:
-        date: "Dec 1"
-        action: "Sourdough board with the cheese plate"
-        verdict: "Worked"
-        kind: "worked"
+    - key: "open"
+      name: "Open a suggestion"
+    - key: "try"
+      name: "Try it"
+    - key: "answer"
+      name: "See the answer"
+  steps_done: "Done. See more details on any card."
 
-# ------------------------------------------------------- 05 the track record
-# Five finished tests. None of them is a suggestion on any page: the four
-# current ones are in the window above and on What it does, and these are
-# what happened to earlier ones. The dates are illustrative, like the rows.
-record:
-  heading: "Track record"
-  label: "Illustrative example"
-  intro: "Every suggestion ends in one of three words. The ones that did not work stay on the record too."
-  proof: "Tested with a brewpub and live across a 14 location restaurant chain."
-  rows:
-    - date: "Nov 3"
-      action: "Thursday set lunch"
-      verdict: "Pending"
-      kind: "pending"
-    - date: "Oct 27"
-      action: "Fifty cents off the house lager"
-      verdict: "Worked"
-      kind: "worked"
-    - date: "Oct 20"
-      action: "Calamari moved to the top of the starters"
-      verdict: "No effect"
-      kind: "none"
-    - date: "Oct 13"
-      action: "Happy hour pushed an hour later"
-      verdict: "Backfired"
-      kind: "back"
-    - date: "Oct 6"
-      action: "Coffee offered with dessert after eight"
-      verdict: "Worked"
-      kind: "worked"
+  sections:
+    - key: "week"
+      name: "This week"
+    - key: "discounts"
+      name: "Discounts"
+    - key: "costs"
+      name: "Costs"
+    - key: "guests"
+      name: "Guests"
+    - key: "reviews"
+      name: "Reviews"
+    - key: "pairings"
+      name: "Pairings"
+    - key: "menu"
+      name: "Menu"
+    - key: "record"
+      name: "Track record"
 
-# ------------------------------------------------------ 06 the pricing teaser
-teaser:
-  heading: "One price for your whole business."
-  link: "See what is included"
+  what_label: "What"
+  why_label: "Why"
+  do_label: "Do this"
+  tags_label: "Combined"
+  try: "Try this"
+  date_heading: "Choose when to check back"
+  date_label: "Suggested date. You can change it."
+  date_go: "Set and skip ahead"
+  date_note: "You choose the date. This preview skips ahead to it."
+  date_missing: "Please choose when you want to check back."
+  answer_label: "Illustrative example."
+  answer_lead: "On"
+  answer_tail: ", the date you chose:"
+  again: "Try another"
+  to_record: "See it on the track record"
+  added_row: "Just now"
+  # The last suggestion arrives a beat after the frame does, with a tag
+  # saying why. It is in the markup from the start, so nothing moves when
+  # it arrives and a visitor without scripts simply sees five cards.
+  new_tag: "New this week"
+
+  # Each card carries one small drawing, built from these numbers in HTML
+  # and CSS. `art` names the shape; the figures under it are what it
+  # draws. Nothing here is a real account.
+  cards:
+  - kind: Pairings
+    title: Put a burger and pint deal on the lunch menu
+    what: Your burger and a pint go out together on 4 in 10 checks.
+    why: They are already ordered together more than any other pair on the menu.
+    do: Put a burger and pint deal on the weekday lunch menu.
+    tags:
+    - Sales
+    - Menu
+    - Pairings
+    anchor: '#pairings'
+    answer: Worked
+    phase: worked
+    result: Weekday lunch checks with both on them rose.
+    art: ratio
+    art_rows:
+    - name: Together
+      figure: 4 in 10
+      width: 40
+      kind: known
+    - name: Apart
+      figure: 6 in 10
+      width: 60
+      kind: gap
+  - kind: Menu
+    title: Move the fish tacos to the top of the menu
+    what: Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.
+    why: The dishes at the top of a menu are the ones guests read first.
+    do: Move them to the top of the menu.
+    tags:
+    - Sales
+    - Menu
+    - Costs
+    anchor: '#menu'
+    answer: Worked
+    phase: worked
+    result: Fish taco orders rose after the move.
+    art: thennow
+    art_rows:
+    - name: Where they sit now
+      figure: Bottom
+      width: 30
+      kind: known
+    - name: Where they would sit
+      figure: Top
+      width: 100
+      kind: gap
+  - kind: Guests
+    title: Bring back the regulars who stopped coming
+    what: 14 regulars have not been back in six weeks.
+    why: They came in most weeks before that, and nothing on the record says why they stopped.
+    do: Send them a note with a reason to come back.
+    tags:
+    - Guests
+    - Sales
+    anchor: '#guests'
+    answer: Not enough information
+    phase: unclear
+    result: Too few have been back yet to say either way.
+    art: split
+    art_rows:
+    - name: Still coming
+      figure: '116'
+      width: 100
+      kind: known
+    - name: Gone quiet
+      figure: '14'
+      width: 12
+      kind: gap
+  - kind: Discounts
+    title: Move the Monday discount to Tuesday
+    what: Your Monday discount brings in no more guests than Mondays had before it.
+    why: Tuesday is your quietest night, and it has no offer on it.
+    do: Move the discount to Tuesday, your quietest night.
+    tags:
+    - Sales
+    - Discounts
+    - Time of day
+    anchor: '#discounts'
+    answer: No effect
+    phase: none
+    result: Tuesday guest numbers did not move either.
+    art: bars
+    art_rows:
+    - name: Mondays before the discount
+      figure: 92 guests
+      width: 92
+      kind: known
+    - name: Mondays with it
+      figure: 94 guests
+      width: 94
+      kind: gap
+  - kind: Reviews
+    title: Put your speed on the lunch menu
+    what: Guests nearby mention slow lunches. Your reviews praise your speed.
+    why: It is the thing their guests complain about and yours do not.
+    do: Put your speed on the lunch menu and your listing.
+    tags:
+    - Reviews
+    - Around you
+    - Menu
+    anchor: '#reviews'
+    answer: Not enough information
+    phase: unclear
+    result: Not enough lunches since the change to say.
+    art: split
+    art_rows:
+    - name: Your reviews on speed
+      figure: Praised
+      width: 100
+      kind: known
+    - name: Theirs
+      figure: Complained about
+      width: 44
+      kind: gap
+  previews:
+    discounts:
+      label: "Discounts"
+      headline: "Money that leaves without a discount"
+      stats:
+        - name: "Recorded discounts"
+          figure: "$1,900"
+        - name: "Off list, never recorded"
+          figure: "$4,300"
+      line: "$4,300 came off list prices this month without a recorded discount."
+      anchor: "#discounts"
+    costs:
+      label: "Costs"
+      headline: "Costs that quietly went up"
+      stats:
+        - name: "Dishes below cost"
+          figure: "3"
+        - name: "Costs to confirm"
+          figure: "6"
+      line: "Every flagged cost asks you to confirm or dismiss it. Nothing changes until you do."
+      anchor: "#costs"
+    guests:
+      label: "Guests"
+      headline: "Regulars, and who has gone quiet"
+      stats:
+        - name: "Regulars"
+          figure: "130"
+        - name: "Gone quiet"
+          figure: "14"
+      line: "Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming."
+      anchor: "#guests"
+    reviews:
+      label: "Reviews"
+      headline: "Your reviews, next to the places nearby"
+      stats:
+        - name: "Your food score"
+          figure: "4.8"
+        - name: "Nearby average"
+          figure: "4.3"
+      line: "What guests praise and complain about, for you and for the places down the street."
+      anchor: "#reviews"
+    pairings:
+      label: "Pairings"
+      headline: "What guests already order together"
+      stats:
+        - name: "Strongest pair"
+          figure: "2 in 3"
+        - name: "Missed each week"
+          figure: "about 60"
+      line: "Pairs your guests already choose, and how often the second item never gets offered."
+      anchor: "#pairings"
+    menu:
+      label: "Menu"
+      headline: "A menu built around what sells and what earns"
+      stats:
+        - name: "Menu score"
+          figure: "68"
+        - name: "Items to feature"
+          figure: "12"
+      line: "Import your menu from the POS in one click. You approve every change."
+      anchor: "#menu"
+
+  record_anchor: "#track-record"
+
+# --------------------------------------------------------- 03 the proof
+proof:
+  claim: "Tested with a brewpub and live across a 14 location restaurant chain."
+  real_label: "From a real client"
+  day_one: "On day one, Alfredo found 57 ingredient cost errors."
+
+# --------------------------------------------------------- 04 the price
+price:
+  heading: "More than a stack of tools. For less than one."
+  tiles:
+    - name: "Separate food costing, guest and review tools"
+      figure: "~$800"
+      unit: "a month, per location"
+    - name: "Alfredo, for your whole business"
+      figure: "from $99"
+      unit: "a month"
+      ours: true
+  note: "Published prices, checked November 2026."
+  link: "See pricing"
   link_href: "pricing.html"
-  fine: "No setup fee. Month to month."
 
-# ----------------------------------------------------------- 07 the closing
+# --------------------------------------------------------- 05 the close
 close:
-  heading: "See it on your own numbers."
-  body: "A short conversation about what Alfredo could help you try."
+  heading: "See what Alfredo finds in your numbers."
   cta: "Request a demo"
   cta_href: "pilot.html#pilot"
+
+# ---------------------------------------------------------------- v15 ----
+# The lines the v15 homepage adds, read from here like every other word
+# on the site. New keys, so the root build is unchanged.
+v15:
+  intro_word: Introducing
+  # The setup and the pitch, apart, so the page can give the pitch the
+  # ink and leave the setup as the quieter line it is.
+  lede_setup: "The last table left an hour ago, and you are still in the reports."
+  lede: >-
+    Alfredo looks across your business and everything around it, and
+    hands you the few changes worth making this week: to bring more
+    people in, and to keep more of what you make.
+  lede_strong: >-
+    Alfredo looks across your business and everything around it, and
+    hands you the few changes worth making this week: to bring more
+    people in, and to keep more of what you make.
+  cta_call: Request a 30 minute call
+  cta_think: See how it thinks
+  # Between the team line and the offer: the promise the rest of the
+  # site is built on, said once, at the close.
+  close_checkback: "On the date you choose, Alfredo checks back and tells you honestly whether it worked."
+  proof_tail: Patent pending.
+  clip_label: A short illustrative clip, from a late night report to Monday morning
+  clip_captions:
+    - 11:42 pm. Still in the reports.
+    - Alfredo looks across all of it.
+    - Monday, 8:00 am. Three things worth your time.
+  clip_skip: Skip
+  clip_replay: Replay
+  scene_heading: One place that sees the whole business.
+  scene_say: >-
+    Inside your business and all around it. Each finding comes from more
+    than one place. Tap one to see where it came from.
+  brain_line: Looks across all of it, every week
+  close_back: Back to your guests.
+  close_lead: Your team stays with guests. Alfredo keeps track of the business decisions.
+  price_line: From $99 a month for the whole business
+  sources:
+    - key: sales
+      name: Sales
+      line: Every check, item and hour
+    - key: costs
+      name: Costs
+      line: Invoices and recipe costs
+    - key: guests
+      name: Guests
+      line: Who comes back, and when
+    - key: reviews
+      name: Reviews
+      line: What guests say about you
+    - key: nearby
+      name: Around you
+      line: Places nearby, their reviews, and when your area is busy
+  # The two growth labels every finding in the scene carries. One of the
+  # two reasons to make a change: more people through the door, or more
+  # of what they already spend staying with you.
+  kind_in: More people through the door
+  kind_keep: Keep more of what you make
+  # Alfredo's list at the end of the clip. Three findings, in the order
+  # the reader meets them. Illustrative, like every example on the site,
+  # and labelled as such inside the frame.
+  clip_findings:
+  - what: Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.
+    chips:
+    - Around you
+    - Sales
+    do: Start a Tuesday trivia night.
+  - what: Your burger and a pint go out together on 4 in 10 checks.
+    chips:
+    - Sales
+    - Menu
+    do: Put a burger and pint deal on the weekday lunch menu.
+  - what: Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.
+    chips:
+    - Sales
+    - Costs
+    do: Move them to the top of the menu.
+  # The four findings the diagram draws, in order. `from` is what the
+  # line under each one reads; `lights` is which of the five sources
+  # above light up behind it, which is a shorter list wherever a finding
+  # names something that is part of a source rather than a source of its
+  # own. `kind` is which of the two growth labels it carries.
+  # Illustrative examples, every one.
+  scene_findings:
+  - what: Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.
+    from:
+    - Around you
+    - Sales
+    lights:
+    - nearby
+    - sales
+    do: Start a Tuesday trivia night.
+    kind: in
+  - what: More than half of happy hour guests stay for dinner, and spend nearly twice as much.
+    from:
+    - Sales
+    - Guests
+    lights:
+    - sales
+    - guests
+    do: Have servers mention the dinner specials before happy hour ends.
+    kind: in
+  - what: Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.
+    from:
+    - Sales
+    - Costs
+    lights:
+    - sales
+    - costs
+    do: Move them to the top of the menu.
+    kind: keep
+  - what: Avocado costs went up 40 percent this month, and it is in seven dishes.
+    from:
+    - Costs
+    - Sales
+    lights:
+    - costs
+    - sales
+    do: Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.
+    kind: keep
+  scene_label: Illustrative example
+  # The cold report the clip starts in. Illustrative, like every other
+  # example on the site, and labeled as such inside the frame.
+  clip_title: Demo Taproom and Kitchen
+  clip_stamp: Thursday, updated 11:42 pm
+  clip_when: Monday, 8:00 am
+  clip_count: 3 worth your time
+  clip_nav:
+    - Sales summary
+    - Product mix
+    - Discounts and comps
+    - Labor
+    - Payments
+    - Menu
+    - Invoices
+    - Reviews
+  clip_screens:
+    - name: Sales summary
+      chart: Net sales by hour
+      kpis:
+        - [Net sales, '$6,842']
+        - [Guests, '214']
+        - [Average check, $31.97]
+        - [Comps, $188]
+      bars: [2, 3, 5, 14, 22, 18, 9, 7, 10, 19, 27, 24, 16, 8]
+      head: [Item, Qty, Net]
+      rows:
+        - [House lager, '96', $672]
+        - [Burger, '58', $986]
+        - [Cheese plate, '31', $434]
+        - [Mushroom tart, '24', $312]
+        - [Fries, '71', $497]
+        - [Wings, '40', $560]
+        - [Pale ale, '64', $448]
+    - name: Product mix
+      chart: Units by category
+      kpis:
+        - [Items sold, '612']
+        - [Categories, '9']
+        - [Modifiers, '188']
+        - [Voids, '14']
+      bars: [14, 11, 9, 9, 8, 7, 6, 5, 4, 4, 3, 3, 2, 2]
+      head: [Item, Qty, Share]
+      rows:
+        - [Burger, '58', 14.4%]
+        - [House lager, '96', 9.8%]
+        - [Wings, '40', 8.2%]
+        - [Fries, '71', 7.3%]
+        - [Cheese plate, '31', 6.3%]
+        - [Mushroom tart, '24', 4.6%]
+        - [Sourdough board, '12', 1.6%]
+    - name: Discounts and comps
+      chart: Discounts by day
+      kpis:
+        - [Recorded discounts, '$1,900']
+        - [Comps, $188]
+        - [Voids, '14']
+        - [Prices changed by hand, '41']
+      bars: [6, 8, 5, 9, 12, 7, 6, 10, 8, 11, 9, 7, 13, 9]
+      head: [Reason, Count, Amount]
+      rows:
+        - [Happy hour, '212', $920]
+        - [Manager comp, '38', $410]
+        - [Staff meal, '44', $330]
+        - [Loyalty, '19', $240]
+        - [Industry, '27', $210]
+        - [Wrong item, '11', $140]
+        - [Open price, '41', Not tracked]

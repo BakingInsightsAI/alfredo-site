@@ -1,0 +1,8 @@
+---
+/* The drawing, once per page, for every <Logo /> on it to point at.
+   Nothing is painted here: the symbol is only a definition. */
+import { LOGO_BODY } from '../lib/logo.js';
+---
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="alfLogo" overflow="visible" set:html={LOGO_BODY} />
+</svg>

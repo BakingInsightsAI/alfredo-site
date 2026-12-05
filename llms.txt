@@ -1,12 +1,17 @@
 # Alfredo by BakingInsightsAI
 
-> Alfredo by BakingInsightsAI is software for restaurants, bars, breweries, cafes and bakeries that reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked.
+> Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.
 
-Alfredo is for restaurants, bars, breweries, cafes and bakeries that ring
-their sales through a POS. It reads your sales data and gives the owner a
-short weekly list of changes worth trying. You decide what to try. Alfredo
-then reports whether it worked, did nothing, or backfired. It recommends and
-you decide: nothing on your menu or your prices moves on its own.
+Alfredo is for restaurants, bars, breweries, cafes, bakeries and food
+trucks that ring their sales through a POS. It puts your sales, costs,
+guests, reviews and the places nearby together and gives the owner a short
+weekly list of changes worth trying. You decide what to try. Alfredo then
+reports an honest answer: worked, no effect, backfired, or not enough
+information. It recommends and you decide: nothing on your menu or your
+prices moves on its own.
+
+Every number traces back to your own records or to what nearby places list
+publicly. If we cannot trace it, you do not see it.
 
 Alfredo connects to the POS system you already use, with no new hardware and
 no staff training.
@@ -14,7 +19,7 @@ no staff training.
 ## Pages
 
 - [Restaurant analytics](https://bakinginsightsai.com/): The opening: what Alfredo is, and a week of suggestions as an owner would see them.
-- [Weekly changes from POS data](https://bakinginsightsai.com/product.html): What it does: how a suggestion is put together, and what comes back after you try one.
+- [Weekly changes from POS data](https://bakinginsightsai.com/product.html): What it does: what a suggestion tells you, and what comes back after you try one.
 - [Why you can trust the numbers](https://bakinginsightsai.com/honesty.html): Why you can trust the numbers: what Alfredo will and will not say about a result.
 - [About us](https://bakinginsightsai.com/pilot.html): About us: why Alfredo exists and where it is today.
 - [Pricing, from $99 a month](https://bakinginsightsai.com/pricing.html): Pricing: the three plans, what is in each, and the founding offer.

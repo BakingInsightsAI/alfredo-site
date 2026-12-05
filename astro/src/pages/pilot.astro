@@ -1,0 +1,214 @@
+---
+/* About: why Alfredo exists, the founding offer, the three steps, the
+   demo form in glass fields, built with the people, and the places.
+
+   The form is the one thing on this page that is not a rebuild. Same
+   endpoint, same field names, same subject, same pills, same
+   placeholders, same messages. checks/form_test.js drives it, and a
+   request that reaches us differently is a request we answer
+   differently. */
+import V15 from '../layouts/V15.astro';
+import { site, pilot, pages } from '../lib/data.js';
+import { asset as A } from '../lib/shared.js';
+
+const spots = site.founding_spots_open;
+---
+<V15 output="pilot.html">
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={A('assets/brewery-960.webp')} type="image/webp"
+          imagesrcset={`${A('assets/brewery-480.webp')} 480w, ${A('assets/brewery-640.webp')} 640w, ${A('assets/brewery-960.webp')} 960w`}
+          imagesizes="(max-width: 980px) 100vw, 50vw">
+  </Fragment>
+
+  <section class="phero band">
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{pilot.heading}</span>
+        {/* The H1 names the page. The line that used to be the H1 is the lead
+            under it: it is a promise, not a title, and as a title it ran to
+            four lines of display type where every other page's runs to two. */}
+        <h1 style="margin-top:12px">{pilot.h1}</h1>
+        <p class="lede" style="margin-top:var(--gap-lead)">{pilot.subhead}</p>
+        <p class="t-body measure" style="margin-top:var(--gap-lead)">{pilot.hero_line}</p>
+        <p class="lede t-h3" style="margin-top:18px;color:var(--ink)">{pilot.brand_line}</p>
+      </div>
+      {/* The steps are here and nowhere else on the page: they used to
+          be in the hero and again in full below. */}
+      <aside class="hero-vis">
+        <div class="vis-steps">
+          {site.getting_started.steps.map((st) => (
+            <div class="vis-step glass glass-solid">
+              <div><b>{st.name}</b><small>{st.body}</small></div>
+            </div>
+          ))}
+        </div>
+        <p class="vis-label">{site.getting_started.heading}</p>
+      </aside>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------ the founding offer -- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <div class="band-offer">
+        <span class="eyebrow"><i></i>{site.founding.label}</span>
+        <h2 class="t-h2" style="margin-top:12px">{site.founding.body}</h2>
+        <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience}`}</p>
+        <div class="spots" aria-hidden="true">
+          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Getting started is in the hero, once. */}
+
+  {/* ------------------------------------------------------ the form ----- */}
+  <section class="sec band" id="pilot" style="padding-top:0">
+    {/* The form takes 7 of 12 from the left edge; the 5 beside it carry
+        what an owner wants to know before they fill it in, which used to
+        be nowhere on the page. */}
+    <div class="wrap g12">
+      <div class="c12">
+        <h2>{pilot.form_heading}</h2>
+        <p class="lede measure" style="margin-top:12px">{pilot.form_lede}</p>
+      </div>
+      <div class="c7" style="margin-top:var(--gap-content)">
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <form class="form glass glass-solid" action="https://api.web3forms.com/submit" method="POST" id="demoForm" novalidate>
+        <input type="hidden" name="access_key" value={site.web3forms_key}>
+        <input type="hidden" name="subject" value={site.form_subject}>
+        <input type="hidden" name="from_name" value="Alfredo website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <p class="field">
+          <span><label for="f-name">Name</label></span>
+          <input id="f-name" type="text" name="name" required autocomplete="name"
+                 placeholder="Your name" aria-describedby="nameError">
+          <span class="field-error field-note" id="nameError" hidden
+                data-missing="Please tell us your name." data-invalid="Please tell us your name."></span>
+        </p>
+        <p class="field">
+          <span><label for="f-business">Business name</label></span>
+          <input id="f-business" type="text" name="business" required autocomplete="organization"
+                 placeholder="Your restaurant, brewery, cafe, or bakery" aria-describedby="businessError">
+          <span class="field-error field-note" id="businessError" hidden
+                data-missing="Please tell us the name of your place." data-invalid="Please tell us the name of your place."></span>
+        </p>
+        <p class="field">
+          <span><label for="f-email">Email</label></span>
+          <input id="f-email" type="email" name="email" required autocomplete="email" spellcheck="false"
+                 placeholder="you@yourbusiness.com" aria-describedby="emailError">
+          <span class="field-error field-note" id="emailError" hidden
+                data-missing="Please add an email so we can reply." data-invalid="That email does not look right. Please check it."></span>
+        </p>
+        <p class="field">
+          <span><label for="f-pos">POS system</label></span>
+          <select id="f-pos" name="pos" required aria-describedby="posError">
+            <option value="" disabled selected>Select your POS</option>
+            <option>Toast</option>
+            <option>Clover</option>
+            <option>Square</option>
+            <option>Other</option>
+          </select>
+          <span class="field-error field-note" id="posError" hidden
+                data-missing="Please pick the system you run." data-invalid="Please pick the system you run."></span>
+          <span class="field-note">{pilot.form_pos_note}</span>
+        </p>
+        <fieldset class="field" aria-describedby="locationsError">
+          <legend>{pilot.form_locations.legend}</legend>
+          <div class="pills">
+            {pilot.form_locations.choices.map((c, i) => (
+              <label><input type="radio" name="locations" value={c} required={i === 0}><span>{c}</span></label>
+            ))}
+          </div>
+          <span class="field-error field-note" id="locationsError" hidden
+                data-missing="Please choose how many locations you run." data-invalid="Please choose how many locations you run."></span>
+        </fieldset>
+        <p class="field">
+          <span><label for="f-message">Anything you want us to know (optional)</label></span>
+          <textarea id="f-message" name="message" rows="3" placeholder="Optional"></textarea>
+        </p>
+
+        <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
+        <button type="submit" class="btn pri">{site.cta.label}</button>
+        {/* What happens after they press it. */}
+        <p class="note" style="margin-top:10px">{site.cta_reply}</p>
+      </form>
+      </div>
+      <aside class="aside5 form-aside" style="margin-top:var(--gap-content)">
+        <h3 class="t-h3">{pilot.form_aside_heading}</h3>
+        <ul>{pilot.form_aside.map((l) => <li>{l}</li>)}</ul>
+        <p class="note">{pilot.form_data_note}</p>
+      </aside>
+    </div>
+  </section>
+
+  {/* ------------------------------------------- built with the people ---- */}
+  <section class="sec band">
+    <div class="wrap g12">
+      <div class="c8">
+      <h2>{pilot.built_heading}</h2>
+      <p class="lede" style="margin-top:12px">{pilot.built_body}</p>
+      <h3 class="t-h3" style="margin-top:32px">{pilot.how_heading}</h3>
+      <p class="lede" style="margin-top:10px">{pilot.how_body}</p>
+      <p class="lede" style="margin-top:10px">{pilot.how_close}</p>
+      <h3 class="t-h3" style="margin-top:32px">{pilot.where_heading}</h3>
+      <ul class="compare" style="margin-top:14px">
+        {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------ the places ---- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow"><i></i>{pilot.places.eyebrow}</span>
+      <h2 style="margin-top:12px">{pilot.places.heading}</h2>
+      <div class="places">
+        {pilot.places.cards.map((c) => (
+          <figure class="place glass glass-solid" style="margin:0">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 980px) 50vw, 25vw"
+                      srcset={`${A('assets/' + c.stem + '-320.webp')} 320w, ${A('assets/' + c.stem + '-480.webp')} 480w, ${A('assets/' + c.stem + '-640.webp')} 640w`}>
+              <img src={A('assets/' + c.stem + '-480.jpg')} alt={c.alt} width="480" height="320" loading="lazy" decoding="async">
+            </picture>
+            <figcaption><span>{c.label}</span></figcaption>
+          </figure>
+        ))}
+        {/* Food trucks had one muted line under four photographed cards,
+            which read as an afterthought. There is no truck photograph
+            in assets/, so this is a card in the same frame with a
+            drawing in the site's own amber instead of a photograph. */}
+        <figure class="place place-drawn glass glass-solid" style="margin:0">
+          <div class="place-art" aria-hidden="true">
+            <svg viewBox="0 0 160 110" role="img" focusable="false">
+              <rect x="14" y="40" width="84" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M98 52h22l18 18v8H98z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M24 52h54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M10 34h94" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="118" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+            </svg>
+          </div>
+          <figcaption><span>{pilot.places.trucks}</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="endcta band" id="close">
+    <div class="wrap">
+      {/* The offer itself is made once, in the hero. This asks. */}
+      <h2>{pilot.close_heading ?? site.founding.label}</h2>
+      <p>{site.founding.support}</p>
+      <div class="cta">
+        <a class="btn pri" href="#pilot">{site.cta.label}</a>
+        <a class="btn" href="pricing.html">{pages.pricing.eyebrow}</a>
+      </div>
+    </div>
+  </section>
+
+</V15>

@@ -3,29 +3,36 @@
 honesty:
   eyebrow: "The numbers rule"
   heading: "We do not make up numbers."
-  lede:
-    - "Plenty of analytics tools try to impress you with big projected numbers. Alfredo does the opposite."
-    - "If the data is not there, the number is not there either. Here is the whole promise, in public, so you can hold us to it."
+  subline: "Every suggestion you try stays on the record, with the date you chose and an honest answer."
   promises_heading: "Our four promises"
   promises:
     - name: "No invented figures"
-      body: "Every dollar comes from your own sales. If we cannot trace it, you do not see it."
+      body: "Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
     - name: "Pending means pending"
-      body: "When there is not enough data yet, Alfredo says so. It never dresses up a guess with decimals."
+      body: "When there is not enough data yet, Alfredo says so rather than dress up a guess."
     - name: "Verdicts, not victory laps"
-      body: "Every test ends one of three ways: it worked, it did nothing, or it backfired. When it backfires, Alfredo says so."
+      body: "When it backfires, Alfredo says so, and the row stays on the record."
     - name: "No peeking"
-      body: "Results stay hidden until a test is finished, so nobody calls it early. Not even us."
-  examples_note: "The examples on this website are labeled and invented, to show you how Alfredo behaves. The numbers inside Alfredo come from your own sales and follow the four promises above."
+      body: "Results stay hidden until a test is finished, so nobody calls it early, not even us."
+  # Every illustrative thing on the site carries a label, and the one real
+  # result carries its own. "Labelled and invented" was untrue of that one.
+  examples_note: "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own."
+  label_real: "Real client result"
+  label_illustrative: "Illustrative example"
   bridge_heading: "Why we built it"
-  bridge: "There are tools that report, tools that do your books, and tools that forecast. We could not find one that suggested what to try and then admitted when it was wrong. So we built one."
+  # The story itself lives on About. This page points at it rather than
+  # telling it twice, which is what checks/dup.js is for.
+  bridge_link: "Read why we built it"
+  bridge: "There are tools that report, tools that do your books, and tools that forecast. We wanted one that suggests what to try, and then tells you plainly how it went."
+  bridge_teaser: "There are tools that report, tools that do your books, and tools that forecast."
   # ------------------------------------------------------------- v8 ---
-  # The three answers, set large. The one line under each says what the
-  # word means, so the page never has to explain it twice.
-  verdicts_eyebrow: "The three answers"
+  # The four answers, set large. The one line under each says what the
+  # word means, so the page never has to explain it twice. Pending is not
+  # among them: it is the state before the date the owner chose, which the
+  # promise below calls by its name.
+  verdicts_eyebrow: "The four answers"
   verdicts_heading: "A good idea is useful. "
   verdicts_heading_em: "An honest answer is better."
-  verdicts_lede: "Every test Alfredo reports on ends as one of three words, and each of them means the same thing every time."
   verdicts:
     - word: "Worked."
       kind: "worked"
@@ -36,23 +43,36 @@ honesty:
     - word: "Backfired."
       kind: "back"
       meaning: "The change made things worse, and Alfredo says so."
+    - word: "Not enough information."
+      kind: "unclear"
+      meaning: "There is not enough yet to call it. Alfredo says so rather than guess, and checks again."
   verdicts_close: "Alfredo recommends. You decide."
   # the three illustrations that used to sit on the home page, unchanged
   examples_label: "Illustrative examples"
   examples_honest: "If the time you chose is not enough to call it, Alfredo says so rather than guess."
-  examples:
-    - state: "Worked"
-      kind: "worked"
-      what: "Fifty cents off the House Lager"
-      why: "Three weeks later the bar took $247 more a week. After what you would have made anyway."
-    - state: "No effect"
-      kind: "none"
-      what: "Calamari moved to the top of the starters"
-      why: "It sold the same. Alfredo said so, and the top spot went to something that does move."
-    - state: "Backfired"
-      kind: "back"
-      what: "Happy hour pushed an hour later"
-      why: "The early crowd did not come back and the later hour did not fill. It went back the same night."
+  # The 57 is a real figure from a real client. It carries its own label
+  # and never sits inside the illustrative panel beside it, which is a
+  # drawing of the same kind of work and says so.
+  real:
+    label: "From a real client"
+    heading: "57 ingredient cost errors on day one."
+    body: "Alfredo found them and flagged every one. It changed nothing by itself. Each one waited for the owner to confirm it or dismiss it, which is what the panel beside this shows."
+    panel_kind: "Costs to confirm"
+    confirm: "Confirm"
+    dismiss: "Dismiss"
+    confirmed: "Confirmed"
+    dismissed: "Dismissed"
+    note: "An illustrative drawing of the same kind of work. The figure beside it is real."
+    flags:
+      - name: "Mushrooms"
+        was: "$4.10 a pound"
+        now: "$6.85 a pound"
+      - name: "Butter"
+        was: "$3.20 a pound"
+        now: "$4.75 a pound"
+      - name: "Olive oil"
+        was: "$28.00 a tin"
+        now: "$41.50 a tin"
 
   quotes_heading: "The rule, in practice"
   quotes:
@@ -61,7 +81,9 @@ honesty:
       quote: ""
       gloss: ""
       close: "An assistant that admits when an idea is weak is one you can believe when it says an idea is strong."
-    - intro: "On day one with a real client, Alfredo found 57 ingredient cost errors. Instead of quietly fixing them, it flagged each one:"
+    # The one real result on this site. Labelled as such on its own card.
+    - real: true
+      intro: "On day one with a real client, Alfredo found 57 ingredient cost errors. Instead of quietly fixing them, it flagged each one:"
       quote: "Confirm or dismiss."
       gloss: ""
       close: "Numbers that get quietly changed are numbers you cannot trust."
@@ -71,12 +93,15 @@ honesty:
 
 pricing:
   eyebrow: "Pricing"
-  heading: "Less than $10 a day, whichever plan you pick."
+  heading: "One price for your whole business."
+  # The supporting line no longer opens with the heading's own words.
+  lede: "Not per location and not per user. No setup fee, and month to month."
+  # This belongs beside a daily figure and nowhere else. The headline no
+  # longer shows one, so it is printed under the plans, which do.
   heading_note: "Based on a year of the monthly price."
-  lede: "One price for your whole business, not per location and not per user. No setup fee, and month to month."
   # the heading and the body now come from site.founding, so this page and
   # the home teaser and the questions page say the same thing
-  founding_who: "Restaurants, cafes, bakeries, breweries and bars."
+  founding_who: "Restaurants, bars, breweries, cafes, bakeries and food trucks."
   # Every price on the site comes from here. The unit is the same for all
   # three, so it is written once rather than three times.
   price_unit: "a month"
@@ -90,11 +115,14 @@ pricing:
       per_day: "Less than $3.30 a day"
       per_day_note: "One price, however many people log in."
       cta_style: "quiet"
+      # The first three of these are shown on the card itself, opened or
+      # not. The order is the order of importance to an owner choosing.
+      key_n: 3
       features:
         - "A weekly list of small changes worth trying"
-        - "A measured test every two weeks, with an honest answer on whether it worked. The weekly list still comes every week."
-        - "Your sales at a glance, day by day"
+        - "One measured test at a time. You choose when to check back, and the answer is honest either way. The weekly list still comes every week."
         - "Which menu items earn their place"
+        - "Your sales at a glance, day by day"
         - "What the places down the street list publicly: prices, hours and what their reviews say"
         - "Ask Alfredo your questions in plain words"
     - name: "House"
@@ -105,6 +133,9 @@ pricing:
       flag: "The full picture"
       lead: "Everything in Counter, plus:"
       cta_style: "primary"
+      key_n: 3
+      # Sid confirmed the plans are cumulative.
+      features_lead: "Everything in Counter, plus"
       features:
         - "Run as many tests as you like"
         - "Know your regulars and what they spend, where your POS records who is who"
@@ -118,6 +149,9 @@ pricing:
       per_day_note: "Less than $1 a day per location with ten."
       lead: "Everything in House, plus:"
       cta_style: "quiet"
+      key_n: 3
+      # Sid confirmed the plans are cumulative.
+      features_lead: "Everything in House, plus"
       features:
         - "All your locations in one place"
         - "Compare locations side by side"
@@ -127,27 +161,42 @@ pricing:
   more_tail: "and we will put together an arrangement that fits your group, with a straight number."
   proof: "Tested with a brewpub and live across a 14 location restaurant chain."
   plan_details: "See what is included"
-  compare_more: "See how this compares with the alternatives"
   compare_eyebrow: "For comparison"
-  compare_heading: "What everyone else charges"
-  # Alfredo is not a bar here. Its prices are in the cards above, and a bar
-  # of our own next to three of theirs was the site arguing with itself.
-  # The widths are given rather than computed: a consultant is a one off
-  # fee, so there is no monthly scale that could hold all three honestly.
-  compare_bars:
-    - name: "A consultant"
-      figure: "thousands, for one project"
-      note: "Weeks of work, one report, then they leave."
-      width: 100
-      ink: "--c1"
-    - name: "Back office software"
-      figure: "$330 to $750 a month, per location"
-      note: "Prices checked in November 2026. Great for invoices and books. It tells you what you spent, not what to try next."
-      width: 25
-      ink: "--c3"
-  compare_aria: "What everyone else charges each month: a consultant thousands for one project, back office software $330 to $750 per location."
+  compare_heading: "What the same ground costs elsewhere"
+  # Generic wording with a checked date and no product named, which is the
+  # only way this site is allowed to put a competitor's price in writing.
+  # Alfredo's own row is composed in the template from the plan prices, so
+  # no price is typed by hand here or anywhere else.
+  # {prices} is filled by the template from the plan cards above, so the
+  # three figures are written in exactly one place on this site.
+  compare_rows:
+    - "Food costing alone, as an add-on from a POS company: $179 to $279 a month, per location."
+    - "Food costing, guest and review tools bought separately: about $800 a month, per location."
+    - "Alfredo: {prices} for your whole business, up to ten locations."
+    - "A consultant: a one-off report, priced per project."
+  compare_note: "Separate tools for food costing, guest insights and review monitoring, at published prices, per location. Checked November 2026."
   compare_soft: "A consultant gives you a one time report."
-  compare_gold: "Alfredo tells you what to try every week, then tells you whether it worked, for a fraction of the cost."
+  # The comparison is drawn as a scale. These three lines are what it says.
+  compare_alfredo: "Alfredo: {prices_range} for your whole business, up to ten locations."
+  compare_consultant: "A consultant: a one time report, priced per project."
+  compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
+  # The same four lines as a scale a reader can see. "at" is what the bar
+  # is drawn to, in dollars a month; "note" is what the figure covers.
+  # No product is named and no price is typed that is not already above.
+  compare_bars:
+    - name: "Separate tools, bought one by one"
+      at: 800
+      shown: "about $800"
+      note: "a month, per location"
+    - name: "Food costing alone, from a POS company"
+      at: 279
+      shown: "$179 to $279"
+      note: "a month, per location"
+    - name: "Alfredo"
+      at: 299
+      shown: "$99 to $299"
+      note: "a month, your whole business, up to ten locations"
+      ours: true
   faq_eyebrow: "Questions"
   faq_heading: "What owners ask first."
   faq:
@@ -158,6 +207,6 @@ pricing:
     - q: "What counts as a location?"
       a: "One physical place: one restaurant, one taproom, one truck. Three registers in one restaurant is still one location."
     - q: "Does Alfredo know what my dishes cost to make?"
-      a: "If you share your recipe and ingredient costs, yes, at no extra charge. If you do not, everything else still works."
+      a: "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."
   cta_heading: "Take one of the 10 spots."
-  cta_body: "Founding partner spots go to businesses that want to shape the tool, not just use it."
+  cta_body: "Ten founding spots, every feature, free for six months. Tell us what works and what does not, and help shape what we build next."

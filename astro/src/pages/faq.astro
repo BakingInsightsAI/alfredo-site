@@ -1,0 +1,66 @@
+---
+/* Questions and answers, grouped, as glass disclosures. The grouping
+   and the answers are faq.yaml's own, with the braces already resolved
+   by build.py's pipeline. */
+import V15 from '../layouts/V15.astro';
+import { site, faq } from '../lib/data.js';
+---
+<V15 output="faq.html">
+
+  <section class="phero band">
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{faq.eyebrow}</span>
+        <h1 style="margin-top:12px">{faq.heading}</h1>
+        <p class="lede">{faq.lede}</p>
+      </div>
+      {/* Two of the questions, already open. They are on the page below
+          as disclosures; up here they show what kind of answer this
+          page gives. */}
+      {/* The first two questions used to be here, and again in the list
+          below. This is the thing a reader wants when the list does not
+          answer them, and it used to be a separate block at the end. */}
+      <aside class="hero-vis">
+        <div class="vis-ask glass glass-solid">
+          <h2 class="t-h3">{faq.cta_heading}</h2>
+          <p class="note" style="margin-top:10px">{faq.cta_body}</p>
+          <div class="cta" style="margin-top:16px">
+            <a class="btn pri" href={site.cta.href}>{site.cta.label}</a>
+          </div>
+          <p class="note" style="margin-top:10px">{site.cta_reply}</p>
+          <p class="note" style="margin-top:6px"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec band">
+    {/* The questions start on the container's left edge and take 8 of
+        12 columns; the index of the groups holds the other 4 and sticks
+        while the reader scrolls. This was a centred 880px column, so
+        the list sat further in than every other section on the site. */}
+    <div class="wrap g12">
+      <nav class="qa-index aside4" aria-label="Question groups">
+        {faq.sections.map((s) => <a href={`#g-${s.key}`}>{s.heading}</a>)}
+      </nav>
+      <div class="c8">
+      {faq.sections.map((s) => (
+        <div class="qa-group" id={`g-${s.key}`}>
+          <h3>{s.heading}</h3>
+          {faq.entries.filter((e) => e.section === s.key).map((e) => (
+            <details class="qa glass glass-solid">
+              <summary>{e.q}<b aria-hidden="true">+</b></summary>
+              <div class="ans">{e.a}</div>
+            </details>
+          ))}
+        </div>
+      ))}
+      </div>
+    </div>
+  </section>
+
+  {/* The closing block said the same thing as the card in the hero, so
+      it is said once, at the top, where a reader who cannot find their
+      question meets it first. The address stays, in the footer. */}
+
+</V15>

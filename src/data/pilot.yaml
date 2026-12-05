@@ -1,19 +1,27 @@
 # About us page copy.
 
-# Who built it is the page heading now: the old one described a platform,
-# which is not what anyone comes to this page to read about.
-heading: "Built with the people who run places like yours."
-built_heading: "Why Alfredo exists"
-hero_line: "Running a place like yours is complicated. Alfredo takes all of that and turns it into a few simple things to try each week."
-built:
-  - name: "Why it exists"
-    body: "Owners get plenty of tools that say what happened last week. Alfredo was built to say what to try next, and then to say honestly whether it worked."
-  - name: "How it was built"
-    body: "Every feature started as a question from a working restaurant rather than a product meeting. People who run places have shaped it from the first week."
+# Why it exists is the page heading now. The menu label stays "About us":
+# that is what a reader looks for, and this is what they find.
+# The eyebrow over the page title.
+heading: About us
+# The h1. It names the page. subhead below was the h1 once and ran to
+# four lines of display type; it is the lead under it now.
+h1: Why Alfredo exists.
+# The section below the opening no longer repeats the page heading.
+built_heading: "Built with the people who run places like yours."
+# The brand line. It was the home page's headline once and then its
+# closing statement; the home page is the product now, so it belongs with
+# the page about why the product exists.
+subhead: "Built for owners who would rather be with guests than in a spreadsheet."
+# The brand moment, once, further down the page.
+brand_line: "Every business has a story. Your numbers know what comes next."
+hero_line: "Owners have plenty of reports and little time to act on them. Alfredo turns the information you already have into a few changes worth trying, then tells you honestly how each one went. It never replaces anyone on your team."
+# One statement, not two cards saying the same thing in turn.
+built_body: "People who run places have shaped Alfredo from the first week, and early partners help decide what we build next."
 how_heading: "How we work with you"
-how_body: "We learn your place first. Then you connect your POS, with no new hardware and no staff training. What guests say about you, and about the places nearby, helps shape your weekly list. A brewery sees its taproom and a bar sees its bar program, and early partners help decide what we build next."
+how_body: "We learn your place first. Then you connect your POS, with no new hardware and no staff training. A brewery sees its taproom and a bar sees its bar program."
 # the one line worth keeping from the old opening: who this is for
-how_close: "Restaurants, bars, cafes, bakeries, food trucks: if you ring sales through a POS, get in touch and we will tell you honestly where the fit stands today."
+how_close: "Restaurants, bars, breweries, cafes, bakeries and food trucks: if you ring sales through a POS, get in touch and we will tell you honestly where the fit stands today."
 
 where_eyebrow: "Where we are"
 where_heading: "Early, and honest about it."
@@ -24,10 +32,21 @@ where:
   - "Now taking on a small number of partners, and we work with each of them directly."
 
 form_heading: "Request a demo"
-form_lede: "Tell us a little about your place and we will reply within one business day."
+form_lede: "Tell us a little about your place."
 # the price in this line is read from the pricing data
 form_pos_note: "Choose your system. We will confirm your setup on the demo call."
 form_reassure_lead: "Plans from"
+# What an owner wants to know before they fill the form in. It sits
+# beside the form in the five columns the form does not use.
+close_heading: "Take one of the 10 spots."
+form_aside_heading: "What happens next"
+form_aside:
+  - "We reply within one business day."
+  - "A 30 minute call, at a time that suits you."
+  - "About two weeks to set up, start to finish."
+  - "Plans from $99 a month for your whole business."
+# Sid's answer on data: the POS is all Alfredo needs to begin.
+form_data_note: "All Alfredo needs to start is your POS. Costs and inventory are optional."
 # The location choices match the plans, so the answer Sid reads in the
 # email is the band the business falls into. The submitted value is the
 # label itself: one string, so the two cannot drift.
@@ -56,3 +75,7 @@ places:
     - stem: "bakery"
       label: "Cafes and bakeries"
       alt: "A baker shaping dough on a floured bench beside racks of bread."
+  # Five tiles for five kinds of place. There is no food truck picture in
+  # the repository and we do not invent one, so that tile carries its
+  # name and nothing else rather than borrowing somebody else's room.
+  trucks: "Food trucks"

@@ -313,10 +313,6 @@ body:not(.hero-nav) .nav { background: var(--g-void); border-bottom: 1px solid v
 @media (max-width: 900px) { .beyond-grid { grid-template-columns: 1fr; gap: 34px; } }
 
 /* ================================================================== TRUST */
-.manifesto li { border-top-color: var(--g-edge-soft); }
-.manifesto h3 { color: var(--g-cream); }
-.manifesto p { color: var(--g-cream-dim); }
-.m-n { color: var(--g-gold-deep); }
 .practice > div { border-top-color: var(--g-edge-soft); }
 .practice p { color: var(--g-cream-dim); }
 .p-quote { color: var(--g-gold); border-left-color: var(--g-gold); }
@@ -441,7 +437,7 @@ body:not(.hero-nav) .nav { background: var(--g-void); border-bottom: 1px solid v
 @media (max-width: 760px) {
   .eyebrow, .contact-h, .nextlink span, .tier-mark, .compare thead th,
   .field > label, .pillset > legend, .board-fields dt, .chip-soon,
-  .tag-sample, .rec-kind, .rec-steps dt, .m-n, .board-tab i, .strip-steps li::before,
+  .tag-sample, .rec-kind, .rec-steps dt, .board-tab i, .strip-steps li::before,
   .places-band figcaption { font-size: 12px; }
   .pui-caption, .note, .board-foot, .board-pick, .footer-foot p,
   .field-error, .field-hint, .tier-for, .tier-day, .board-note,
@@ -472,7 +468,6 @@ body:not(.hero-nav) .nav { background: var(--g-void); border-bottom: 1px solid v
 
 .ledger-row { padding-block: 20px; }
 .ledger-state { font-size: clamp(26px, 3.2vw, 36px); }
-.manifesto li { padding-block: 22px; }
 .index-list { gap: 0; }
 .index-list li { padding-block: 18px; }
 .tier { padding: 24px 22px; }
@@ -500,7 +495,6 @@ body:not(.hero-nav) .nav { background: var(--g-void); border-bottom: 1px solid v
 
   .ledger-row { padding-block: 15px; }
   .ledger-state { font-size: 24px; }
-  .manifesto li { padding-block: 17px; }
   .index-list li { padding-block: 14px; }
   .anatomy li { padding: 15px 16px; }
   .tier { padding: 20px 18px; }

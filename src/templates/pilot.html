@@ -8,20 +8,27 @@
 
 {% block content %}
 <section class="pagehead darkest pagehead-short">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
   <div class="wrap grid12 pagehead-grid">
     <div class="pagehead-copy">
       <p class="eyebrow">About us</p>
       <h1 class="display">{{ pilot.heading }}</h1>
-      <p class="lead">{{ pilot.hero_line }}</p>
+      <p class="lead">{{ pilot.subhead }}</p>
+      <p class="body who-lead">{{ pilot.hero_line }}</p>
       <div class="actions">
         <a class="btn" href="#pilot">{{ site.cta.label }}</a>
       </div>
     </div>
     <figure class="pagehead-fig">
       <picture>
+        {#- a place, not a person: the brewery picture showed someone,
+            and nobody on this site is a real person we can show #}
         <source type="image/webp" sizes="(max-width: 900px) 100vw, 32vw"
-                srcset="assets/brewery-480.webp 480w, assets/brewery-640.webp 640w, assets/brewery-960.webp 960w">
-        <img src="assets/brewery-640.jpg" alt="A brewer holding a glass of beer up to the light beside the tanks."
+                srcset="assets/bar-320.webp 320w, assets/bar-480.webp 480w, assets/bar-640.webp 640w">
+        <img src="assets/bar-640.jpg" alt="A bar at night, a drink on the counter and bottles lit behind it."
              width="640" height="736" fetchpriority="high" decoding="async">
       </picture>
     </figure>
@@ -31,69 +38,43 @@
 {#- Why Alfredo exists, how it is built, how we work, and where we are:
     three sections merged into one. No person is described anywhere on this
     page, by name, history, affiliation or pronoun. #}
-<section class="section paper">
+{#- The proof line, then the form. A reader on a phone who is
+    convinced by one line should reach the form in the next screen,
+    not after everything we have to say about ourselves. #}
+<section class="section-tight proofstrip">
   <div class="wrap">
-    <div class="proof-head reveal">
-      <h2 class="h2">{{ pilot.built_heading }}</h2>
-    </div>
-    <div class="pairs">
-      {%- for b in pilot.built %}
-      {#- the first card's name repeats the section heading, so it carries
-          its body alone #}
-      <div>{% if not loop.first %}<h3>{{ b.name }}</h3>{% endif %}<p>{{ b.body }}</p></div>
-      {%- endfor %}
-    </div>
-
-    <h3 class="h4 sub-head">{{ pilot.how_heading }}</h3>
-    <p class="body">{{ pilot.how_body }}</p>
-
-    <h3 class="h4 sub-head">{{ pilot.where_heading }}</h3>
-    <ul class="marks marks-row">
-      {%- for w in pilot.where %}
-      <li>{{ w }}</li>
-      {%- endfor %}
-    </ul>
-
-    <p class="body who-for">{{ pilot.how_close }}</p>
-  </div>
-</section>
-
-{#- The form, with the three steps beside it rather than in a section of
-    their own. Delivery, the access key, the staging and production
-    subjects, the field names and the submitted values are exactly what
-    they were: only the clothes changed. #}
-{#- The four places. They used to sit on the home page, which v9 gave to
-    the product window and one photograph; they belong with who we build
-    this for, which is this page. Four even tiles, no staggered spans. #}
-{%- set pl = pilot.places %}
-<section class="section places-band">
-  <div class="wrap">
-    <div class="places-head reveal">
-      <p class="eyebrow">{{ pl.eyebrow }}</p>
-      <h2 class="h3">{{ pl.heading }}</h2>
-    </div>
-    <div class="places">
-      {%- for c in pl.cards %}
-      <figure class="place">
-        <div class="place-img">
-          <picture>
-            <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
-                    srcset="assets/{{ c.stem }}-320.webp 320w, assets/{{ c.stem }}-480.webp 480w, assets/{{ c.stem }}-640.webp 640w">
-            <img src="assets/{{ c.stem }}-480.jpg" alt="{{ c.alt }}"
-                 width="480" height="640" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <figcaption>{{ c.label }}</figcaption>
-      </figure>
-      {%- endfor %}
-    </div>
+    <p class="proofstrip-claim">{{ pilot.where[0] }}</p>
+    <p class="proofstrip-day">{{ pilot.where[1] }} {{ pilot.where[2] }}</p>
   </div>
 </section>
 
 <section class="section paper-light" id="pilot">
   <div class="wrap form-layout">
     <aside class="form-aside">
-      <h2 class="h4">{{ site.getting_started.heading }}</h2>
+      {#- The offer sits above the steps, which puts it directly above the
+          form on a phone and beside it on a laptop. Same words, same count
+          and the same single source as the pricing page and the home
+          teaser: the number of open places lives in site.yaml alone. #}
+      <div class="founding-block founding-slim" id="foundingOffer">
+        <div class="founding-content">
+          <h2 class="founding-head">{{ site.founding.label }}</h2>
+          <p>{{ site.founding.body }}</p>
+          {#- the short offer line only. The locations and the locked
+              year are on Pricing, which is where a reader weighs them.
+              The audience is named once on this page, in how_close,
+              which is where the invitation is. #}
+          <div class="spots">
+            <span class="spot-dots" aria-hidden="true">
+              {%- for n in range(1, 11) %}
+              <i{% if n > site.founding_spots_open %} class="is-taken"{% endif %}></i>
+              {%- endfor %}
+            </span>
+            <strong>{{ site.founding_spots_open }} of 10 {{ site.founding.spots_tail }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h4 steps-head">{{ site.getting_started.heading }}</h2>
       <ol class="steps">
         {%- for s in site.getting_started.steps %}
         <li><div><b>{{ s.name }}</b> <span>{{ s.body }}</span></div></li>
@@ -168,4 +149,54 @@
     </div>
   </div>
 </section>
+
+{#- The four places. They used to sit on the home page, which v9 gave to
+    the product window and one photograph; they belong with who we build
+    this for, which is this page. Four even tiles, no staggered spans. #}
+{%- set pl = pilot.places %}
+
+<section class="section paper">
+  <div class="wrap">
+    <div class="proof-head reveal">
+      <h2 class="h2">{{ pilot.built_heading }}</h2>
+    </div>
+    <p class="body">{{ pilot.built_body }}</p>
+
+    <h3 class="h4 sub-head">{{ pilot.how_heading }}</h3>
+    <p class="body">{{ pilot.how_body }}</p>
+
+    <p class="body who-for">{{ pilot.how_close }}</p>
+    {#- the brand moment, once #}
+    <p class="brandline-about">{{ pilot.brand_line }}</p>
+  </div>
+</section>
+
+<section class="section places-band">
+  <div class="wrap">
+    <div class="places-head reveal">
+      <p class="eyebrow">{{ pl.eyebrow }}</p>
+      <h2 class="h3">{{ pl.heading }}</h2>
+    </div>
+    <div class="places">
+      {%- for c in pl.cards %}
+      <figure class="place">
+        <div class="place-img">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
+                    srcset="assets/{{ c.stem }}-320.webp 320w, assets/{{ c.stem }}-480.webp 480w, assets/{{ c.stem }}-640.webp 640w">
+            <img src="assets/{{ c.stem }}-480.jpg" alt="{{ c.alt }}"
+                 width="480" height="640" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>{{ c.label }}</figcaption>
+      </figure>
+      {%- endfor %}
+      <figure class="place place-words">
+        <figcaption>{{ pl.trucks }}</figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
 {% endblock %}

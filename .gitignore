@@ -1,0 +1,12 @@
+# /next/ IS committed. GitHub Pages serves this repository's main branch
+# with the built files in it, so the preview is published by being here.
+# It is produced by `npm run build` in astro/.
+
+# node, under astro/
+astro/node_modules/
+astro/.astro/
+
+# python leaves these behind when tools/export.py imports build.py
+__pycache__/
+*.pyc
+astro/dist/

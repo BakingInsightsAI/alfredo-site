@@ -2,34 +2,60 @@
 {%- set h = pages.honesty %}
 
 {% block content %}
-{#- A manifesto page. The promises are numbered statements on rules, not
-    four icon cards, because the point of the page is the plain claim. The
-    old separate "Why we built it" band is folded into this opening. #}
-<section class="pagehead darkest pagehead-short">
-  <div class="wrap grid12 pagehead-grid">
-    <div class="pagehead-copy">
+{#- Why trust it, in two columns on a laptop: the claim on the left and
+    the record itself on the right, so the first screen shows the thing
+    the page is about rather than describing it.
+
+    The four answers are explained once, where they are first set out.
+    They were explained three times before: in the opening, again under
+    each word, and a third time in the promises. #}
+<section class="pagehead darkest split-head">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
+  <div class="wrap split-grid">
+    <div class="split-words">
       <p class="eyebrow">{{ h.eyebrow }}</p>
       <h1 class="display">{{ h.heading }}</h1>
-      {%- for line in h.lede %}
-      <p class="lead"{% if not loop.first %} style="margin-top:16px"{% endif %}>{{ line }}</p>
-      {%- endfor %}
+      <p class="lead">{{ h.subline }}</p>
       <p class="pagehead-bridge">{{ h.bridge }}</p>
+    </div>
+
+    {#- the record, from record.yaml, which the home page and What it
+        does read as well #}
+    <div class="split-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">{{ record.label_short }}</span>
+          <span class="tag-sample">{{ record.label }}</span>
+        </div>
+        <div class="ledger-v9">
+          {%- for r in record.rows %}
+          <div class="ledger-row-v9">
+            <span class="ledger-date">{{ r.date }}</span>
+            <span class="ledger-action">{{ r.action }}</span>
+            <span class="ledger-verdict {{ r.phase }}">{{ r.answer }}</span>
+          </div>
+          {%- endfor %}
+          <div class="ledger-row-v9">
+            <span class="ledger-date">{{ record.extra.date }}</span>
+            <span class="ledger-action">{{ record.extra.action }}</span>
+            <span class="ledger-verdict {{ record.extra.phase }}">{{ record.extra.answer }}</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-{#- ========================================================= the verdicts
-    The three words, set as large as they deserve. This is the page's
-    argument, so it comes before the promises that back it up, and the
-    three illustrations underneath are the ones that used to sit on the
-    home page: the film shows a verdict now, and this is where the written
-    examples belong. #}
+{#- ========================================================= the answers
+    Said once, here, and nowhere else on the page. #}
 <section class="section verdicts-band darkest">
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">{{ h.verdicts_eyebrow }}</p>
       <h2 class="h2 verdicts-title">{{ h.verdicts_heading }}<em>{{ h.verdicts_heading_em }}</em></h2>
-      <p class="lead">{{ h.verdicts_lede }}</p>
     </div>
     <dl class="verdicts">
       {%- for v in h.verdicts %}
@@ -40,75 +66,86 @@
       {%- endfor %}
     </dl>
     <p class="verdicts-close">{{ h.verdicts_close }}</p>
-
-    <p class="ledger-label"><span class="tag-sample">{{ h.examples_label }}</span></p>
-    <div class="ledger">
-      {%- for r in h.examples %}
-      <div class="ledger-row">
-        <p class="ledger-state ledger-{{ r.kind }}">{{ r.state }}</p>
-        <p class="ledger-what">{{ r.what }}</p>
-        <p class="ledger-why">{{ r.why }}</p>
-      </div>
-      {%- endfor %}
-    </div>
-    <p class="proof-honest">{{ h.examples_honest }}</p>
   </div>
 </section>
 
-<section class="section paper">
+{#- ====================================== the 57, and what it looks like
+    The figure is real and approved, so it carries its own label and
+    never sits inside the illustrative panel beside it. The panel is a
+    drawing of the same kind of work, and says so. #}
+{%- set rc = h.real %}
+<section class="section paper split-section">
+  <div class="wrap split-grid">
+    <div class="split-words">
+      <p class="eyebrow"><span class="tag-real">{{ rc.label }}</span></p>
+      <h2 class="h2">{{ rc.heading }}</h2>
+      <p class="lead">{{ rc.body }}</p>
+    </div>
+    <div class="split-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">{{ rc.panel_kind }}</span>
+          <span class="tag-sample">{{ record.label }}</span>
+        </div>
+        <ul class="flags" data-flags>
+          {%- for f in rc.flags %}
+          <li class="flag" data-flag>
+            <div class="flag-head">
+              <span class="flag-name">{{ f.name }}</span>
+              <span class="flag-move"><s>{{ f.was }}</s> {{ f.now }}</span>
+            </div>
+            <p class="flag-acts">
+              <button class="chip-button chip-yes" type="button" data-confirm>{{ rc.confirm }}</button>
+              <button class="chip-button" type="button" data-dismiss>{{ rc.dismiss }}</button>
+              <span class="chip-state" data-state hidden></span>
+            </p>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="panel-note" data-confirmed-word hidden>{{ rc.confirmed }}</p>
+        <p class="panel-note" data-dismissed-word hidden>{{ rc.dismissed }}</p>
+        <p class="panel-demo-note">{{ rc.note }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ======================================================== the promises #}
+<section class="section paper-light">
   <div class="wrap">
     <div class="proof-head reveal">
       <h2 class="h2">{{ h.promises_heading }}</h2>
     </div>
-    <ul class="manifesto">
+    {#- Two by two on anything wider than a phone, one column below that.
+        The big 01 to 04 numerals are gone: four promises do not need
+        counting, and the numerals were most of the height. #}
+    <ul class="promise-grid">
       {%- for p in h.promises %}
-      <li>
-        <p class="m-n" aria-hidden="true">{{ "%02d"|format(loop.index) }}</p>
-        <div>
-          <h3>{{ p.name }}</h3>
-          <p>{{ p.body }}</p>
-        </div>
+      <li class="promise">
+        <h3 class="promise-name">{{ p.name }}</h3>
+        <p class="promise-body">{{ p.body }}</p>
       </li>
       {%- endfor %}
     </ul>
-    <p class="body" style="margin-top:34px">{{ h.examples_note }}</p>
+    <p class="body" style="margin-top:30px">{{ h.examples_note }}</p>
   </div>
 </section>
 
-{#- The rule in practice. One example is shown, the second is behind a
-    disclosure control so the page stays short without losing it. #}
-<section class="section paper-light">
+{#- The pairing story, which is the one about admitting a weak idea. #}
+<section class="section-tight paper">
   <div class="wrap">
-    <div class="proof-head reveal">
-      <h2 class="h3">{{ h.quotes_heading }}</h2>
-    </div>
-    {%- set shown = h.quotes[1] %}
-    {%- set hidden = h.quotes[0] %}
+    {%- set q = h.quotes[0] %}
     <div class="practice">
       <div>
         <div>
-          <p>{{ shown.intro }}</p>
-          {%- if shown.quote %}
-          <p class="p-quote">{{ shown.quote }}</p>
+          <p>{{ q.intro }}</p>
+          {%- if q.quote %}
+          <p class="p-quote">{{ q.quote }}</p>
           {%- endif %}
         </div>
-        <p class="p-close">{{ shown.close }}</p>
+        <p class="p-close">{{ q.close }}</p>
       </div>
     </div>
-    <details class="disclose">
-      <summary>{{ h.quotes_more }}</summary>
-      <div class="practice">
-        <div>
-          <div>
-            <p>{{ hidden.intro }}</p>
-            {%- if hidden.quote %}
-            <p class="p-quote">{{ hidden.quote }}</p>
-            {%- endif %}
-          </div>
-          <p class="p-close">{{ hidden.close }}</p>
-        </div>
-      </div>
-    </details>
   </div>
 </section>
 {% endblock %}

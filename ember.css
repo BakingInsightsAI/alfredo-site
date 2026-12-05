@@ -97,10 +97,16 @@
   --glow-1: #FF8DA8;
   --glow-2: #FFCE80;
 
-  /* the four verdicts, which never borrow an ember colour */
+  /* The four answers a suggestion can end in, which never borrow an ember
+     colour. Pending is the fifth, and is not an answer: it is the state
+     before the date the owner chose. Not enough information is lavender,
+     the only hue left that is neither the mint of worked, the salmon of
+     backfired, nor the two neutrals, so the five stay apart at a glance
+     as well as in their words. */
   --worked: #83E1B6;
   --noeffect: #D9DFE9;
   --backfired: #FFAB96;
+  --unclear: #C9B6F0;
   --pending: #C4D0E1;
 
   /* glossy.css draws the whole site from these, so the site moves with them */
@@ -426,6 +432,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .status-pill[data-phase="worked"], .ledger-verdict.worked, .v9-verdict.worked { color: var(--worked); }
 .status-pill[data-phase="none"],   .ledger-verdict.none,   .v9-verdict.none   { color: var(--noeffect); }
 .status-pill[data-phase="back"],   .ledger-verdict.back,   .v9-verdict.back   { color: var(--backfired); }
+.status-pill[data-phase="unclear"],.ledger-verdict.unclear,.v9-verdict.unclear{ color: var(--unclear); }
 .status-pill[data-phase="pending"],.ledger-verdict.pending,.v9-verdict.pending{ color: var(--pending); }
 .status-pill.is-changing { opacity: 0; transform: translateY(5px); }
 
@@ -613,16 +620,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border: 1px solid rgba(255,197,171,.22); border-radius: inherit;
 }
 .founding-block .ember-field { z-index: 0; }
-.founding-block .offer-orb-a {
-  width: 640px; height: 490px; top: -270px; left: -190px; opacity: .75;
-  background: radial-gradient(circle, rgba(194,54,111,.65), rgba(112,40,104,.35) 47%, transparent 73%);
-}
-.founding-block .offer-orb-b {
-  width: 470px; height: 470px; right: -215px; top: -255px; opacity: .65;
-  background: radial-gradient(circle, rgba(244,168,91,.62), rgba(175,62,111,.21) 43%, transparent 70%);
-}
-.founding-block.is-glowing .offer-orb-a { animation: emberA 22s ease-in-out infinite both; }
-.founding-block.is-glowing .offer-orb-b { animation: emberB 26s ease-in-out infinite both; }
 .founding-content {
   position: relative; z-index: 2; padding: 22px 20px 21px;
   background: linear-gradient(180deg, rgba(11,13,23,.30), rgba(11,13,23,.46));
@@ -720,6 +717,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .demo-side p.ledger-worked, .ledger-worked { color: var(--worked) !important; }
 .demo-side p.ledger-none,   .ledger-none   { color: var(--noeffect) !important; }
 .demo-side p.ledger-back,   .ledger-back   { color: var(--backfired) !important; }
+.demo-side p.ledger-unclear,.ledger-unclear{ color: var(--unclear) !important; }
 .tabstrip-btn[aria-selected="true"] { background: #FFFFFF; border-color: #FFFFFF; color: #0E111B; }
 .demo, .film, .qa, .tier, .demo-side, .board, .offer-panel {
   border-color: var(--hair-strong);
@@ -754,7 +752,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .film-area { min-height: 305px; }
   .record-section { padding-block: 70px 90px; }
   .record-heading h2 { font-size: 54px; }
-  .ledger-row-v9 { grid-template-columns: 105px minmax(0,1fr) 140px; gap: 23px; padding: 21px 0; }
+  /* auto, not 140px: a verdict never wraps, and "Not enough information"
+     is wider than 140px at this size, so a fixed track pushed it out of
+     the row and the page scrolled sideways from 900 to about 1100. auto
+     still lines the four verdicts up with each other. */
+  .ledger-row-v9 { grid-template-columns: 105px minmax(0,1fr) auto; gap: 23px; padding: 21px 0; }
   .ledger-date, .ledger-action, .ledger-row-v9 .ledger-verdict { font-size: 15px; }
   .founding-content { padding: 28px 32px 30px; }
   .price-row { padding: 23px 0; }
@@ -844,6 +846,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     "who   price"
     "day   day"
     "plus  plus"
+    "key   key"
     "list  list"
     "cta   cta";
   align-items: start; gap: 0 20px;
@@ -875,6 +878,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 }
 .tier .tier-day { grid-area: day; margin-top: 12px; font-size: 14px; line-height: 1.5; color: #C7D0DD; }
 .tier .tier-plus { grid-area: plus; color: var(--text); }
+/* The three differences the card shows without being opened. The marks are
+   drawn rather than bulleted, so the list reads at a glance and keeps its
+   left edge with the rest of the card. */
+.tier .tier-key {
+  grid-area: key; margin: 14px 0 0; padding: 0; list-style: none;
+  display: grid; gap: 7px;
+}
+.tier .tier-key li {
+  position: relative; padding-left: 18px;
+  font-size: 14px; line-height: 1.5; color: var(--text);
+}
+.tier .tier-key li::before {
+  content: ""; position: absolute; left: 0; top: .52em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--glow-1);
+}
 .tier .plan-details { grid-area: list; margin-top: 12px; }
 .tier .plan-details > summary { color: var(--text); font-weight: 500; }
 .tier > .btn { grid-area: cta; margin-top: 16px; justify-self: start; }
@@ -900,7 +918,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .tiers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 clamp(32px, 2.6vw, 44px);
-    grid-template-rows: auto auto auto auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto auto auto auto auto 1fr auto;
     align-items: stretch;
     border-top: 0; margin-top: 34px;
   }
@@ -927,8 +945,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .tier .tier-for   { grid-row: 4; margin-top: 12px; }
   .tier .tier-day:not(.tier-plus) { grid-row: 5; margin-top: 12px; }
   .tier .tier-plus  { grid-row: 6; margin-top: 12px; }
-  .tier .plan-details { grid-row: 7; margin-top: 16px; align-self: start; }
-  .tier > .btn { grid-row: 8; margin-top: 20px; justify-self: stretch; text-align: center; }
+  .tier .tier-key   { grid-row: 7; margin-top: 16px; }
+  .tier .plan-details { grid-row: 8; margin-top: 16px; align-self: start; }
+  .tier > .btn { grid-row: 9; margin-top: 20px; justify-self: stretch; text-align: center; }
 }
 
 /* Without subgrid the rows cannot line up across cards, but each card can
@@ -936,7 +955,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
    still sit at the foot of cards that stretch to one height. */
 @supports not (grid-template-rows: subgrid) {
   @media (min-width: 901px) {
-    .tier { grid-template-rows: auto auto auto auto auto auto 1fr auto; }
+    .tier { grid-template-rows: auto auto auto auto auto auto auto 1fr auto; }
   }
 }
 
@@ -990,8 +1009,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .demo-side-h { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.15; margin: 10px 0; color: var(--text); }
 .demo-label { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 600; color: var(--label); }
-.demo-hint { font-size: 14px; color: var(--text-muted); margin: 8px 0 14px; }
-.demo-hint b { color: var(--text); }
 .demo-note { margin-top: 14px; font-size: 14px; color: var(--text-muted); }
 
 .apart { margin-top: 48px; }
@@ -1085,3 +1102,1513 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .places-band .places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .places-band .places > .place .place-img { aspect-ratio: 1 / 1; }
 }
+
+/* ======================================================= v10 on the home
+   The page leads with what Alfredo finds. The hero is type only now, the
+   product window has moved down into a sample week a reader picks by kind
+   of place, and three new blocks carry the difference, the proof line and
+   the comparison. */
+
+/* The hero no longer has the window beside it, so it is one column at
+   every width and the copy is given a reading measure rather than half
+   the screen. */
+.hero-copy { max-width: 46rem; }
+
+/* ------------------------------------------------------ the difference --
+   A report's number, muted, and the finding under it, lit. The tags name
+   what was put together, never how. */
+.diff-cards { display: grid; gap: 14px; margin-top: 4px; }
+.diff-card {
+  border: 1px solid var(--hair); border-radius: 10px; background: var(--ink-panel);
+  padding: 18px 17px 16px; display: grid; gap: 0; align-content: start;
+}
+.diff-label {
+  margin: 0; font-size: 12px; font-weight: 600; line-height: 1.3;
+  letter-spacing: .09em; text-transform: uppercase; color: #AEB7C6;
+}
+.diff-label-on { color: var(--label); margin-top: 15px; }
+.diff-report {
+  margin: 7px 0 0; font-size: 15px; line-height: 1.5; color: #AEB7C6;
+}
+.diff-alfredo {
+  margin: 7px 0 0; font-size: 16px; line-height: 1.5; color: var(--text);
+}
+.diff-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 15px 0 0; padding: 0; }
+.diff-tags li {
+  font-size: 12px; line-height: 1.3; color: #C7D0DD;
+  border: 1px solid var(--hair); border-radius: 999px; padding: 5px 10px;
+}
+.diff-note { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: #C7D0DD; }
+
+/* ------------------------------------------------------- a sample week --
+   The strip of kinds of place is a group of real buttons with a pressed
+   state, so it works by pointer and by keyboard and says which is chosen
+   without relying on colour alone. */
+.sample-section { background: #0B0E16; border-top: 1px solid var(--hair); }
+.typestrip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.typestrip-btn {
+  min-height: 46px; padding: 11px 15px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--hair-strong); background: rgba(255,255,255,.035);
+  color: var(--text); font-family: var(--sans); font-weight: 600; font-size: 14px;
+}
+.typestrip-btn:hover { background: rgba(255,255,255,.08); }
+.typestrip-btn[aria-pressed="true"] {
+  background: #F4F6FA; border-color: #F4F6FA; color: #0B0E16;
+}
+.app-top h3 {
+  margin: 0; font-family: var(--sans); font-weight: 600; font-size: 16px;
+  line-height: 1.3; color: var(--text);
+}
+.app-details .detail-name { font-family: var(--serif); font-weight: 500; }
+
+/* --------------------------------------------------------- the proof line */
+.proofline { background: #0A0D15; border-top: 1px solid var(--hair); }
+.proofline p {
+  margin: 0; max-width: 44rem; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(21px, 4.6vw, 27px); line-height: 1.32; letter-spacing: -.01em;
+  color: var(--text);
+}
+.proofline .textlink { font-family: var(--sans); font-size: 15px; white-space: nowrap; }
+
+/* the one line note under each record row, which says what the answer meant */
+.ledger-note { display: block; margin-top: 5px; font-size: 13px; line-height: 1.45; color: #AEB7C6; }
+
+/* ------------------------------------------------- what it costs elsewhere
+   Two tiles, the second of them ours. Generic wording, a checked date and
+   no product named, because naming one would date badly and is not this
+   site's business. */
+.cost-tiles { display: grid; gap: 12px; margin-top: 16px; }
+.cost-tile {
+  border: 1px solid var(--hair); border-radius: 10px; background: var(--ink-panel);
+  padding: 17px 16px; display: grid; gap: 9px; align-content: start;
+}
+.cost-tile-ours { border-color: rgba(240,172,178,.4); background: #141321; }
+.cost-name { margin: 0; font-size: 14px; line-height: 1.5; color: #C7D0DD; }
+.cost-figure {
+  margin: 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(33px, 8vw, 41px); line-height: 1; letter-spacing: -.018em; color: var(--text);
+}
+.cost-figure small {
+  display: block; margin-top: 7px; font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0; color: #C7D0DD;
+}
+.cost-note { margin: 13px 0 0; font-size: 14px; line-height: 1.55; color: #C7D0DD; }
+.pricing-teaser .founding-block { margin-top: 26px; }
+
+/* --------------------------------------------------------- the brand line
+   The sentence this site was built around, kept as its own moment now that
+   the headline says what Alfredo does. */
+.brandline { background: #0A0D15; border-top: 1px solid var(--hair); }
+.brandline p {
+  margin: 0; max-width: 40rem; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(26px, 6.4vw, 38px); line-height: 1.16; letter-spacing: -.014em;
+  color: var(--text);
+}
+
+@media (min-width: 740px) {
+  .diff-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .cost-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 1060px) {
+  /* one column, because the window that used to sit beside it has moved */
+  .hero-layout { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .diff-cards { gap: 22px; }
+  .diff-card { padding: 22px 21px 20px; }
+}
+
+/* The home page carries more than it used to: the difference, a sample
+   week, the proof line, the record, the comparison and the offer. Each one
+   earns its place, so the saving comes out of the spacing between them
+   rather than out of what they say. Phones only, where the length is felt.
+   The measured effect is in the report that went with this change. */
+@media (max-width: 739px) {
+  .section { padding-block: 32px; }
+  .section-tight { padding-block: 26px; }
+  .record-section { padding-block: 32px 36px; }
+  .diff-card { padding: 15px 14px 14px; }
+  .diff-cards { gap: 11px; }
+  .diff-alfredo { font-size: 15px; }
+  .diff-tags { margin-top: 12px; gap: 5px; }
+  .diff-tags li { padding: 4px 9px; }
+  .diff-note { margin-top: 13px; }
+  .cost-tile { padding: 14px 14px; gap: 7px; }
+  .cost-tiles { gap: 10px; margin-top: 13px; }
+  .pricing-teaser .founding-block { margin-top: 20px; }
+  .typestrip { margin-bottom: 14px; gap: 7px; }
+  .typestrip-btn { padding: 11px 13px; }
+  .section-intro { margin-bottom: 16px; }
+  .owner-line { padding-top: 11px; }
+}
+
+/* The six parts of a suggestion, labelled where the demonstration shows
+   them. The separate block that used to list them is gone: a reader sees
+   the names on the thing itself instead of reading about it first. */
+.demo-part{
+  margin: 18px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--label);
+}
+.demo-part + .demo-head{ margin-top: 0; }
+.demo-part + .demo-why{ margin-top: 0; }
+
+/* The four answers, two by two on a phone. Four full width rows made the
+   reader scroll past the argument to reach it; side by side they read as
+   one set. "Not enough information" is the longest of the four, so the
+   word size here is set to what fits that one in half a phone, not to what
+   fits the shortest. Above 740px the rows go back to word beside meaning. */
+@media (max-width: 740px) {
+  .verdicts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+  /* start, not stretch: the cells are made equal height by the grid
+     above, and a stretched track pushed the meaning down by however
+     much room was left over, which is why they did not line up */
+  .verdicts .verdict-row { padding: 18px 0; align-content: start; }
+  /* two lines of room, because the longest of the four takes two and
+     the meanings below have to start on the same line as each other */
+  .verdicts .verdict-word { font-size: 19px; line-height: 1.2; min-height: 2.4em; }
+  .verdicts .verdict-meaning { font-size: 14px; line-height: 1.5; }
+}
+
+/* Questions, in three groups. The heading of a group is set in the serif,
+   like every other section heading on a light band, so a reader can see
+   where one group ends without a rule across the page. */
+.qa-group + .qa-group { margin-top: 44px; }
+.qa-h {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(22px, 3.2vw, 28px); line-height: 1.2;
+  margin: 0; color: var(--text);
+}
+.qa-group .qa { margin-top: 18px; }
+
+/* The note about the daily figures, under the plans that show them, and
+   the comparison that used to sit behind a control. */
+.tier-note { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.compare-rows {
+  margin: 26px 0 0; padding: 0; list-style: none;
+  display: grid; border-top: 1px solid var(--hair-strong);
+}
+.compare-rows li {
+  padding: 16px 0; border-bottom: 1px solid var(--hair);
+  font-size: 16px; line-height: 1.55; color: var(--text);
+}
+.compare-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+/* The line under the four photographs on About us, which names every kind
+   of place, including the ones there is no picture of. */
+.places-note { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+/* The founding offer beside the form. The card is the one from the pricing
+   page; only its room changes, because the column it sits in is narrower
+   than the page. */
+.founding-slim { padding: 22px 20px; }
+.founding-slim .founding-head { font-size: clamp(22px, 3vw, 27px); }
+.founding-slim p { font-size: 15px; line-height: 1.55; }
+.form-aside .steps-head { margin-top: 30px; }
+
+/* The hero supporting line, held to one line count in both fonts.
+
+   At 33ch it fits in five lines of Inter and six of the metric matched
+   fallback from about 375px wide up, so when the real font lands the line
+   loses a line and everything under it jumps 25px. Measured, 340px is the
+   width at which both fonts take the same number of lines at 320, 360,
+   375, 386, 390, 400, 414 and 430. Below 680px only: above that the hero
+   is a two column layout and the line is nowhere near wrapping. */
+@media (max-width: 679px) {
+  .hero-sub { max-width: 340px; }
+}
+
+/* ====================================================================
+   v11: the home page is the product, and What it does is the deep dive.
+
+   Two things to know before changing anything here.
+
+   One: the Action Center is in the markup at first paint, whole. The
+   script only hides, shows and swaps aria state, so every rule below has
+   to leave the frame the same height whether the script has run or not.
+   Nothing here may size itself from a class the script adds.
+
+   Two: the product page alternates copy and visual left and right on a
+   laptop and stacks them on a phone, copy first. The order in the markup
+   is copy then visual, and the alternation is done by placing the grid
+   columns, never by reversing the document.
+   ==================================================================== */
+
+/* ------------------------------------------------------- 01 the intro */
+.intro-copy { position: relative; z-index: 1; }
+.intro-heading {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(34px, 9.6vw, 46px); line-height: 1.04; letter-spacing: -.015em;
+  margin: 14px 0 0; color: var(--text); max-width: 14ch;
+}
+.intro-tap { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+/* laptop only: there is no room for either on a phone above the frame */
+.intro-wide, .intro-actions { display: none; }
+
+/* ---------------------------------------------- 02 the Action Center */
+.app-section { background: var(--ink-deeper); padding-block: 0 26px; }
+.appwin {
+  position: relative;
+  border: 1px solid var(--hair-strong); border-radius: 12px;
+  background: var(--ink-panel); overflow: hidden;
+}
+.appwin-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; border-bottom: 1px solid var(--hair);
+  background: var(--ink-panel-alt);
+}
+.appwin-dots { display: inline-flex; gap: 5px; flex: none; }
+.appwin-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hair-strong); }
+.appwin-title {
+  margin: 0; font-family: var(--sans); font-weight: 600; font-size: 14px;
+  line-height: 1.3; letter-spacing: .01em; color: var(--text);
+}
+.appwin-top .tag-sample { margin-left: auto; }
+
+/* the eight sections: a scrolling row on a phone, a column on a laptop */
+.appnav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px 12px; border-bottom: 1px solid var(--hair);
+}
+.appnav::-webkit-scrollbar { display: none; }
+.appnav-btn {
+  flex: none; min-height: 44px; padding: 10px 14px;
+  border: 1px solid var(--hair); border-radius: 8px;
+  background: transparent; color: var(--text-muted);
+  font: 500 14px/1.3 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.appnav-btn:hover { color: var(--text); border-color: var(--hair-strong); }
+.appnav-btn[aria-selected="true"] {
+  background: var(--text); border-color: var(--text); color: var(--ink);
+}
+.appmain { padding: 14px 12px 16px; }
+.app-cue { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+/* ------------------------------------------------------ the cards */
+.acards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.acard {
+  border: 1px solid var(--hair); border-radius: 9px;
+  background: var(--ink-panel-alt); overflow: hidden;
+}
+.acard-h { margin: 0; font: inherit; }
+.acard-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 2px 12px; width: 100%; min-height: 44px; padding: 11px 13px;
+  border: 0; background: transparent; text-align: left; cursor: pointer;
+}
+.acard-kind {
+  grid-column: 1; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.acard-title {
+  grid-column: 1; font: 500 16px/1.35 var(--sans); color: var(--text);
+}
+.acard-chev {
+  grid-column: 2; grid-row: 1 / span 2; width: 10px; height: 10px;
+  border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.acard-head[aria-expanded="true"] .acard-chev { transform: rotate(-135deg); }
+.acard-body { padding: 0 13px 14px; border-top: 1px solid var(--hair); }
+.acard-label {
+  margin: 13px 0 3px; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.acard-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+.acard-do { color: var(--text); }
+.acard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.acard-tags li {
+  padding: 5px 10px; border: 1px solid var(--hair); border-radius: 999px;
+  font: 500 13px/1.3 var(--sans); color: var(--text-muted);
+}
+.acard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.acard-sub {
+  margin: 14px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: 20px; line-height: 1.2; color: var(--text);
+}
+.acard-datelabel { display: block; margin: 11px 0 5px; font: 600 14px/1.4 var(--sans); color: var(--label); }
+.acard-date {
+  width: 100%; max-width: 260px; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--hair-strong); border-radius: 8px;
+  background: var(--ink-deeper); color: var(--text); font: 400 16px/1.3 var(--sans);
+}
+.acard-step .small-button { margin-top: 11px; }
+.acard-note { margin: 11px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.acard-when { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.acard-when b { color: var(--text); }
+.acard-answer {
+  margin: 4px 0 8px; font: 600 22px/1.2 var(--sans); letter-spacing: -.01em;
+}
+.acard-answer::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 8px; height: 8px; margin-right: 9px; border-radius: 50%;
+  background: currentColor;
+}
+
+/* The pulse: three times, and only to say the card can be tapped.
+
+   It is a ring drawn once and faded in and out, not a box-shadow being
+   animated: only transform and opacity may move on this site, because
+   they are the two the compositor can do without laying the page out
+   again. The ring is painted outside the card's own box and is not laid
+   out at all, so the card is the same size pulsing or still. */
+.acard-head { position: relative; }
+.acard-head::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 10px;
+  border: 2px solid var(--glow-1); opacity: 0; pointer-events: none;
+}
+@keyframes acardPulse {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: .55; }
+}
+.acard-head.is-pulsing::after { animation: acardPulse 1.1s ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) {
+  .acard-head.is-pulsing::after { animation: none; opacity: 0; }
+  .acard-chev { transition: none; }
+}
+
+/* ------------------------------------------------ the other sections */
+.app-label {
+  margin: 0; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.app-headline {
+  margin: 7px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(22px, 5.6vw, 27px); line-height: 1.14; color: var(--text);
+}
+.app-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+.app-stat {
+  padding: 12px 13px; border: 1px solid var(--hair); border-radius: 9px;
+  background: var(--ink-panel-alt);
+}
+.app-stat-name { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.app-stat-figure {
+  margin: 5px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(25px, 6.6vw, 31px); line-height: 1; color: var(--text);
+}
+.app-line { margin: 13px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+.apppanel .ledger-v9 { margin-top: 14px; }
+.apppanel:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 3px; }
+
+/* the one button a phone gets before it has scrolled at all */
+.app-cta { display: block; margin-top: 14px; text-align: center; }
+
+/* --------------------------------------------------- 03 the proof */
+.proofstrip { background: var(--ink-deeper); padding-block: 22px; }
+.proofstrip-claim {
+  margin: 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(21px, 5.2vw, 27px); line-height: 1.2; color: var(--text);
+}
+.proofstrip-day { margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+
+/* --------------------------------------------------- 04 the price */
+.price-heading {
+  margin: 0 0 16px; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(27px, 7vw, 36px); line-height: 1.1; color: var(--text); max-width: 18ch;
+}
+.cost-unit { margin: 5px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+.founding-link { margin: 14px 0 0; }
+
+/* ===================================================================
+   What it does: one visual a capability
+   =================================================================== */
+
+/* an empty target for a link that used to point somewhere else */
+.anchor-alias { display: block; height: 0; scroll-margin-top: 90px; }
+.vis-section { scroll-margin-top: 80px; }
+
+.jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.jump {
+  /* 44, not 38: every tap target on this site clears 44px, and qa.js
+     fails the page when one does not. */
+  min-height: 44px; display: inline-flex; align-items: center; padding: 10px 14px;
+  border: 1px solid var(--hair); border-radius: 999px;
+  font: 500 14px/1.3 var(--sans); color: var(--text-muted); text-decoration: none;
+  transition: color .16s ease, border-color .16s ease;
+}
+.jump:hover { color: var(--text); border-color: var(--hair-strong); }
+
+.vis-section { padding-block: 34px; background: var(--ink-deeper); }
+.vis-section.vis-alt { background: var(--ink); }
+.vis-row { display: grid; gap: 20px; }
+.vis-head {
+  margin: 9px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(26px, 6.8vw, 34px); line-height: 1.1; letter-spacing: -.012em;
+  color: var(--text); max-width: 17ch;
+}
+.vis-body { margin: 11px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 46ch; }
+
+/* the app style panel every visual is drawn inside */
+.panel {
+  border: 1px solid var(--hair-strong); border-radius: 11px;
+  background: var(--ink-panel); padding: 14px;
+}
+.panel-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.panel-kind {
+  font: 600 11px/1.4 var(--sans); letter-spacing: .09em;
+  text-transform: uppercase; color: var(--label);
+}
+.panel-top .tag-sample { margin-left: auto; }
+.panel-title {
+  margin: 0 0 4px; font: 500 18px/1.3 var(--sans); color: var(--text);
+}
+.panel-label {
+  margin: 13px 0 4px; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.panel-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+.panel-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.panel-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.panel-facts > div {
+  flex: 1 1 110px; padding: 9px 11px; border: 1px solid var(--hair);
+  border-radius: 8px; background: var(--ink-panel-alt);
+}
+.panel-facts dt { font: 600 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--label); }
+.panel-facts dd { margin: 3px 0 0; font: 500 15px/1.35 var(--sans); color: var(--text); }
+
+/* bars, used by the discounts and the reviews */
+.bars, .itemrows, .flags, .pairrows, .menurows, .pairbars, .chips {
+  list-style: none; margin: 0; padding: 0;
+}
+.bars { display: grid; gap: 11px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+.bar-name { grid-column: 1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+.bar-figure { grid-column: 2; grid-row: 1; margin: 0; font: 600 15px/1.4 var(--sans); color: var(--text); }
+.bar-track {
+  grid-column: 1 / -1; margin: 0; height: 9px; border-radius: 999px;
+  background: rgba(231,237,248,.10); overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; border-radius: 999px; }
+.bar-known { background: #7E8CA6; }
+.bar-gap { background: linear-gradient(90deg, #FF8DA8, #FFCE80); }
+.bar-you { background: linear-gradient(90deg, #FF8DA8, #FFCE80); }
+.bar-near { background: #7E8CA6; }
+
+.itemrows { display: grid; }
+.itemrows li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--hair);
+}
+.itemrows li:last-child { border-bottom: 0; }
+.item-name { grid-column: 1; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.item-figure { grid-column: 2; grid-row: 1; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.item-note { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+
+/* the cost flags, each one waiting for the owner */
+.flags { display: grid; gap: 9px; }
+.flag { padding: 11px 12px; border: 1px solid var(--hair); border-radius: 9px; background: var(--ink-panel-alt); }
+.flag-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.flag-name { font: 500 15px/1.35 var(--sans); color: var(--text); }
+.flag-move { font: 500 14px/1.4 var(--sans); color: var(--glow-2); }
+.flag-move s { color: var(--text-muted); margin-right: 4px; }
+.flag-note { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.flag-acts { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0; }
+.chip-button {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 6px 13px;
+  border: 1px solid var(--hair-strong); border-radius: 999px;
+  font: 500 13px/1.3 var(--sans); color: var(--text-muted);
+}
+.chip-yes { border-color: rgba(131,225,182,.5); color: var(--worked); }
+
+/* the guests */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.tile { padding: 12px 13px; border: 1px solid var(--hair); border-radius: 9px; background: var(--ink-panel-alt); }
+.tile-name { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.tile-figure { margin: 5px 0 0; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1; color: var(--text); }
+.tile-note { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.quiet { margin-top: 11px; padding: 12px 13px; border: 1px solid rgba(255,171,150,.4); border-radius: 9px; }
+.quiet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; }
+.quiet-head span { font: 500 15px/1.35 var(--sans); color: var(--text); }
+.quiet-head b { font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1; color: var(--backfired); }
+.quiet-note { margin: 7px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+/* the reviews */
+.pairbars { display: grid; gap: 13px; }
+.pb-name { margin: 0 0 6px; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.pb-line { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 9px; margin: 0 0 5px; }
+.pb-label { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.pb-line b { font: 600 14px/1.4 var(--sans); color: var(--text); }
+.pb-line .bar-track { grid-column: auto; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme-who { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li {
+  padding: 5px 10px; border: 1px solid var(--hair); border-radius: 999px;
+  font: 500 13px/1.3 var(--sans); color: var(--text-muted);
+}
+
+/* the pairings */
+.pairrows { display: grid; }
+.pairrows li { padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.pairrows li:last-child { border-bottom: 0; }
+.pair-name { margin: 0; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.pair-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 6px 0 0; }
+.pair-facts i { font-style: normal; font-size: 13px; color: var(--text-muted); }
+.pair-facts b { font: 600 14px/1.4 var(--sans); color: var(--text); margin-left: 5px; }
+
+/* the menu */
+.score { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.score-name { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.score-figure { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1; color: var(--text); }
+.score-note { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.menurows { display: grid; margin-top: 12px; }
+.menurow {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--hair);
+}
+.menu-name { grid-column: 1; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.menu-price { grid-column: 2; grid-row: 1; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.menu-state { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.menurow-featured .menu-state { color: var(--worked); }
+.menurow-down .menu-name, .menurow-down .menu-price { color: var(--text-muted); }
+.bundle { margin-top: 13px; padding: 12px 13px; border: 1px dashed var(--hair-strong); border-radius: 9px; }
+.bundle .panel-label { margin-top: 0; }
+.bundle-name { margin: 0; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.bundle-prices { margin: 6px 0 0; font: 500 15px/1.4 var(--sans); color: var(--text); }
+.bundle-prices s { color: var(--text-muted); margin-right: 7px; }
+.bundle-prices b { color: var(--worked); }
+
+/* ask it anything */
+.ask-q {
+  margin: 0; padding: 11px 13px; border: 1px solid var(--hair); border-radius: 9px 9px 9px 2px;
+  background: var(--ink-panel-alt); font: 500 15px/1.5 var(--sans); color: var(--text);
+}
+.ask-a {
+  margin: 9px 0 0; padding: 11px 13px; border: 1px solid var(--hair-strong);
+  border-radius: 9px 9px 2px 9px; font-size: 15px; line-height: 1.55; color: var(--text-muted);
+}
+
+/* the seven kinds, compact */
+.kindgrid { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 9px; }
+.kindgrid li {
+  padding: 12px 13px; border: 1px solid var(--hair); border-radius: 9px;
+  background: var(--ink-panel);
+}
+.kindgrid b { display: block; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.kindgrid span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+/* .kindgrid b sets the row's name at 15px and is the more specific
+   selector, so the badge inside it needs to say its own size. At 11px in
+   capitals it also needs the house tracking: checks/words.js allows small
+   capitals only at 0.08em or wider, which is the size at which they stay
+   readable. */
+.kindgrid b .tag-soon, .tag-soon {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  border: 1px solid var(--hair-strong); border-radius: 999px;
+  font-family: var(--sans); font-weight: 600; font-size: 11px; line-height: 1.5;
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--label); vertical-align: middle;
+}
+
+/* ---------------------------------------------------- the widths */
+@media (min-width: 740px) {
+  .app-stats, .tiles, .themes { gap: 12px; }
+  .vis-row { gap: 26px; }
+}
+
+@media (min-width: 900px) {
+  .intro-heading { font-size: clamp(46px, 4.6vw, 62px); max-width: 16ch; }
+  .intro-tap { font-size: 18px; margin-top: 14px; }
+  .intro-wide {
+    display: block; margin: 12px 0 0; max-width: 60ch;
+    font-size: 17px; line-height: 1.6; color: var(--text-muted);
+  }
+  .intro-actions { display: flex; gap: 12px; margin-top: 20px; }
+  .app-section { padding-block: 0 44px; }
+
+  /* the eight sections become a sidebar */
+  .appwin-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); }
+  .appnav {
+    flex-direction: column; overflow: visible; gap: 3px;
+    padding: 14px 12px; border-bottom: 0; border-right: 1px solid var(--hair);
+  }
+  .appnav-btn { width: 100%; text-align: left; }
+  .appmain { padding: 22px 24px 26px; }
+  .app-cue { font-size: 15px; margin-bottom: 14px; }
+  .acard-head { padding: 14px 16px; }
+  .acard-title { font-size: 17px; }
+  .acard-body { padding: 0 16px 18px; }
+  .acard-text, .app-line { font-size: 16px; }
+  .app-stat-figure { font-size: 34px; }
+  .app-cta { display: none; }
+
+  .proofstrip { padding-block: 34px; }
+  .pricing-teaser .price-heading { max-width: 22ch; }
+
+  /* copy beside the visual, and the side they sit on alternates */
+  .vis-section { padding-block: 60px; }
+  .vis-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 46px; align-items: center; }
+  .vis-copy { grid-column: 1; grid-row: 1; }
+  .vis-art { grid-column: 2; grid-row: 1; }
+  .vis-alt .vis-copy { grid-column: 2; }
+  .vis-alt .vis-art { grid-column: 1; }
+  .panel { padding: 20px; }
+  .kindgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
+}
+
+@media (max-width: 400px) {
+  .appmain { padding: 12px 10px 14px; }
+  .acard-head { padding: 10px 11px; }
+  .acard-body { padding: 0 11px 12px; }
+  .app-stats { grid-template-columns: 1fr; }
+}
+
+/* The frame's title and its label share one line on a phone. The title
+   wrapped to two because the label is set in tracked capitals and takes
+   the room; the label is the thing that can afford to be smaller. */
+.appwin-title { white-space: nowrap; }
+@media (max-width: 739px) {
+  .appwin-top { padding: 9px 11px; }
+  .appwin-top .tag-sample { font-size: 10px; padding: 4px 8px; letter-spacing: .07em; }
+  /* a hint that the strip of sections keeps going */
+  .appnav {
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+}
+
+/* The brand line, on About us now. It was the home page's headline in v9
+   and its closing statement in v10; the home page is the product itself
+   in v11, and a sentence about what numbers know belongs on the page
+   about why the product exists. */
+.brandline-about {
+  margin: 14px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(21px, 4.4vw, 27px); line-height: 1.22; letter-spacing: -.008em;
+  color: var(--text); max-width: 22ch;
+}
+.brandline-about + .lead { margin-top: 14px; }
+
+/* On a phone the deep dive is nine sections one after another, so the
+   room between them matters more than the room inside them. These are
+   the savings that cost nothing: tighter section padding, the seven
+   kinds two across instead of one, and a visual that starts closer to
+   the words it illustrates. */
+@media (max-width: 739px) {
+  .vis-section { padding-block: 26px; }
+  .vis-row { gap: 14px; }
+  .vis-body { margin-top: 9px; }
+  .kindgrid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .kindgrid li { padding: 10px 11px; }
+  .kindgrid span { font-size: 13px; }
+  .kind-soon { grid-column: 1 / -1; }
+}
+
+/* At 320 the kind and the illustrative label do not fit on one line
+   inside a panel, and the pair pushed the page sideways by seven pixels.
+   The label drops under the kind rather than the panel growing. */
+@media (max-width: 420px) {
+  .panel-top { flex-wrap: wrap; row-gap: 7px; }
+  .panel-top .tag-sample { margin-left: 0; font-size: 10px; padding: 4px 8px; letter-spacing: .07em; }
+}
+
+/* ====================================================================
+   v12: stepping into the product.
+
+   Three things to know before changing anything here.
+
+   One: on a laptop the home page is a two column hero. The copy is the
+   left column and the Action Center is the right, and both have to be
+   whole in a 793px tall first screen. Every size below is chosen for
+   that, not for a 900px one, because 1301 by 793 is the tighter case.
+
+   Two: the first suggestion is open in the markup. Nothing here may
+   size itself from a class the script adds, and the frame has to be the
+   same height before and after the script runs.
+
+   Three: no visible text is below 12px anywhere on this site.
+   ==================================================================== */
+
+/* ------------------------------------------------------- the hero */
+.hero-split {
+  position: relative; overflow: hidden;
+  background: var(--ink-deeper);
+  padding-block: 20px 22px;
+}
+.hero-grid { position: relative; z-index: 1; display: grid; gap: 18px; }
+.hero-words { min-width: 0; }
+.hero-app { min-width: 0; }
+
+.intro-heading {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(32px, 9vw, 42px); line-height: 1.05; letter-spacing: -.015em;
+  margin: 12px 0 0; color: var(--text); max-width: 14ch;
+}
+.intro-tap { margin: 9px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.intro-wide, .hero-actions, .guide { display: none; }
+
+/* the guided first step */
+.guide-label {
+  margin: 0 0 8px; font: 600 12px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.guide-step { display: flex; align-items: center; gap: 10px; }
+.guide-mark {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--hair-strong); display: grid; place-items: center;
+  font: 600 12px/1 var(--sans); color: var(--text-muted);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.guide-name { font-size: 15px; line-height: 1.45; color: var(--text-muted); }
+.guide-step[data-done="true"] .guide-mark {
+  background: var(--worked); border-color: var(--worked); color: var(--ink);
+  font-size: 0;
+}
+.guide-step[data-done="true"] .guide-mark::after {
+  content: ""; width: 10px; height: 6px; margin-top: -2px;
+  border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.guide-step[data-done="true"] .guide-name { color: var(--text); }
+.guide-done { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+
+/* ------------------------------------------------- the Action Center */
+.appwin-updated {
+  display: inline-flex; align-items: center; gap: 7px; margin-left: auto;
+  font: 500 12px/1.3 var(--sans); color: var(--text-muted); white-space: nowrap;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--worked); flex: none;
+}
+@keyframes liveBeat { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.appwin.is-arrived .live-dot { animation: liveBeat 2.6s ease-in-out infinite; }
+.appwin-top .tag-sample { margin-left: 10px; }
+
+/* the cards arrive once, and only once */
+.appwin .acards > li { opacity: 1; }
+.appwin:not(.is-arrived) .acards > li { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .appwin:not(.is-arrived) .acards > li { opacity: 0; transform: translateY(8px); }
+  .js .appwin.is-arrived .acards > li {
+    opacity: 1; transform: none;
+    transition: opacity .34s ease, transform .34s ease;
+  }
+  .js .appwin.is-arrived .acards > li:nth-child(2) { transition-delay: .07s; }
+  .js .appwin.is-arrived .acards > li:nth-child(3) { transition-delay: .14s; }
+  .js .appwin.is-arrived .acards > li:nth-child(4) { transition-delay: .21s; }
+  .js .appwin.is-arrived .acards > li:nth-child(5) { transition-delay: .28s; }
+}
+
+/* one tag lit at a time, which is the only thing that keeps moving */
+.acard-tags li { transition: color .5s ease, border-color .5s ease; }
+.acard-tags li.is-lit { color: var(--text); border-color: var(--hair-strong); }
+
+/* the small drawing inside an opened card */
+.art { margin: 2px 0 4px; padding: 0; list-style: none; }
+.art-bars { display: grid; gap: 9px; }
+.art-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
+.art-name { grid-column: 1; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.art-figure { grid-column: 2; grid-row: 1; font: 600 14px/1.4 var(--sans); color: var(--text); }
+.art-track {
+  grid-column: 1 / -1; display: block; height: 8px; border-radius: 999px;
+  background: rgba(231,237,248,.10); overflow: hidden;
+}
+.art-fill { display: block; height: 100%; border-radius: 999px; }
+.art-known { background: #7E8CA6; }
+.art-gap { background: linear-gradient(90deg, #FF8DA8, #FFCE80); }
+.art-ratio { text-align: left; }
+.art-ratio-figure {
+  margin: 0; font-family: var(--serif); font-weight: 500;
+  font-size: 40px; line-height: 1; color: var(--text);
+}
+.art-ratio-caption { margin: 5px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+
+/* a row that has just been added to the track record */
+@keyframes rowLanded { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+.ledger-row-v9.is-new { animation: rowLanded .4s ease both; }
+.ledger-row-v9.is-new .ledger-action { color: var(--glow-2); }
+@media (prefers-reduced-motion: reduce) {
+  .ledger-row-v9.is-new { animation: none; }
+  .appwin .live-dot { animation: none; }
+}
+
+/* the illustrative label on the answer, and the real client label */
+.tag-real {
+  display: inline-block; margin-right: 9px; padding: 3px 9px;
+  border: 1px solid rgba(131,225,182,.45); border-radius: 999px;
+  /* .09em, not .06: small capitals are only readable tracked, and
+     checks/words.js refuses them under .08em at this size */
+  font: 600 12px/1.5 var(--sans); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--worked); vertical-align: middle;
+}
+
+/* ---------------------------------------------- the chapter viewer */
+.chapters { background: var(--ink-deeper); padding-block: 0 30px; }
+.chapter-frame {
+  border: 1px solid var(--hair-strong); border-radius: 12px;
+  background: var(--ink-panel); overflow: hidden;
+}
+.chapter-nav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: 11px 12px; border-bottom: 1px solid var(--hair);
+  -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, #000 86%, transparent);
+  scroll-snap-type: x proximity;
+}
+.chapter-nav::-webkit-scrollbar { display: none; }
+.chapter-tab {
+  flex: none; min-height: 44px; padding: 10px 14px; scroll-snap-align: start;
+  border: 1px solid var(--hair); border-radius: 8px;
+  background: transparent; color: var(--text-muted);
+  font: 500 14px/1.3 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.chapter-tab:hover { color: var(--text); border-color: var(--hair-strong); }
+.chapter-tab[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--ink); }
+.chapter-main { padding: 16px 13px 18px; }
+.chapter { scroll-margin-top: 80px; }
+/* without scripting every chapter is simply there, one after another */
+.chapter + .chapter { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--hair); }
+.chapter-frame[data-live="true"] .chapter + .chapter { margin-top: 0; padding-top: 0; border-top: 0; }
+.chapter:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 4px; }
+.chapter-head {
+  margin: 8px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(25px, 6.4vw, 32px); line-height: 1.12; letter-spacing: -.012em;
+  color: var(--text); max-width: 17ch;
+}
+.chapter-body { margin: 10px 0 16px; font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 46ch; }
+
+.panel-kindline { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.panel-hint { margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.panel-demo-note { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.panel-count { display: flex; align-items: baseline; gap: 10px; margin: 0 0 11px; }
+.panel-count span { font-size: 13px; color: var(--text-muted); }
+.panel-count b { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1; color: var(--text); }
+
+/* a chip that acts, and the word it leaves behind */
+.chip-button {
+  cursor: pointer; background: transparent;
+  transition: color .16s ease, border-color .16s ease, opacity .16s ease;
+}
+.chip-button:hover:not(:disabled) { color: var(--text); border-color: var(--hair-strong); }
+.chip-button:disabled { opacity: .4; cursor: default; }
+.chip-on { background: var(--text); border-color: var(--text); color: var(--ink); }
+.chip-state { font: 600 13px/1.3 var(--sans); color: var(--worked); align-self: center; }
+.flag[data-settled="no"] .flag-name, .flag[data-settled="no"] .flag-note { color: var(--text-muted); }
+.flag[data-settled="no"] .chip-state { color: var(--text-muted); }
+
+/* a discounts row that opens */
+.itemrows li { display: block; padding: 0; }
+.itemrow-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: 10px; width: 100%; min-height: 44px; padding: 11px 0;
+  border: 0; background: transparent; text-align: left; cursor: pointer;
+}
+.itemrows li + li .itemrow-head { border-top: 1px solid var(--hair); }
+.itemrows .item-note { margin: 0 0 11px; }
+
+.wholist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.wholist li { font: 500 14px/1.45 var(--sans); color: var(--text); }
+.switchrow { display: flex; gap: 7px; margin-bottom: 13px; }
+.made { margin-top: 9px; padding: 10px 12px; border: 1px dashed var(--hair-strong); border-radius: 8px; }
+.made-text { margin: 0; font: 500 15px/1.45 var(--sans); color: var(--text); }
+.menurow { grid-template-columns: minmax(0, 1fr) auto; }
+.menurow .flag-acts { grid-column: 1 / -1; margin-top: 7px; }
+.menurow[data-moved="down"] .menu-name, .menurow[data-moved="down"] .menu-price { color: var(--text-muted); }
+.menurow[data-moved="up"] .menu-state { color: var(--worked); }
+
+.askblock { background: var(--ink); padding-block: 30px; }
+.askgrid { display: grid; gap: 18px; }
+
+/* ----------------------------------------- nothing below 12px, anywhere */
+.tag-sample, .tag-soon, .kindgrid b .tag-soon, .panel-kind, .acard-kind,
+.app-label, .panel-label, .acard-label, .guide-label, .eyebrow {
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------- the widths */
+@media (min-width: 740px) {
+  .app-stats, .tiles, .themes { gap: 12px; }
+  .askgrid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: center; }
+}
+
+@media (min-width: 1100px) {
+  /* copy on the left, the product on the right, both in one screen */
+  .hero-split { padding-block: 26px 30px; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    gap: 34px; align-items: start;
+  }
+  .intro-heading { font-size: clamp(38px, 3.3vw, 50px); max-width: 13ch; margin-top: 14px; }
+  .intro-tap { font-size: 17px; margin-top: 11px; }
+  .intro-wide {
+    display: block; margin: 10px 0 0; max-width: 42ch;
+    font-size: 15px; line-height: 1.55; color: var(--text-muted);
+  }
+  .guide { display: block; margin-top: 18px; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 18px; }
+  .app-cta { display: none; }
+
+  .appwin-body { display: grid; grid-template-columns: 186px minmax(0, 1fr); }
+  .appnav {
+    flex-direction: column; overflow: visible; gap: 3px;
+    padding: 12px 11px; border-bottom: 0; border-right: 1px solid var(--hair);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .appnav-btn { width: 100%; text-align: left; padding: 9px 13px; min-height: 42px; }
+  .appmain { padding: 15px 18px 17px; }
+  .acard-head { padding: 11px 14px; }
+  .acard-title { font-size: 16px; }
+  .acard-body { padding: 0 14px 14px; }
+
+  /* the chapter viewer: tabs left, chapter right */
+  .chapters { padding-block: 0 56px; }
+  .chapter-frame { display: grid; grid-template-columns: 196px minmax(0, 1fr); }
+  .chapter-nav {
+    flex-direction: column; overflow: visible; gap: 3px;
+    padding: 16px 13px; border-bottom: 0; border-right: 1px solid var(--hair);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .chapter-tab { width: 100%; text-align: left; }
+  .chapter-main { padding: 26px 30px 30px; }
+  .askblock { padding-block: 56px; }
+}
+
+@media (max-width: 420px) {
+  .appmain { padding: 12px 10px 14px; }
+  .chapter-main { padding: 13px 11px 15px; }
+}
+
+/* ------------------------------------- the two column page heads
+   Why trust it, About us and Pricing all put their words in a left
+   column and left the right half of a laptop screen empty. Each one has
+   something worth showing there: the record itself, a place, the offer. */
+.split-grid { display: grid; gap: 22px; }
+.split-words { min-width: 0; }
+.split-art { min-width: 0; }
+.who-lead { margin-top: 12px; }
+
+/* the fifth tile, for the one kind of place there is no picture of */
+.place-words {
+  display: grid; place-items: center; min-height: 120px;
+  border: 1px dashed var(--hair-strong); border-radius: 10px;
+}
+.place-words figcaption { margin: 0; }
+
+/* a question that opens */
+.qa-item > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  gap: 12px; min-height: 44px; padding: 4px 0;
+}
+.qa-item > summary::-webkit-details-marker { display: none; }
+.qa-item > summary::after {
+  content: ""; flex: none; margin-left: auto; width: 9px; height: 9px;
+  border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.qa-item[open] > summary::after { transform: rotate(-135deg); }
+.qa-item > summary:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 3px; }
+.qa-item .qa-q { margin: 0; }
+.qa-item .qa-a { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .qa-item > summary::after { transition: none; } }
+
+@media (min-width: 1100px) {
+  .split-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 48px; align-items: center;
+  }
+  .split-head { padding-block: 60px 56px; }
+  .split-section { padding-block: 64px; }
+  .places { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* ----------------------------------- nothing visible below 12px
+   The lower layers set a handful of tracked labels at 11px: the footer
+   headings, the Next handoff's own label and the fact list inside a
+   panel. At that size, in capitals and tracked, they are the hardest
+   text on the site to read, and checks/rules.js refuses them now. */
+.contact-h,
+.next .eyebrow, .next span,
+.panel-facts dt,
+.pui-sub, .ledger-label {
+  font-size: 12px;
+}
+
+/* Every tap target clears 44px, including the ones added in v12: the
+   chips that confirm, dismiss, feature and approve, and the section
+   buttons once they are a sidebar. qa.js and widths.js both refuse a
+   page where one does not. */
+.chip-button { min-height: 44px; padding: 10px 14px; }
+@media (min-width: 1100px) {
+  .appnav-btn { min-height: 44px; }
+  .chapter-tab { min-height: 44px; }
+}
+
+/* ==========================================================================
+   v13: design polish.
+
+   Three design studies agreed on a short list of craft upgrades. What they
+   amount to is this: say the same thing about motion, depth and state in
+   one place, then let every control on the site read from it. Before this
+   block the site had twelve different transition durations, two focus ring
+   colours, and four surfaces that happened to be different rather than
+   meaning anything.
+
+   The colour scheme does not change. These are tokens over the top of the
+   palette that is already there.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------- motion
+     Four durations, and nothing else. Press is the shortest because it
+     has to feel like the finger landed, not like a thing animating. The
+     one time arrivals in the Action Center are longer on purpose and are
+     named separately below, so checks/motion.js can tell the difference
+     between a state change that got slow and an arrival that is meant
+     to be seen. */
+  --t-press: 100ms;
+  --t-hover: 150ms;
+  --t-expand: 200ms;
+  --t-panel: 250ms;
+
+  /* Things arriving decelerate; things leaving accelerate away. */
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-arrive: cubic-bezier(.16, 1, .3, 1);
+  --ease-leave: cubic-bezier(.4, 0, 1, 1);
+
+  /* the one time arrivals of section 4, which are allowed to be longer */
+  --t-arrive: 320ms;
+  --t-draw: 300ms;
+  --t-settle: 1200ms;
+
+  /* ----------------------------------------------------------- surfaces
+     Four levels, each a little lighter than the one below, and none of
+     them black. A reader should be able to tell what sits inside what
+     without a shadow doing the telling. Separation is a 1px border and a
+     1px light line along the top edge, which is what a raised surface
+     looks like when the light is above it. */
+  --s-0: #090B12;   /* the page ground */
+  --s-1: #111620;   /* frames: the Action Center, the chapter viewer */
+  --s-2: #171D2B;   /* cards and rows inside a frame */
+  --s-3: #1A1E2D;   /* pop overs, and the masthead behind its glass */
+  --edge: rgba(231,237,248,.14);
+  --edge-lit: rgba(231,237,248,.30);
+  --top-light: rgba(255,255,255,.055);
+
+  /* ---------------------------------------------------------- the ring
+     One focus colour, everywhere, at 2px with a 2px offset. It was two
+     colours at two offsets before. */
+  --ring: #F4A340;
+}
+
+/* The ring, on everything that takes focus, replacing the two earlier
+   rules. The offset is 2px as the brief asks; on the dark ground the ink
+   between the ring and the control is what makes it read. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible,
+.apppanel:focus-visible, .chapter:focus-visible, .qa-item > summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------- grain
+   A 160px tile of noise over the page ground, so the large flat dark
+   areas have a surface rather than looking like a switched off screen.
+
+   It is a background layer on the elements that paint the ground, not a
+   sheet over the page. Two earlier shapes were both wrong. A fixed
+   overlay is a layer moving at a different rate from the content, which
+   section 8 rules out. An absolute overlay under the content paints
+   nothing at all, because every section on this site paints its own
+   opaque ground on top of it, which is what it was doing until a
+   measurement of a flat patch came back identical with the grain
+   switched off.
+
+   The alpha is baked into the tile rather than set with opacity, so the
+   texture sits under the text instead of over it: it must not touch
+   text contrast, and a sheet over the page would.
+
+   280 bytes, against the 2 KB the brief allows. It never moves. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+html, body,
+.paper, .paper-light, .sand, .dark, .darkest,
+.section, .section-tight, .pagehead, .next, .footer,
+.hero-split, .closing-band, .chapters {
+  background-image: var(--grain);
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+/* the glow sits above the grain and below the words */
+.ember-field { background-image: none; }
+
+/* ------------------------------------------------------- the masthead
+   The one piece of glass on the site. Level 3 ink at 88%, a 12px blur and
+   a 1px bottom border. Where backdrop-filter is not supported the same
+   rule paints solid ink instead, so the links never sit on whatever
+   happens to scroll under them. */
+.nav, body:not(.hero-nav) .nav {
+  background: var(--s-3);
+  border-bottom: 1px solid var(--edge);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+@supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+  .nav, body:not(.hero-nav) .nav {
+    background: rgba(26,30,45,.88);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+}
+
+/* ------------------------------------------------- the four levels, used
+   The frames and the things inside them, said once. The top light is what
+   separates a card from the frame it sits in without a shadow. */
+.appwin, .chapter-frame {
+  background: var(--s-1);
+  border: 1px solid var(--edge-lit);
+  box-shadow: inset 0 1px 0 var(--top-light);
+}
+.appwin-top, .acard, .chapter-main .panel, .bento-tile {
+  background: var(--s-2);
+}
+.acard, .bento-tile {
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--top-light);
+}
+
+/* ------------------------------------------------------ press and hover
+   Press is the same everywhere: a 2% squeeze for 100ms, and nothing at
+   all under reduced motion. Hover is for pointers only, because on a
+   phone a hover rule fires on tap and stays stuck afterwards. The cue is
+   the border brightening, never the whole card lifting, and keyboard
+   focus gets the same cue so the two kinds of visitor see the same
+   thing. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .small-button, .chip-button, .appnav-btn, .chapter-tab,
+  .acard-head, .bento-tile, .qa-item > summary {
+    transition: transform var(--t-press) var(--ease-in-out),
+                border-color var(--t-hover) var(--ease-in-out),
+                background-color var(--t-hover) var(--ease-in-out),
+                color var(--t-hover) var(--ease-in-out);
+  }
+
+  /* The card's own border brightens on hover, and now eases doing it.
+     It was the one cue in the frame that snapped: .acard was never in
+     the list above, so border-color jumped straight to its lit value
+     while every button next to it took 150ms. Border only, because a
+     card is not pressed and has no hover background of its own. */
+  .acard {
+    transition: border-color var(--t-hover) var(--ease-in-out);
+  }
+  .btn:active, .small-button:active, .chip-button:active, .appnav-btn:active,
+  .chapter-tab:active, .acard-head:active, .bento-tile:active,
+  .qa-item > summary:active, .week-row:active {
+    transform: scale(.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acard:hover, .bento-tile:hover, .chip-button:hover, .small-button:hover {
+    border-color: var(--edge-lit);
+  }
+  /* the small drawing answers the pointer: the bars brighten, the figure
+     warms. Nothing moves and nothing lifts. */
+  .acard:hover .art-fill { filter: brightness(1.18); }
+  .acard:hover .art-ratio-figure { color: #FFFFFF; }
+  .bento-tile:hover .bento-name { color: #FFFFFF; }
+}
+
+/* The same cue on keyboard focus, and deliberately outside the hover
+   query. Inside it, someone arriving by keyboard on a touch screen or a
+   trackpad the browser does not call a fine pointer would get the focus
+   ring and none of the rest, which is the one visitor this cue is most
+   for. */
+.acard:focus-within, .bento-tile:focus-visible,
+.chip-button:focus-visible, .small-button:focus-visible {
+  border-color: var(--edge-lit);
+}
+.acard:focus-within .art-fill { filter: brightness(1.18); }
+.acard:focus-within .art-ratio-figure { color: #FFFFFF; }
+.bento-tile:focus-visible .bento-name { color: #FFFFFF; }
+.art-fill { transition: filter var(--t-hover) var(--ease-in-out); }
+.art-ratio-figure { transition: color var(--t-hover) var(--ease-in-out); }
+
+/* ------------------------------------------------------ selected states
+   A chosen tab or an open card stays chosen after the pointer goes away.
+   The tabs already invert; the cards did not say anything at all. */
+.acard:has(.acard-head[aria-expanded="true"]) { border-color: var(--edge-lit); }
+.acard-head[aria-expanded="true"] { background: rgba(255,255,255,.028); }
+
+/* ------------------------------------------- numbers line up in columns
+   Tabular figures everywhere a number is read against another number:
+   the cards, the drawings, the previews, the record and the prices. */
+.art-figure, .art-ratio-figure, .app-stat-figure, .acard-when b,
+.acard-date, .item-figure, .flag-move, .cost-figure, .cost-unit,
+.chapter-main .panel, .ledger-v9, .spots strong, .spots,
+.tier-price, .tier-day, .tier-unit, .compare-rows, .plan-details,
+.week-figure, .pui-figure { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------- under reduced motion
+   Every state change is instant and nothing moves. This is last so it
+   wins over everything above it. */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .small-button, .chip-button, .appnav-btn, .chapter-tab,
+  .acard-head, .bento-tile, .qa-item > summary, .week-row,
+  .art-fill, .art-ratio-figure {
+    transition: none !important;
+  }
+  .btn:active, .small-button:active, .chip-button:active, .appnav-btn:active,
+  .chapter-tab:active, .acard-head:active, .bento-tile:active,
+  .qa-item > summary:active, .week-row:active {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------- room for the sticky header
+   Scrolling to the Action Center or a chapter used to leave its first row
+   of section tabs behind the masthead: the frame's top was flush with the
+   viewport and the masthead is 65px of glass over it. Anchors did the same
+   thing. checks/states.js found it once its probe stopped misreading a
+   faded glyph, and it had been true since the frame was built. */
+.appwin, .chapter-frame, .acard, [id] { scroll-margin-top: 84px; }
+
+/* ------------------------------------------------------- the promises
+   Four of them, two by two, as tiles rather than a numbered manifesto.
+   The manifesto set each one beside a 40px numeral and stacked them, so
+   four short promises filled most of a phone screen. */
+.promise-grid {
+  list-style: none; margin: 26px 0 0; padding: 0;
+  display: grid; gap: 12px;
+}
+.promise {
+  padding: 16px 17px 17px;
+  border: 1px solid var(--edge); border-radius: 10px;
+  background: var(--s-2);
+  box-shadow: inset 0 1px 0 var(--top-light);
+}
+.promise-name {
+  margin: 0 0 6px; font-family: var(--sans); font-weight: 600;
+  font-size: 16px; line-height: 1.35; letter-spacing: -.006em; color: var(--text);
+}
+.promise-body { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+@media (min-width: 620px) {
+  .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+
+/* ------------------------------------------------- one glow, in the hero
+   The ember used to sit in three places on the home page: behind the
+   hero, behind the founding card halfway down and behind the closing
+   band. Three glows on one page is weather, not emphasis. Now there is
+   exactly one a page and it is always behind the hero.
+
+   The home page's hero had an ember-field with no discs sized for it:
+   v12 renamed the section from .intro-surface to .hero-split and the
+   positioning rules stayed behind on the old name. The field has painted
+   nothing but its own scrim ever since. These are the discs it was
+   meant to have, placed behind the Action Center. */
+.hero-split .ember-a {
+  top: -220px; left: -200px; width: 720px; height: 720px; opacity: .80;
+  background: radial-gradient(circle at 50% 48%, rgba(166,37,99,.70) 0%, rgba(106,31,90,.56) 32%, rgba(61,21,64,.30) 54%, transparent 73%);
+}
+.hero-split .ember-b {
+  top: -170px; right: -260px; width: 640px; height: 640px; opacity: .70;
+  background: radial-gradient(circle at 50% 50%, rgba(242,149,67,.52) 0%, rgba(217,71,105,.36) 36%, rgba(117,39,98,.16) 57%, transparent 73%);
+}
+@media (min-width: 1100px) {
+  /* on a laptop the warm disc sits behind the Action Center itself */
+  .hero-split .ember-b { top: -210px; right: -180px; width: 860px; height: 820px; }
+}
+
+/* the page heads, which had no glow at all */
+.pagehead { position: relative; overflow: hidden; }
+.pagehead > .wrap { position: relative; z-index: 1; }
+.pagehead .ember-a {
+  top: -250px; left: -230px; width: 700px; height: 700px; opacity: .62;
+  background: radial-gradient(circle, rgba(166,37,99,.56), rgba(106,31,90,.34) 38%, transparent 70%);
+}
+.pagehead .ember-b {
+  top: -190px; right: -240px; width: 620px; height: 620px; opacity: .55;
+  background: radial-gradient(circle, rgba(242,149,67,.42), rgba(217,71,105,.26) 40%, transparent 71%);
+}
+.pagehead .ember-field::after { background: linear-gradient(90deg, rgba(8,9,16,.30), rgba(8,9,16,.16)); }
+
+/* ======================================================================
+   v13 section 4: the Action Center feels alive.
+
+   Four things, and all four are one time. Nothing here loops, nothing
+   follows the pointer, and every one of them is off under reduced
+   motion, where the stylesheet has already put each piece in its
+   finished state.
+   ====================================================================== */
+
+/* ---------------------------------------------- 1. new this week
+   The last suggestion arrives about a second and a half after the frame
+   does. The card is in the markup from the start and only opacity and
+   transform change, so the frame is its full height at first paint and
+   the page cannot move. Without scripts .is-arrived never comes and the
+   first rule below leaves the card plainly there. */
+.tag-new {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  border: 1px solid rgba(249,196,125,.42); border-radius: 999px;
+  /* .09em: small capitals are only readable tracked, and words.js
+     refuses them under .08em at this size */
+  font: 600 12px/1.45 var(--sans); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--label); vertical-align: middle; white-space: nowrap;
+}
+.appwin .acards > li.is-newest { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .appwin .acards > li.is-newest { opacity: 0; transform: translateY(14px); }
+  .js .appwin.is-newest-in .acards > li.is-newest {
+    opacity: 1; transform: none;
+    transition: opacity var(--t-arrive) var(--ease-arrive),
+                transform var(--t-arrive) var(--ease-arrive);
+  }
+  /* the other four keep the v12 arrival; the fifth is held back and is
+     no longer part of their stagger */
+  .js .appwin.is-arrived .acards > li:nth-child(5) { transition-delay: 0s; }
+}
+
+/* ------------------------------------------- 2. the evidence peek
+   When a card opens, its drawing draws itself: the bars grow from the
+   left, the ratio figure rises. Once a card has drawn, it stays drawn
+   for the rest of the visit, so re-opening it is instant. Scale, not
+   width, so nothing is laid out twice. */
+.art-fill { transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .art[data-art]:not(.is-drawn) .art-fill { transform: scaleX(0); }
+  .js .art[data-art].is-drawn .art-fill {
+    transform: scaleX(1);
+    transition: transform var(--t-draw) var(--ease-arrive), filter var(--t-hover) var(--ease-in-out);
+  }
+  .js .art-ratio[data-art]:not(.is-drawn) .art-ratio-figure { opacity: 0; transform: translateY(8px); }
+  .js .art-ratio[data-art].is-drawn .art-ratio-figure {
+    opacity: 1; transform: none;
+    transition: opacity var(--t-draw) var(--ease-arrive),
+                transform var(--t-draw) var(--ease-arrive),
+                color var(--t-hover) var(--ease-in-out);
+  }
+}
+
+/* -------------------------------------- 3. the answer files itself
+   The finished trial lands on the track record and is lit for a moment
+   so the eye can find it, then the light goes out over 1.2 seconds. The
+   row itself arrives in 320ms. */
+.ledger-row-v9.is-new {
+  animation: rowLanded var(--t-arrive) var(--ease-arrive) both;
+}
+.ledger-row-v9.is-landed {
+  background: rgba(249,196,125,.12);
+  box-shadow: inset 2px 0 0 var(--label);
+}
+.ledger-row-v9.is-settling {
+  background: rgba(249,196,125,0);
+  box-shadow: inset 2px 0 0 rgba(249,196,125,0);
+  transition: background-color var(--t-settle) var(--ease-leave),
+              box-shadow var(--t-settle) var(--ease-leave);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledger-row-v9.is-new { animation: none; }
+  .ledger-row-v9.is-landed, .ledger-row-v9.is-settling {
+    background: none; box-shadow: none; transition: none;
+  }
+}
+
+/* --------------------------------- 4. Try this stays put on a phone
+   An opened card is taller than a phone screen, so the button the card
+   is asking to be pressed used to scroll away above the fold. It now
+   sits at the bottom of the card while the card is on screen. On a
+   laptop the whole card fits and it is an ordinary row of buttons. */
+@media (max-width: 859px) {
+  /* position: sticky resolves against the nearest scroll container, and
+     overflow: hidden makes one. The hero, the frame and the card each
+     had it, to clip the glow and the rounded corners, so the sticky
+     footer below was pinned to a box that never scrolls and did
+     nothing at all. overflow: clip clips the same way without making a
+     scroll container, so the footer sees the viewport. */
+  .hero-split, .appwin, .acard { overflow: clip; }
+
+  .acard-step[data-step="detail"] .acard-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    margin-left: -13px; margin-right: -13px;
+    padding: 11px 13px calc(11px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(23,29,43,0) 0%, var(--s-2) 34%);
+    border-top: 1px solid var(--edge);
+  }
+}
+
+/* --------------------------------------------- the capabilities overview
+   Above the chapter viewer on What it does: the weekly list across the
+   top and the six things Alfredo looks at under it. A map of the page
+   before the page asks the reader to choose one part of it.
+
+   Two columns on a phone, four on a laptop with the weekly list across
+   the first two. Each tile is a plain link to its chapter's id, so this
+   works with scripts off, and the viewer opens that chapter when they
+   are on. */
+.bento-head { margin: 0 0 14px; }
+.bento-head .h3 { margin: 6px 0 0; }
+.bento {
+  list-style: none; margin: 0 0 22px; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.bento > li.is-wide { grid-column: 1 / -1; }
+.bento-tile {
+  display: flex; align-items: center; gap: 11px;
+  min-height: 72px; height: 100%; padding: 12px 13px;
+  border-radius: 10px; text-decoration: none;
+}
+.bento-art { flex: none; display: inline-flex; color: var(--label); }
+.bento-art svg { fill: currentColor; }
+.bento-words { display: grid; gap: 2px; min-width: 0; }
+.bento-name {
+  font: 600 15px/1.3 var(--sans); letter-spacing: -.004em; color: var(--text);
+}
+.bento-line { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.bento > li.is-wide .bento-art { color: var(--glow-2); }
+@media (min-width: 760px) {
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .bento > li.is-wide { grid-column: span 2; }
+}
+
+/* ----------------------------------------------------- page transitions
+   A quick crossfade between pages where the browser supports it, which
+   makes Home to What it does feel like one place rather than two
+   downloads. It is declarative: the browser does it while it navigates
+   and it cannot hold a navigation up. Under reduced motion the at-rule
+   is never declared, so nothing crossfades. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) {
+    animation: vtOut var(--t-expand) var(--ease-leave) both;
+  }
+  ::view-transition-new(root) {
+    animation: vtIn var(--t-expand) var(--ease-arrive) both;
+  }
+  /* the masthead is the same on every page, so it stays put rather than
+     crossfading with the body under it */
+  .nav { view-transition-name: masthead; }
+}
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; } }
+
+/* ------------------------------------ the durations that were left over
+   checks/motion.js found four things still running past the ceiling.
+   None of them is a section 4 arrival, so none of them gets an exception:
+   they come down to the tokens instead.
+
+     .reveal        580ms  the site wide section arrival
+     .acards > li   340ms  the v12 card arrival, now the brief's 320
+     .acard-tags li 500ms  the tag that lights inside the open card
+     .place img     500ms  the photograph that grows a little on hover  */
+.js .reveal.in {
+  transition: opacity var(--t-arrive) var(--ease-arrive),
+              transform var(--t-arrive) var(--ease-arrive);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .appwin.is-arrived .acards > li {
+    transition: opacity var(--t-arrive) var(--ease-arrive),
+                transform var(--t-arrive) var(--ease-arrive);
+  }
+}
+.acard-tags li {
+  transition: color var(--t-panel) var(--ease-in-out),
+              border-color var(--t-panel) var(--ease-in-out);
+}
+.place img { transition: transform var(--t-hover) var(--ease-in-out); }

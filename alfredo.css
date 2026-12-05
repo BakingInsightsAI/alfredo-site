@@ -774,20 +774,6 @@ body.hero-nav .nav {
 .result-line { font-family: var(--serif); font-size: clamp(28px, 3.1vw, 46px); line-height: 1.14; max-width: 18em; }
 .result-line b { font-weight: 400; color: var(--copper-light); }
 .result .note { margin-top: 16px; font-size: 16px; line-height: 1.55; color: var(--muted-light); max-width: 40em; }
-
-/* ------------------------------------------------------------- manifesto */
-.manifesto { display: grid; gap: 0; border-top: 1px solid var(--line-light); }
-.manifesto li {
-  display: grid; grid-template-columns: 90px 1fr; gap: 36px;
-  padding: 44px 0; border-bottom: 1px solid var(--line-light); align-items: start;
-}
-.manifesto .m-n { font-family: var(--serif); font-size: 44px; line-height: .9; color: var(--copper-deep); }
-.manifesto h3 { font-family: var(--serif); font-size: clamp(30px, 3.1vw, 46px); line-height: 1.08; margin-bottom: 14px; }
-.manifesto p { font-size: 17px; line-height: 1.6; color: var(--muted-dark); max-width: 40em; }
-@media (max-width: 700px) {
-  .manifesto li { grid-template-columns: 1fr; gap: 14px; padding: 32px 0; }
-  .manifesto .m-n { font-size: 32px; }
-}
 .pull {
   font-family: var(--serif); font-size: clamp(40px, 5vw, 76px); line-height: 1.04;
   letter-spacing: -.012em; max-width: 17em;

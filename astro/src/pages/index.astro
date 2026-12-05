@@ -1,0 +1,146 @@
+---
+/* The homepage.
+
+   Four moves: the hero, the clip, the one place that sees the whole
+   business, and the close.
+
+   The old Action Center, the guided checklist, the proof strip and the
+   pricing teaser are gone from this page. None of their words are gone
+   from the site: the Action Center is now the This week part of the
+   product page, the proof line is in the hero, and pricing has its own
+   page. Nothing was deleted from the YAML. */
+import V15 from '../layouts/V15.astro';
+import Clip from '../components/Clip.jsx';
+import { site, home } from '../lib/data.js';
+import Logo from '../components/Logo.astro';
+import { LOGO_VIEWBOX } from '../lib/logo.js';
+
+const v = home.v15;
+const spots = site.founding_spots_open;
+/* The clip's three findings and the diagram's four are written out in
+   home.yaml now rather than derived from the Action Center's cards.
+   They were the cards' own "what" lines, filtered to drop any that open
+   with a pronoun, which worked only as long as the two lists wanted to
+   say the same thing. They do not: the clip shows three and the diagram
+   shows four, in a different order, and each one carries which of the
+   two reasons to make a change it belongs to. */
+const findings = v.scene_findings;
+/* Only what the clip reads. Astro serialises an island's props into the
+   page so it can hydrate, so handing it more than it draws would put a
+   second copy into the HTML of every visit. */
+const clipCards = v.clip_findings.map((f) => ({ what: f.what, do: f.do, chips: f.chips }));
+const clipData = {
+  clip_title: v.clip_title, clip_stamp: v.clip_stamp, clip_when: v.clip_when,
+  clip_count: v.clip_count, clip_nav: v.clip_nav, clip_screens: v.clip_screens,
+  clip_captions: v.clip_captions, clip_skip: v.clip_skip, clip_replay: v.clip_replay,
+};
+/* The close headline is one line in the YAML. The last word is set in
+   gold, so it is split here rather than written twice in the markup. */
+const back = v.close_back.trim();
+const cut = back.lastIndexOf(' ');
+const backHead = back.slice(0, cut + 1);
+const backTail = back.slice(cut + 1);
+/* "Sales, Reviews and Around you". The list is the finding's own, from
+   the YAML, because what a finding draws on and which of the five
+   sources light up behind it are not always the same list: the hand
+   price changes read Sales and the discounts inside it, and Discounts
+   is part of a source rather than one of the five. */
+const fromList = (names) =>
+  names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+const kindLabel = { in: v.kind_in, keep: v.kind_keep };
+---
+<V15 output="index.html">
+
+  <section class="hero band">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="intro-word">{v.intro_word}</p>
+        <h1 class="word"><span class="sr-only">alfredo</span><Logo /></h1>
+        {/* The setup is muted, the pitch carries the ink. */}
+        <p class="lede"><span class="lede-setup">{v.lede_setup}</span> <strong>{v.lede}</strong></p>
+        <div class="cta">
+          <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
+          <a class="btn" href="#scene">{v.cta_think}</a>
+        </div>
+        <p class="proofline">{`${home.proof.claim} ${v.proof_tail}`}</p>
+      </div>
+      {/* #app is where the Action Center used to be anchored. The
+          Action Center is not on this page any more, but the anchor has
+          to keep working, and the clip is what shows the product here. */}
+      <div id="app">
+      <Clip client:load v15={clipData} cards={clipCards} label={v.clip_label} logoViewBox={LOGO_VIEWBOX} />
+      </div>
+    </div>
+  </section>
+
+  {/* ----------------------------------------- one place that sees it all --
+      Five sources in, Alfredo, four findings out. Every finding and every
+      source is in the markup; the script adds the wires and the walk. */}
+  <section class="scene band" id="scene">
+    <div class="wrap">
+      <h2 class="display">{v.scene_heading}</h2>
+      <p class="say">{v.scene_say}</p>
+
+      <div class="bw" id="bw">
+        <svg id="wires" aria-hidden="true"></svg>
+
+        <div class="srcs">
+          {v.sources.map((s) => (
+            <div class="node" data-src={s.key}>
+              <b>{s.name}</b><small>{s.line}</small>
+            </div>
+          ))}
+        </div>
+
+        <div class="brain" id="brainEl">
+          <div class="ring" aria-hidden="true"></div>
+          <span class="sr-only">alfredo</span><Logo />
+          <span>{v.brain_line}</span>
+        </div>
+
+        <div class="outs">
+          {findings.map((c) => (
+            <button class="out" type="button" data-from={c.lights.join(' ')}
+                    aria-expanded="false">
+              <span class={`kind ${c.kind}`}>{kindLabel[c.kind]}</span>
+              <strong>{c.what}</strong>
+              <small>{`From ${fromList(c.from)}`}</small>
+              <span class="do"><span><i>{`Try this: ${c.do}`}</i></span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="steps">
+        {findings.map(() => <i aria-hidden="true"></i>)}
+        <span>{home.app.label}</span>
+      </p>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------------- close -- */}
+  <section class="close band" id="close">
+    <div class="wrap">
+      <h2 class="back">{backHead}<i>{backTail}</i></h2>
+      <p class="lead">{v.close_lead}</p>
+      {/* The promise the whole site rests on, said once, here. */}
+      <p class="t-lead close-checkback">{v.close_checkback}</p>
+
+      <div class="offer" id="foundingOffer">
+        <div>
+          <h3>{site.founding.body}</h3>
+          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${site.founding.support}`}</p>
+          <div class="spots" aria-hidden="true">
+            {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
+          </div>
+          {/* The price is a term of the offer, not a footnote under it. */}
+          <p class="t-strong" style="margin-top:14px">{v.price_line}</p>
+        </div>
+        <div class="cta">
+          <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</V15>

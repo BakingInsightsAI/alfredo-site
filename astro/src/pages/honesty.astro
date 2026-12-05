@@ -1,0 +1,172 @@
+---
+/* Why trust it: the four answers as the strong visual, the 57 result,
+   the four promises as glass cards, the pairing story, and the shared
+   track record from record.yaml. */
+import V15 from '../layouts/V15.astro';
+import { site, pages, record, home } from '../lib/data.js';
+
+const h = pages.honesty;
+/* The answer as a light, and the same answer as ink. On a bone ground
+   the light colours are unreadable as letters, so a row carries both
+   and the stylesheet takes whichever it needs. */
+/* The keys are the kinds record.yaml and pages.yaml use, which for the
+   third one is "back" and not "backfired". It was spelled the long way
+   here, so that lookup came back undefined, --c was never set, and the
+   Backfired answer was the one card on the page with no coloured dot
+   and no colour on its word. checks/answers.js holds every verdict to
+   having both. */
+const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', back: 'var(--backfired)', unclear: 'var(--unclear)' };
+const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
+---
+<V15 output="honesty.html">
+
+  <section class="phero band">
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{h.eyebrow}</span>
+        <h1 style="margin-top:12px">{h.heading}</h1>
+        <p class="lede">{h.subline}</p>
+      </div>
+      {/* The four answers, which are the whole argument of this page,
+          in the colours they carry everywhere else. */}
+      {/* The four answers used to be here, and again in full directly
+          below. One real row from the record says the same thing and
+          says it with evidence: a date, a change, and the answer. */}
+      <aside class="hero-vis">
+        <div class="vis-record glass glass-solid">
+          <span class="eyebrow"><i></i>{record.label_short ?? record.label}</span>
+          <p class="t-small vis-record-date" style="margin-top:12px">{record.rows[0].date}</p>
+          <p class="t-h3" style="margin-top:4px">{record.rows[0].action}</p>
+          <p class="t-strong vis-record-answer" style={`--c-ink:${INK[record.rows[0].phase]};margin-top:12px`}>{record.rows[0].answer}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {/* ----------------------------------------------- the four answers ---- */}
+  <section class="sec band">
+    <div class="wrap">
+      <span class="eyebrow"><i></i>{h.verdicts_eyebrow}</span>
+      <h2 style="margin-top:12px">{h.verdicts_heading}<span class="gradline">{h.verdicts_heading_em}</span></h2>
+      <div class="verdicts">
+        {h.verdicts.map((v) => (
+          <div class="verdict glass glass-solid" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
+            <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
+            <p>{v.meaning}</p>
+          </div>
+        ))}
+      </div>
+      <p class="lede" style="margin-top:22px">{h.verdicts_close}</p>
+      <p class="note" style="margin-top:8px">{h.examples_honest}</p>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------ the record --- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="t-h2">{record.heading}</h2>
+      <p class="lede" style="margin-top:12px">{record.intro}</p>
+      <div class="ledger glass glass-solid" style="margin-top:22px;padding:8px 18px;border-radius:18px">
+        {[...record.rows, record.extra].map((r) => (
+          <>
+            <div class="lrow" style={`--c:${COLOUR[r.phase]};--c-ink:${INK[r.phase]}`}>
+              <span class="date">{r.date}</span>
+              <span>{r.action}</span>
+              <span class="verdict-word">{r.answer}</span>
+            </div>
+            <p class="lnote">{r.note}</p>
+          </>
+        ))}
+      </div>
+      <p class="note" style="margin-top:12px">{record.label}</p>
+    </div>
+  </section>
+
+  {/* --------------------------------------------------- the 57 result --- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <div class="real glass glass-solid">
+        <span class="eyebrow"><i></i>{h.real.label}</span>
+        <p class="figure" style="margin-top:10px">{h.real.heading}</p>
+        <p class="lede" style="margin-top:14px">{h.real.body}</p>
+        {/* Three cards in a two column grid left a hole. Three columns. */}
+        <div class="grid3" style="margin-top:20px">
+          {h.real.flags.map((f) => (
+            <div class="glass glass-solid" style="padding:16px 18px;border-radius:14px">
+              <b>{f.name}</b>
+              <p class="note" style="margin-top:4px">{`${f.was} to ${f.now}`}</p>
+            </div>
+          ))}
+        </div>
+        <p class="note" style="margin-top:16px">{h.real.note}</p>
+      </div>
+    </div>
+  </section>
+
+  {/* ----------------------------------------------- the four promises --- */}
+  <section class="sec band">
+    <div class="wrap">
+      <h2>{h.promises_heading}</h2>
+      <div class="grid2" style="margin-top:28px">
+        {h.promises.map((p) => (
+          <div class="promise glass glass-solid">
+            <h3>{p.name}</h3>
+            <p>{p.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note" style="margin-top:18px">{h.examples_note}</p>
+    </div>
+  </section>
+
+  {/* --------------------------------------------- the pairing story ----- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="t-h2">{h.quotes_heading}</h2>
+      <div class="grid2" style="margin-top:24px">
+        {h.quotes.map((q) => (
+          <blockquote class="glass glass-solid" style="padding:22px;border-radius:18px;margin:0">
+            {/* The type descends: the context is a label, the line itself is the
+                heading, and what it means and what came of it are body. It read
+                small, large, small, large before, which put the two halves of
+                the explanation at different weights for no reason. */}
+            <p class="t-label">{q.intro}</p>
+            <p class="t-h3" style="margin-top:10px">{q.quote}</p>
+            <p class="t-body" style="margin-top:12px">{q.gloss}</p>
+            <p class="t-body" style="margin-top:10px">{q.close}</p>
+            {/* Labelled per card. One blanket "Illustrative examples"
+                under both put the one real result on this site under a
+                label saying it was invented. */}
+            <p class="t-label card-label">{q.real ? h.label_real : h.label_illustrative}</p>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ---------------------------------------------------- why we built --- */}
+  {/* The origin story is About's, word for word. Told here as well it
+      was the same block of text on two pages, which is what dup.js
+      looks for. This points at it instead. */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap g12">
+      <div class="c8">
+        <h2 class="t-h2">{h.bridge_heading}</h2>
+        <p class="lede measure" style="margin-top:var(--gap-lead)">{h.bridge_teaser}</p>
+        <p style="margin-top:18px"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="endcta band" id="close">
+    <div class="wrap">
+      <h2>{h.cta_heading}</h2>
+      <p>{h.cta_body}</p>
+      <div class="cta">
+        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+        <a class="btn" href="product.html">{home.app.more}</a>
+      </div>
+    </div>
+  </section>
+
+</V15>

@@ -1,0 +1,51 @@
+# The track record, written once.
+#
+# Home, What it does and Why trust it all show this list and nothing
+# else. Before this file there were three sets of rows that disagreed
+# with each other: a house lager on one page, a House Pale on another, a
+# pie of the day on a third. A reader who visited two pages met two
+# different histories of the same business.
+#
+# One row an answer, and the ones that did not work stay on it. Why trust
+# it adds `extra` below, which is its own and contradicts nothing here.
+#
+# checks/record.js fails if any page shows a row that is not from this
+# file, or if two pages show different rows.
+
+label: "Illustrative example"
+label_short: "Track record"
+heading: "Every suggestion ends in one of four answers"
+# The heading already says every suggestion ends in one of four
+# answers. The lead used to open by saying it again.
+intro: The ones that did not work stay on the record too.
+
+rows:
+  - date: "Nov 3"
+    action: "Brunch special added on Sundays"
+    answer: "Not enough information"
+    phase: "unclear"
+    note: "Too few Sundays to call it yet. Alfredo will check again."
+  - date: "Oct 27"
+    action: "Fifty cents off the house lager"
+    answer: "Worked"
+    phase: "worked"
+    note: "The bar took more, after what it would have made anyway."
+  - date: "Oct 20"
+    action: "Calamari moved to the top of the starters"
+    answer: "No effect"
+    phase: "none"
+    note: "It sold the same. The top spot went to something that does move."
+  - date: "Oct 13"
+    action: "Happy hour pushed an hour later"
+    answer: "Backfired"
+    phase: "back"
+    note: "The early crowd did not come back. It went back the same night."
+
+# Why trust it may carry one more of its own. It is here rather than in
+# that page's own file so that there is still one place to look.
+extra:
+  date: "Oct 6"
+  action: "Table numbers added to the patio"
+  answer: "No effect"
+  phase: "none"
+  note: "Orders found their tables just as often as before."

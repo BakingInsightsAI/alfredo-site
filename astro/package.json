@@ -1,0 +1,22 @@
+{
+  "name": "alfredo-next",
+  "private": true,
+  "type": "module",
+  "description": "The v14 rebuild, published as a preview under /next/. The current site at the staging root is built by ../build.py and is not touched by anything in here.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "astro": "7.4.14",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "js-yaml": "4.1.0"
+  }
+}

@@ -1,0 +1,13 @@
+---
+/* One instance of the logo. The drawing itself is defined once per page
+   by LogoSymbol; this is a reference to it, so a page with the logo in
+   five places still carries the paths once.
+
+   It is marked aria-hidden on purpose: every place that uses it puts a
+   real "alfredo" next to it, either as the link's own label or as
+   visually hidden text, so a screen reader and a search engine read the
+   name rather than being handed a drawing with a label glued on. */
+import { LOGO_VIEWBOX } from '../lib/logo.js';
+const { class: cls = '' } = Astro.props;
+---
+<svg class={`lg ${cls}`.trim()} viewBox={LOGO_VIEWBOX} aria-hidden="true" focusable="false"><use href="#alfLogo" /></svg>

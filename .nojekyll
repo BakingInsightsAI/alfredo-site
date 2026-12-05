@@ -1,0 +1,5 @@
+# GitHub Pages serves this repository through its built in Jekyll builder,
+# which skips files and directories whose name begins with an underscore.
+# Without this file an Astro build serves HTML whose every stylesheet and
+# script 404s. Astro is also configured to write its assets to
+# astro-assets rather than _astro, so this is the second of two guards.

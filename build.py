@@ -96,17 +96,61 @@ def resolve_faq(data):
         "{group}": tiers["group"],
         "{unit}": pricing["price_unit"],
         "{spots}": str(data["site"]["founding_spots_open"]),
+        "{prices_range}": "",  # filled below, once tiers are known
     }
-    for entry in data["faq"]["entries"]:
-        text = entry["a"]
-        for token, value in fill.items():
-            text = text.replace(token, value)
-        if "{" in text or "}" in text:
+    # The pricing page's comparison row carries the three prices as one
+    # phrase, so the range is written here and nowhere else.
+    # The three prices as one phrase, worded the way the published site
+    # already words them, so filling the token everywhere cannot change
+    # what the frozen root pages say.
+    fill["{prices}"] = (
+        f"{tiers['counter']}, {tiers['house']} or {tiers['group']}"
+        f" {pricing['price_unit']}"
+    )
+    fill["{prices_range}"] = f"{tiers['counter']} to {tiers['group']} {pricing['price_unit']}"
+
+    # Every string in the data, not only the FAQ answers. This used to walk
+    # faq.yaml alone, which is why "{prices}" in pages.yaml was never filled
+    # AND never caught: the guard below that calls an unfilled brace a build
+    # failure was inside the same loop, so it only ever guarded one file.
+    # A placeholder is worth having only if it resolves wherever it is written.
+    def pour(node, where):
+        if isinstance(node, str):
+            text = node
+            for token, value in fill.items():
+                text = text.replace(token, value)
+            if "{" in text or "}" in text:
+                raise SystemExit(
+                    f"{where}: a brace survived substitution, so a token is"
+                    f" misspelt or unknown:\n  {text}"
+                )
+            return text
+        if isinstance(node, list):
+            return [pour(v, f"{where}[{i}]") for i, v in enumerate(node)]
+        if isinstance(node, dict):
+            return {k: pour(v, f"{where}.{k}") for k, v in node.items()}
+        return node
+
+    for key in list(data):
+        data[key] = pour(data[key], key)
+
+    # faq.next.order names every question by its own words, so that the
+    # preview can read them in a different order from the published site
+    # without either copy of the text moving. Words drift. If a question is
+    # reworded and the list is not, the preview would quietly drop it to the
+    # end of its group, and nothing on the page would look wrong. So the two
+    # have to agree here, where it is loud, rather than in the browser.
+    order = ((data.get("faq") or {}).get("next") or {}).get("order")
+    if order:
+        asked = [e["q"] for e in data["faq"]["entries"]]
+        unknown = [q for q in order if q not in asked]
+        unlisted = [q for q in asked if q not in order]
+        if unknown or unlisted:
             raise SystemExit(
-                "faq.yaml: an answer still has a brace in it after"
-                f" substitution, so a token is misspelt:\n  {text}"
+                "build.py: faq.next.order and faq.entries disagree."
+                + (f"\n  in the order, not a question: {unknown}" if unknown else "")
+                + (f"\n  a question, not in the order: {unlisted}" if unlisted else "")
             )
-        entry["a"] = text
 
 
 def amount(price):
@@ -290,7 +334,7 @@ def llms_txt(data):
     pricing = data["pages"]["pricing"]
     blurb = {
         "index": "The opening: what Alfredo is, and a week of suggestions as an owner would see them.",
-        "product": "What it does: how a suggestion is put together, and what comes back after you try one.",
+        "product": "What it does: what a suggestion tells you, and what comes back after you try one.",
         "honesty": "Why you can trust the numbers: what Alfredo will and will not say about a result.",
         "pricing": "Pricing: the three plans, what is in each, and the founding offer.",
         "pilot": "About us: why Alfredo exists and where it is today.",
@@ -301,11 +345,16 @@ def llms_txt(data):
         "",
         f"> {site['plain_sentence']}",
         "",
-        "Alfredo is for restaurants, bars, breweries, cafes and bakeries that ring",
-        "their sales through a POS. It reads your sales data and gives the owner a",
-        "short weekly list of changes worth trying. You decide what to try. Alfredo",
-        "then reports whether it worked, did nothing, or backfired. It recommends and",
-        "you decide: nothing on your menu or your prices moves on its own.",
+        "Alfredo is for restaurants, bars, breweries, cafes, bakeries and food",
+        "trucks that ring their sales through a POS. It puts your sales, costs,",
+        "guests, reviews and the places nearby together and gives the owner a short",
+        "weekly list of changes worth trying. You decide what to try. Alfredo then",
+        "reports an honest answer: worked, no effect, backfired, or not enough",
+        "information. It recommends and you decide: nothing on your menu or your",
+        "prices moves on its own.",
+        "",
+        "Every number traces back to your own records or to what nearby places list",
+        "publicly. If we cannot trace it, you do not see it.",
         "",
         "Alfredo connects to the POS system you already use, with no new hardware and",
         "no staff training.",
@@ -358,14 +407,11 @@ def render_all(data):
     )
     site = data["site"]
     rendered = {}
-    for page in site["pages"]:
-        template = env.get_template(page["template"])
-        rendered[page["output"]] = template.render(
-            page=page,
-            canonical=page_url(site, page),
-            jsonld=blocks_for(page["key"], data, page),
-            **data,
-        )
+    # The pages are Astro's now; this writes what Astro does not. The machine
+    # files come from the same YAML the pages do, so they cannot drift from
+    # them. The jinja templates stay because the per page structured data is
+    # still built through blocks_for, and tools/export.py hands that to the
+    # Astro build.
     rendered["robots.txt"] = robots_txt(site)
     rendered["sitemap.xml"] = sitemap_xml(site)
     rendered["llms.txt"] = llms_txt(data)
