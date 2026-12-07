@@ -56,8 +56,12 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
       <div>
         <p class="intro-word">{v.intro_word}</p>
         <h1 class="word"><span class="sr-only">alfredo</span><Logo /></h1>
-        {/* The setup is muted, the pitch carries the ink. */}
-        <p class="lede"><span class="lede-setup">{v.lede_setup}</span> <strong>{v.lede}</strong></p>
+        {/* Two lines, two thoughts. What Alfredo is and what it costs,
+            in ink at lead size; then what it does and who it is for,
+            quieter and smaller. Two paragraphs rather than one sentence
+            run on, because the second is not a continuation of the first. */}
+        <p class="lede"><strong>{v.lede_strong}</strong></p>
+        <p class="lede-sub">{v.lede}</p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>

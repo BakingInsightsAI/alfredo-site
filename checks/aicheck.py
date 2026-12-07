@@ -10,6 +10,7 @@ import os
 import pathlib
 import re
 import sys
+from html import unescape
 
 ROOT = pathlib.Path(sys.argv[1])
 LABEL = sys.argv[2] if len(sys.argv) > 2 else ROOT.name
@@ -106,8 +107,17 @@ html = (ROOT / "faq.html").read_text(encoding="utf-8")
 visible = [(q.strip(), a.strip()) for q, a in re.findall(
     r'<summary>(.*?)<b aria-hidden="true">\+</b></summary>\s*<div class="ans">(.*?)</div>', html, re.S)]
 check(len(visible) == len(qs), f"the page shows {len(visible)} questions and the markup carries {len(qs)}")
-same = all(v[0] == q["name"] and v[1] == q["acceptedAnswer"]["text"] for v, q in zip(visible, qs))
-check(same, "every visible question and answer is byte for byte the one in the structured data")
+# The prose side is markup and the structured data side is JSON, so the
+# same sentence is written differently in the two places the moment a
+# character has an HTML entity: an apostrophe in the prose comes through
+# as &#39; while the JSON carries the character itself. Both say the same
+# thing to a reader and to a parser, so the prose is decoded before the
+# two are compared. Decoding does not soften the check: it only puts the
+# two sides in the same alphabet, and a real difference in wording, a
+# word, a comma or a space still fails.
+same = all(unescape(v[0]) == q["name"] and unescape(v[1]) == q["acceptedAnswer"]["text"]
+           for v, q in zip(visible, qs))
+check(same, "every visible question and answer is the one in the structured data, character for character")
 check(not any("{" in q["acceptedAnswer"]["text"] for q in qs), "no unfilled price or count token in any answer")
 
 print("\n  THE BEACON")

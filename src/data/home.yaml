@@ -303,17 +303,24 @@ close:
 # on the site. New keys, so the root build is unchanged.
 v15:
   intro_word: Introducing
-  # The setup and the pitch, apart, so the page can give the pitch the
-  # ink and leave the setup as the quieter line it is.
-  lede_setup: "The last table left an hour ago, and you are still in the reports."
+  # Two lines, not one. The first says what Alfredo is and what it costs,
+  # in ink, because that is the thing a reader wants to know first and the
+  # thing they can hold in their head. The second says what it does and who
+  # it is for, quieter and smaller under it.
+  #
+  # The late night setup that used to open the hero ("The last table left
+  # an hour ago") is not gone: it is the clip's first caption, "11:42 pm.
+  # Still in the reports.", which is where it is shown rather than said.
+  #
+  # The price here is the one on the pricing page, in the same words:
+  # pages.yaml carries "Less than $3.30 a day" against the $99 tier. One
+  # figure, written once the same way, so the two pages cannot drift.
+  lede_strong: "Your weekly business consultant, for less than $3.30 a day."
   lede: >-
-    Alfredo looks across your business and everything around it, and
-    hands you the few changes worth making this week: to bring more
-    people in, and to keep more of what you make.
-  lede_strong: >-
-    Alfredo looks across your business and everything around it, and
-    hands you the few changes worth making this week: to bring more
-    people in, and to keep more of what you make.
+    Alfredo reads your sales, costs, guests, reviews and the places
+    nearby, then tells you exactly what to try this week to bring more
+    people in and make more from each visit. Built for independent
+    restaurants, bars, breweries, cafes, bakeries and food trucks.
   cta_call: Request a 30 minute call
   cta_think: See how it thinks
   # Between the team line and the offer: the promise the rest of the

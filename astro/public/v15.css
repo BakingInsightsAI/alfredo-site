@@ -1514,7 +1514,16 @@ html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); bac
 html[data-theme="light"] .close .t-strong { color: #ffffff; }
 .card-label { margin-top: 14px; color: var(--mute); }
 .card-label:first-letter { text-transform: none; }
-.lede-setup { color: var(--mute); }
+/* The quieter second line of the hero, under the one that carries the
+   ink. Body size so the first line keeps the hierarchy, and a slightly
+   wider measure than the line above it because it is four lines of
+   reading rather than one and a narrow column makes it a column.
+   The .lede-setup rule that used to live here went with the setup line
+   it coloured; that sentence is the clip's first caption now. */
+.hero .lede-sub {
+  margin-top: 12px; max-width: 46ch;
+  font-size: var(--t-body); line-height: 1.5; color: var(--mute);
+}
 .hero .lede strong { font-weight: 500; color: var(--ink-strong); }
 .close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
 html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
@@ -1747,8 +1756,20 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
      sets a size smaller. */
   .hero { padding-top: 76px; }
   .hero-grid { gap: 20px; }
-  .hero .lede { margin-top: 18px; font-size: var(--t-body); }
-  .hero .cta { margin-top: 20px; }
+  /* The hero lede keeps lead size on a phone now that it carries only the
+     strong line: the quieter second line under it is body size, and if both
+     dropped to body the two would be the same size and the hierarchy would
+     rest on colour alone. The hero is the only place on the site with a
+     .hero .lede, so this moves nothing else. */
+  .hero .lede { margin-top: 14px; }
+  /* The second line is four lines of reading on a phone and eight at 320,
+     so the space around it is what decides whether the top edge of the clip
+     is still on the first screen. Tighter leading and smaller gaps here,
+     where every pixel is spent twice. The type itself does not shrink: it
+     stays at body size, above the 14px floor for running text. */
+  .hero .lede-sub { margin-top: 8px; line-height: 1.4; }
+  .hero .proofline { margin-top: 8px; }
+  .hero .cta { margin-top: 16px; }
   .proofline { margin-top: 10px; }
   .intro-word { font-size: var(--t-h3); }
 }

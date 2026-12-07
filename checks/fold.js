@@ -27,6 +27,11 @@ const PHONE = [
   ['introducing', '.intro-word',        'bottom', true],
   ['wordmark',    '.word',              'bottom', true],
   ['lede',        '.hero .lede',        'bottom', false],
+  /* The quieter second line, which says what Alfredo does and who it is
+     for. It sits between the lede and the call, so the call clearing the
+     fold already proves it fits; it is named here so that losing it, or
+     renaming its class, is a failure rather than a silent skip. */
+  ['lede-sub',    '.hero .lede-sub',    'bottom', false],
   ['the call',    '.hero .cta .btn.pri', 'bottom', true],
   ['frame top',   '.dev .lid',          'top',    true],
 ];
@@ -36,6 +41,7 @@ const PHONE = [
 const LAPTOP = [
   ['wordmark',    '.word',              'bottom', true],
   ['lede',        '.hero .lede',        'bottom', true],
+  ['lede-sub',    '.hero .lede-sub',    'bottom', true],
   ['the call',    '.hero .cta .btn.pri', 'bottom', true],
   ['proof line',  '.proofline',         'bottom', false],
   ['frame top',   '.dev .lid',          'top',    true],
@@ -69,15 +75,26 @@ const ROOT = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/')
     await pg.goto(BASE, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(500);
-    const r = await pg.evaluate(want => want.map(([name, sel, edge, must]) => {
+    /* The staging banner is about 40px of bar that production does not
+       have, and it pushes everything below it down. Measuring a fold with
+       it counted asks whether the page fits a screen no reader is looking
+       at, so it comes off before anything is judged, which is what rule 1
+       of CLAUDE.md says to do. On a production build there is no banner,
+       the height is 0, and nothing here changes. */
+    const banner = await pg.evaluate(() => {
+      const bar = document.querySelector('.staging-bar');
+      return bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+    });
+    const r = await pg.evaluate(([want, banner]) => want.map(([name, sel, edge, must]) => {
       const e = document.querySelector(sel);
       if (!e) return { name, must, missing: true };
       const box = e.getBoundingClientRect();
-      return { name, must, edge,
-               at: Math.round((edge === 'top' ? box.top : box.bottom) + scrollY),
+      const raw = Math.round((edge === 'top' ? box.top : box.bottom) + scrollY);
+      return { name, must, edge, raw, at: raw - banner,
                text: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) };
-    }), WANT);
-    console.log(`\n  ${w} by ${h}, the first screen`);
+    }), [WANT, banner]);
+    console.log(`\n  ${w} by ${h}, the first screen`
+      + (banner ? `  (${banner}px of staging banner taken off; production has none)` : ''));
     r.forEach(x => {
       if (x.missing) {
         worst++;

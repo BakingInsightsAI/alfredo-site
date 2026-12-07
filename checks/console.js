@@ -13,6 +13,7 @@
        BASE=http://127.0.0.1:8806/alfredo-site-staging/ node checks/console.js
 */
 const { chromium } = require('playwright');
+const { stubBeacon } = require('./stub-beacon.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
@@ -36,6 +37,16 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       });
       pg.on('pageerror', (e) => errors.push(String(e).slice(0, 150)));
       pg.on('requestfailed', (req) => failed.push(req.url().slice(0, 110)));
+      /* The analytics beacon only exists on a production build, and this
+         machine refuses the host it is served from, so without the switch
+         every production page reports one failed request and this check
+         reports the machine rather than the site. The switch is opt in:
+         with STUB_BEACON unset nothing is intercepted and the staging
+         build, which carries no beacon, is unaffected either way. It
+         answers that one host with an empty script and nothing else, so a
+         real console error, a hydration mismatch or any other failed
+         request still fails this. */
+      await stubBeacon(pg);
 
       const r = await pg.goto(BASE + p, { waitUntil: 'networkidle' });
       if (!r || r.status() !== 200) { console.log(`    CANNOT READ ${BASE + p}`); process.exit(1); }
