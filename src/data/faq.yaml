@@ -49,6 +49,15 @@ entries:
     section: "what"
     a: "Because your POS only sees what rang through the register. It cannot tell you that guests nearby keep complaining about slow lunches, that an ingredient you use in seven dishes just went up 40 percent, or whether last month's change actually worked. Alfredo can. It connects to the POS system you already use, adds your costs, guests, reviews and the places nearby, and tells you each week what is worth trying. Then it checks back and tells you honestly how it went. Keep your POS. Alfredo makes it more useful."
 
+  # The chatbot objection sits next to the POS objection on purpose: both
+  # are a reader saying "I already have something that does this", and the
+  # answer to both is what Alfredo is connected to rather than what it is
+  # clever at. No AI product or company is named here or anywhere on the
+  # site: the question is about a kind of tool, not a brand.
+  - q: "Why not just ask an AI chatbot?"
+    section: "what"
+    a: "You can, but you would be doing the work. Every week you would export your sales, gather your invoices, copy in your reviews, check the places nearby, and paste it all in. Then you would have to remember what you tried last month and work out yourself whether it worked. A chatbot only knows what you give it, and it can sound sure of a number it made up. Alfredo is already connected to your business. It looks at everything every week, remembers every change you try, checks back on the date you choose, and only uses your own numbers. When it does not know, it says so."
+
   - q: "Does Alfredo replace anyone on my team?"
     section: "what"
     a: "No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."

@@ -50,13 +50,32 @@ const BANNED_PHRASES = [
    the single word list below rather than here, because the rule is that it
    never appears in visible copy at all. */
 
+/* No AI product and no AI company is named anywhere a reader can see.
+   The site answers the chatbot objection by saying what a chatbot is
+   given and what Alfredo is connected to, which is true of every one of
+   them, and which does not date the moment a name changes hands. A name
+   would also read as a comparison the site has not run.
+
+   "AI" itself is not on this list and must not be: the image disclosure
+   on every page says the pictures are AI generated, and the privacy
+   answer promises your data is never used to train AI models. It is the
+   names that are banned, not the two letters.
+
+   Matched whole word and case insensitively, so "Copilot", "copilot"
+   and "CoPilot" are one rule. */
+const AI_NAMES = [
+  'ChatGPT', 'GPT', 'OpenAI', 'Anthropic', 'Claude', 'Gemini', 'Bard',
+  'Copilot', 'Llama', 'Mistral', 'Perplexity', 'Grok', 'DeepSeek',
+  'Midjourney', 'Sora', 'Siri', 'Alexa', 'Watson', 'Cortana',
+];
+
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
   console.log('\n  WORDS, in everything a reader sees, alt text included');
   {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
     const pg = await ctx.newPage();
-    const found = { banned: [], phrase: [], contraction: [], dash: [], arrow: [], caps: [] , braces: [] };
+    const found = { banned: [], phrase: [], contraction: [], dash: [], arrow: [], caps: [] , braces: [], ai: [] };
     for (const p of ALL) {
       await pg.goto(BASE + p, { waitUntil: 'networkidle' });
       await pg.waitForTimeout(400);
@@ -106,6 +125,11 @@ const BANNED_PHRASES = [
         const re = new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
         if (re.test(hay)) found.banned.push(p + ': ' + w);
       });
+      AI_NAMES.forEach(w => {
+        const re = new RegExp('\\b' + w + '\\b', 'i');
+        const m = hay.match(re);
+        if (m) { found.ai.push(p + ': ' + m[0]); }
+      });
       BANNED_PHRASES.forEach(w => {
         const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
         const m = hay.match(re);
@@ -123,6 +147,8 @@ const BANNED_PHRASES = [
     ok(!found.banned.length, 'no banned word on any page' + (found.banned.length ? ': ' + found.banned.join(', ') : ''));
     ok(!found.phrase.length, 'no banned phrase on any page, so no starting point, baseline, fixed number of weeks or counting'
       + (found.phrase.length ? ': ' + found.phrase.join(' | ') : ''));
+    ok(!found.ai.length, 'no AI product or company is named on any page'
+      + (found.ai.length ? ': ' + found.ai.join(', ') : ''));
     ok(!found.contraction.length, 'no contractions' + (found.contraction.length ? ': ' + found.contraction.join(', ') : ''));
     ok(!found.dash.length, 'no em or en dashes' + (found.dash.length ? ': ' + [...new Set(found.dash)].join(', ') : ''));
     ok(!found.arrow.length, 'no arrows' + (found.arrow.length ? ': ' + found.arrow.join(', ') : ''));

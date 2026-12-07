@@ -116,6 +116,15 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         ))}
       </div>
       <p class="note" style="margin-top:18px">{h.examples_note}</p>
+      {/* A coda to the promises, after the note that belongs to them, so
+          the note is still read as a footnote to the four cards and not to
+          this. Same surface and same type as a promise card, one card wide
+          across the page, because it is a fifth thing of the same kind
+          rather than a new section. */}
+      <div class="promise glass glass-solid" style="margin-top:28px">
+        <h3>{h.notbot_heading}</h3>
+        <p>{h.notbot}</p>
+      </div>
     </div>
   </section>
 

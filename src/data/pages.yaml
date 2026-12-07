@@ -16,6 +16,13 @@ honesty:
       body: "Results stay hidden until a test is finished, so nobody calls it early, not even us."
   # Every illustrative thing on the site carries a label, and the one real
   # result carries its own. "Labelled and invented" was untrue of that one.
+  # A coda to the four promises, because the promises are about what
+  # Alfredo will not do with a number and this is about where the number
+  # came from in the first place. It names no AI product and no company:
+  # the reader is being told the difference between a tool that is given
+  # what you paste in and a tool that is connected to the business.
+  notbot_heading: "Not a chatbot guessing."
+  notbot: "A chatbot answers whatever you ask, from whatever you paste in, and it can sound certain when it is not. Alfredo works only from your own numbers, keeps a record of every change you try, and tells you plainly when something did not work or when it is too early to tell."
   examples_note: "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own."
   label_real: "Real client result"
   label_illustrative: "Illustrative example"
