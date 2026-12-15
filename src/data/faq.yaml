@@ -27,23 +27,47 @@ sections:
   - key: "how"
     heading: "How it works with my business"
   - key: "price"
-    heading: "Price and privacy"
+    # v25: privacy moved to the top of the page, so this group is price.
+    # The key is unchanged, so #g-price and every link to it still work.
+    heading: "Price"
 
 entries:
   # In the order a reader meets them, group by group: the plain question
   # before the comparison and before the objection, and inside "How it
   # works" the two things an owner checks first.
-  - q: "What is Alfredo?"
+  # v23. Every answer on this page now opens by answering the question
+  # and naming Alfredo, because an answer is quoted on its own as often as
+  # it is read in place, and "No." or "About two weeks." on its own says
+  # nothing. No fact was added or dropped in the rewriting; the three
+  # answers that changed in substance are the ones Sid wrote out.
+  - q: "What is Alfredo by BakingInsightsAI?"
     section: "what"
-    a: "Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went."
+    a: "Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across every il forno location since October 2026 and was tested with a brewpub."
 
   - q: "Who is Alfredo for?"
     section: "what"
-    a: "Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain."
+    # v29. The six kinds of business named in this answer are the six
+    # pages written for them, so each word is the link to its own page.
+    # A flag rather than the template matching on the question's words:
+    # the question can be reworded without quietly turning the links
+    # off. The answer's own text is untouched, and the structured data
+    # build.py writes from this file carries it as plain text, which is
+    # what the structured data has to be.
+    industry_links: true
+    a: "Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions."
+
+  # v25. Third, in the group a reader meets first, because what happens to
+  # a business's own numbers is not a question about price and it was
+  # being answered at the bottom of the page. The entries are rendered
+  # group by group and the structured data is built from this list in file
+  # order, so third here is third in both.
+  - q: "Is my data private and secure?"
+    section: "what"
+    a: "Yes, and we take it very seriously. Your data belongs to your business. No other customer can ever see it, and it is never sold, never shared, and never used to train AI models. Access is limited to your own team and the few people at Alfredo who need it to run and support your account."
 
   - q: "How is Alfredo different from a restaurant analytics dashboard?"
     section: "what"
-    a: "A dashboard shows you what happened and leaves the next move to you. Alfredo suggests what to try, as one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early."
+    a: "Alfredo tells you what to try, where a dashboard shows you what happened and leaves the next move to you. Alfredo gives you one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early."
 
   - q: "My POS already suggests things. Why add Alfredo?"
     section: "what"
@@ -60,43 +84,40 @@ entries:
 
   - q: "Does Alfredo replace anyone on my team?"
     section: "what"
-    a: "No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."
+    a: "No, Alfredo does not replace anyone on your team. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."
 
   - q: "Does Alfredo work with my POS?"
     section: "how"
-    a: "Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call."
+    a: "Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call."
 
   - q: "How long does setup take?"
     section: "how"
-    a: "About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
+    a: "Alfredo takes about two weeks to set up. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
 
   - q: "What does Alfredo do with my sales data?"
     section: "how"
-    a: "All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
+    a: "Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
 
   - q: "How do I know if a change worked?"
     section: "how"
-    a: "Every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess."
+    a: "Alfredo tells you, because every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess."
 
   - q: "Does Alfredo change my menu or prices on its own?"
     section: "how"
-    a: "No. Alfredo recommends and you decide. Nothing on your menu moves until you say so."
+    a: "No, Alfredo never changes your menu or your prices on its own. Alfredo recommends and you decide. Nothing on your menu moves until you say so."
 
   - q: "Can Alfredo help with menu engineering and food costs?"
     section: "how"
-    a: "Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works."
+    a: "Yes. Recipe costing is included in the House and Group plans: share your recipes and ingredient costs and Alfredo shows what each dish really earns. Alfredo still works on sales alone if you would rather not share costs."
 
   - q: "How much does Alfredo cost?"
     section: "price"
-    a: "Counter is {counter} {unit} for one location, House is {house} {unit} for one to three locations, and Group is {group} {unit} for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group."
+    a: "Alfredo is {counter} {unit} on Counter for one location, {house} {unit} on House for one to three locations, and {group} {unit} on Group for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group."
 
   - q: "Is there a free trial or founding offer?"
     section: "price"
-    a: "The first 10 businesses get every feature, with no limits, free for six months, and {spots} of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged."
+    a: "The first 10 businesses get every feature, with no limits, free for six months, and {spots} of 10 spots are still open. After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change. We only ask for payment details if you choose to continue. If you stop, nothing is charged."
 
-  - q: "Is my data private?"
-    section: "price"
-    a: "Yes. Your data is private to your business. Only you and the Alfredo team can see it, and it is never used for any other customer or to train AI models."
 
 cta_heading: "Still have a question?"
 cta_body: "Ask us directly and we will answer honestly, including when the answer is no. We reply within one business day, and a 30 minute call shows you Alfredo and what you would get from it."

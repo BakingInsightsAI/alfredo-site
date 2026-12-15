@@ -1,0 +1,44 @@
+---
+/* This week: the short list, each row opening on what it is, why it came
+   up and what to try. Lifted out of product.astro in v26.
+
+   `only` names the rows to show, in the order given, matched on the start
+   of each title. Left out, every row in home.yaml is shown, which is what
+   this was before v26 and what it will be again if the list grows back.
+   The data is untouched either way: the home page reads the same five. */
+import { home } from '../../lib/data.js';
+import Logo from '../Logo.astro';
+const { only } = Astro.props;
+const all = home.app.cards;
+const cards = only
+  ? only.map((start) => all.find((c) => c.title.startsWith(start))).filter(Boolean)
+  : all;
+if (only && cards.length !== only.length) {
+  throw new Error('WeeklyList: a row named in `only` is not in home.yaml app.cards');
+}
+---
+<div class="stage">
+  <div class="sh"><span class="sr-only">alfredo</span><Logo /><span>{home.app.updated}</span></div>
+  <div data-rows="one">
+    {cards.map((c, i) => (
+      <>
+        <button class="row" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
+          <span class="t-strong">{c.title}</span>
+          <span>{c.tags.join(', ')}</span>
+        </button>
+        <div class={i === 0 ? 'det open' : 'det'}>
+          <div>
+            <p class="tip"><small>{home.app.what_label}</small>{c.what}</p>
+            <p class="tip"><small>{home.app.why_label}</small>{c.why}</p>
+            <p class="tip"><small>{home.app.try}</small>{c.do}</p>
+            <div class="acts" id={`wa${i}`}>
+              <button class="sb go" type="button" data-try={String(i)}>{home.app.try}</button>
+              <button class="sb" type="button" data-not={String(i)}>Not right now</button>
+            </div>
+          </div>
+        </div>
+      </>
+    ))}
+  </div>
+  <p class="stage-foot">{home.app.label}</p>
+</div>

@@ -273,7 +273,11 @@ app:
 
 # --------------------------------------------------------- 03 the proof
 proof:
-  claim: "Tested with a brewpub and live across a 14 location restaurant chain."
+  # v28. The line is in two halves because the partner's logo sits inside
+  # it, between "every" and "location". The template puts the mark
+  # between them, so the words stay here and the markup stays there.
+  claim_before: "Live across every"
+  claim_after: "location since October 2026. Tested with a brewpub."
   real_label: "From a real client"
   day_one: "On day one, Alfredo found 57 ingredient cost errors."
 
@@ -315,12 +319,34 @@ v15:
   # The price here is the one on the pricing page, in the same words:
   # pages.yaml carries "Less than $3.30 a day" against the $99 tier. One
   # figure, written once the same way, so the two pages cannot drift.
+  # v23. The page used to make the wordmark its heading, which told a
+  # search engine that this page is about the word "alfredo" and nothing
+  # else. The heading is the sentence that says what Alfredo is and what
+  # it costs, and the wordmark is what it always was, a drawing of the
+  # name, now carrying that name as its own label rather than borrowing
+  # the heading's.
+  #
+  # The brand belongs in front of the heading, and there are two ways to
+  # put it there. Which one is used is decided by measurement, not by
+  # preference: see the comment on the hero in index.astro.
+  logo_alt: "Alfredo by BakingInsightsAI"
+  h1_prefix: "Alfredo by BakingInsightsAI:"
+  # The heading after the prefix. Lower case because a colon does not
+  # start a new sentence, and written out rather than computed from
+  # lede_strong so that nothing has to lower case a letter at build time.
+  h1_tail: "your weekly business consultant, for less than $3.30 a day."
   lede_strong: "Your weekly business consultant, for less than $3.30 a day."
   lede: >-
     Alfredo reads your sales, costs, guests, reviews and the places
     nearby, then tells you exactly what to try this week to bring more
     people in and make more from each visit. Built for independent
     restaurants, bars, breweries, cafes, bakeries and food trucks.
+  # v25. One line under the five sources, where a reader has just been
+  # told what Alfredo reads and is most likely to wonder what happens to
+  # it. Short because it sits beside the diagram: the whole promise is on
+  # the questions page and on Why trust it, and this is the part that
+  # answers the question the diagram raises.
+  sources_privacy: "Your data stays private to your business. Never shared, never sold, never used to train AI."
   cta_call: Request a 30 minute call
   cta_think: See how it thinks
   # Between the team line and the offer: the promise the rest of the
@@ -389,14 +415,18 @@ v15:
   # own. `kind` is which of the two growth labels it carries.
   # Illustrative examples, every one.
   scene_findings:
-  - what: Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.
+  # v27. This was the clip's trivia finding over again. A reader who has
+  # just watched the clip meets the same sentence twice, and Reviews is
+  # the one source of the five that feeds nothing. Both are fixed by the
+  # same swap, and the card keeps its place and its label.
+  - what: Guests at places nearby complain about slow lunches. Your reviews praise your speed.
     from:
+    - Reviews
     - Around you
-    - Sales
     lights:
+    - reviews
     - nearby
-    - sales
-    do: Start a Tuesday trivia night.
+    do: Lead your lunch menu and your listing with it.
     kind: in
   - what: More than half of happy hour guests stay for dinner, and spend nearly twice as much.
     from:

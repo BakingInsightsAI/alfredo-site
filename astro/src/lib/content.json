@@ -15,24 +15,30 @@
         },
         {
           "key": "price",
-          "heading": "Price and privacy"
+          "heading": "Price"
         }
       ],
       "entries": [
         {
-          "q": "What is Alfredo?",
+          "q": "What is Alfredo by BakingInsightsAI?",
           "section": "what",
-          "a": "Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went."
+          "a": "Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across every il forno location since October 2026 and was tested with a brewpub."
         },
         {
           "q": "Who is Alfredo for?",
           "section": "what",
-          "a": "Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain."
+          "industry_links": true,
+          "a": "Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions."
+        },
+        {
+          "q": "Is my data private and secure?",
+          "section": "what",
+          "a": "Yes, and we take it very seriously. Your data belongs to your business. No other customer can ever see it, and it is never sold, never shared, and never used to train AI models. Access is limited to your own team and the few people at Alfredo who need it to run and support your account."
         },
         {
           "q": "How is Alfredo different from a restaurant analytics dashboard?",
           "section": "what",
-          "a": "A dashboard shows you what happened and leaves the next move to you. Alfredo suggests what to try, as one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early."
+          "a": "Alfredo tells you what to try, where a dashboard shows you what happened and leaves the next move to you. Alfredo gives you one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early."
         },
         {
           "q": "My POS already suggests things. Why add Alfredo?",
@@ -47,52 +53,47 @@
         {
           "q": "Does Alfredo replace anyone on my team?",
           "section": "what",
-          "a": "No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."
+          "a": "No, Alfredo does not replace anyone on your team. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."
         },
         {
           "q": "Does Alfredo work with my POS?",
           "section": "how",
-          "a": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call."
+          "a": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call."
         },
         {
           "q": "How long does setup take?",
           "section": "how",
-          "a": "About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
+          "a": "Alfredo takes about two weeks to set up. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
         },
         {
           "q": "What does Alfredo do with my sales data?",
           "section": "how",
-          "a": "All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
+          "a": "Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
         },
         {
           "q": "How do I know if a change worked?",
           "section": "how",
-          "a": "Every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess."
+          "a": "Alfredo tells you, because every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess."
         },
         {
           "q": "Does Alfredo change my menu or prices on its own?",
           "section": "how",
-          "a": "No. Alfredo recommends and you decide. Nothing on your menu moves until you say so."
+          "a": "No, Alfredo never changes your menu or your prices on its own. Alfredo recommends and you decide. Nothing on your menu moves until you say so."
         },
         {
           "q": "Can Alfredo help with menu engineering and food costs?",
           "section": "how",
-          "a": "Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works."
+          "a": "Yes. Recipe costing is included in the House and Group plans: share your recipes and ingredient costs and Alfredo shows what each dish really earns. Alfredo still works on sales alone if you would rather not share costs."
         },
         {
           "q": "How much does Alfredo cost?",
           "section": "price",
-          "a": "Counter is $99 a month for one location, House is $199 a month for one to three locations, and Group is $299 a month for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group."
+          "a": "Alfredo is $99 a month on Counter for one location, $199 a month on House for one to three locations, and $299 a month on Group for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group."
         },
         {
           "q": "Is there a free trial or founding offer?",
           "section": "price",
-          "a": "The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged."
-        },
-        {
-          "q": "Is my data private?",
-          "section": "price",
-          "a": "Yes. Your data is private to your business. Only you and the Alfredo team can see it, and it is never used for any other customer or to train AI models."
+          "a": "The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change. We only ask for payment details if you choose to continue. If you stop, nothing is charged."
         }
       ],
       "cta_heading": "Still have a question?",
@@ -439,7 +440,8 @@
         "record_anchor": "#track-record"
       },
       "proof": {
-        "claim": "Tested with a brewpub and live across a 14 location restaurant chain.",
+        "claim_before": "Live across every",
+        "claim_after": "location since October 2026. Tested with a brewpub.",
         "real_label": "From a real client",
         "day_one": "On day one, Alfredo found 57 ingredient cost errors."
       },
@@ -469,8 +471,12 @@
       },
       "v15": {
         "intro_word": "Introducing",
+        "logo_alt": "Alfredo by BakingInsightsAI",
+        "h1_prefix": "Alfredo by BakingInsightsAI:",
+        "h1_tail": "your weekly business consultant, for less than $3.30 a day.",
         "lede_strong": "Your weekly business consultant, for less than $3.30 a day.",
         "lede": "Alfredo reads your sales, costs, guests, reviews and the places nearby, then tells you exactly what to try this week to bring more people in and make more from each visit. Built for independent restaurants, bars, breweries, cafes, bakeries and food trucks.",
+        "sources_privacy": "Your data stays private to your business. Never shared, never sold, never used to train AI.",
         "cta_call": "Request a 30 minute call",
         "cta_think": "See how it thinks",
         "close_checkback": "On the date you choose, Alfredo checks back and tells you honestly whether it worked.",
@@ -546,16 +552,16 @@
         ],
         "scene_findings": [
           {
-            "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
+            "what": "Guests at places nearby complain about slow lunches. Your reviews praise your speed.",
             "from": [
-              "Around you",
-              "Sales"
+              "Reviews",
+              "Around you"
             ],
             "lights": [
-              "nearby",
-              "sales"
+              "reviews",
+              "nearby"
             ],
-            "do": "Start a Tuesday trivia night.",
+            "do": "Lead your lunch menu and your listing with it.",
             "kind": "in"
           },
           {
@@ -857,11 +863,167 @@
         ]
       }
     },
+    "industries": {
+      "closing": "Alfredo works with the POS system you already use. You approve every change, and each one ends with a verdict: Worked, No effect, Backfired, or Not enough information. The first 10 businesses get every feature, with no limits, free for six months.",
+      "looks_at_heading": "What Alfredo looks at",
+      "try_label": "Try this:",
+      "label_illustrative": "Illustrative example",
+      "crumb_home": "Home",
+      "pages": [
+        {
+          "key": "restaurants",
+          "output": "restaurants.html",
+          "footer_word": "restaurants",
+          "title": "Restaurant analytics for independent restaurants | Alfredo by BakingInsightsAI",
+          "heading": "Alfredo for independent restaurants",
+          "lead": "Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.",
+          "description": "Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.",
+          "looks_at": [
+            "Menu items that sell and earn the most",
+            "Regulars who have gone quiet",
+            "What nearby reviews praise or criticize"
+          ],
+          "examples": [
+            {
+              "what": "Nearby reviews mention slow lunch service, and yours praise speed.",
+              "do": "feature your quick lunch service."
+            },
+            {
+              "what": "Avocado costs went up 40 percent this month, and it is in seven dishes.",
+              "do": "pair your avocado dishes with a side or a drink as a combo."
+            }
+          ]
+        },
+        {
+          "key": "bars",
+          "output": "bars.html",
+          "footer_word": "bars",
+          "title": "Analytics for bars and cocktail lounges | Alfredo by BakingInsightsAI",
+          "heading": "Alfredo for independent bars",
+          "lead": "Alfredo helps independent bars bring more guests through the door and keep more of what they make.",
+          "description": "Alfredo helps independent bars bring more guests through the door and keep more of what they make.",
+          "looks_at": [
+            "Which nights and drinks to promote",
+            "What each drink earns",
+            "What guests praise at nearby bars"
+          ],
+          "examples": [
+            {
+              "what": "Guests nearby praise live music, and your live music nights draw more orders.",
+              "do": "promote them."
+            },
+            {
+              "what": "Happy hour fills the bar, but few guests stay for dinner.",
+              "do": "add a happy hour bite that leads into the dinner menu."
+            }
+          ]
+        },
+        {
+          "key": "breweries",
+          "output": "breweries.html",
+          "footer_word": "breweries",
+          "title": "Analytics for breweries and taprooms | Alfredo by BakingInsightsAI",
+          "heading": "Alfredo for breweries and taprooms",
+          "lead": "Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.",
+          "description": "Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.",
+          "looks_at": [
+            "Tap list performance",
+            "What each pour earns",
+            "What guests ask for at nearby taprooms"
+          ],
+          "examples": [
+            {
+              "what": "Guests at nearby taprooms ask for more nonalcoholic choices, and you already serve them.",
+              "do": "feature them on the tap list."
+            },
+            {
+              "what": "Your pale ale earns more per pour than your IPA and sells nearly as well.",
+              "do": "feature the pale ale."
+            }
+          ]
+        },
+        {
+          "key": "cafes",
+          "output": "cafes.html",
+          "footer_word": "cafes",
+          "title": "Analytics for independent cafes and coffee shops | Alfredo by BakingInsightsAI",
+          "heading": "Alfredo for independent cafes",
+          "lead": "Alfredo helps independent cafes decide what to feature and which items to pair.",
+          "description": "Alfredo helps independent cafes decide what to feature and which items to pair.",
+          "looks_at": [
+            "Sales by hour",
+            "Items ordered together",
+            "What guests ask for at nearby cafes"
+          ],
+          "examples": [
+            {
+              "what": "Guests at nearby cafes ask for more dairy free drinks, and you already offer them.",
+              "do": "feature them on the menu."
+            },
+            {
+              "what": "Latte drinkers often order a croissant, but the menu never suggests the pairing.",
+              "do": "suggest a croissant with each latte."
+            }
+          ]
+        },
+        {
+          "key": "bakeries",
+          "output": "bakeries.html",
+          "footer_word": "bakeries",
+          "title": "Analytics for independent bakeries and dessert shops | Alfredo by BakingInsightsAI",
+          "heading": "Alfredo for independent bakeries",
+          "lead": "Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.",
+          "description": "Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.",
+          "looks_at": [
+            "Item sales by day",
+            "What each item earns",
+            "What guests ask for at nearby bakeries"
+          ],
+          "examples": [
+            {
+              "what": "Guests at nearby bakeries ask for dairy free desserts, and you already make them.",
+              "do": "give them more visibility."
+            },
+            {
+              "what": "Chocolate cake earns more per sale than almond cake and sells nearly as well.",
+              "do": "feature it this week."
+            }
+          ]
+        },
+        {
+          "key": "food-trucks",
+          "output": "food-trucks.html",
+          "footer_word": "food trucks",
+          "title": "Analytics for food trucks | Alfredo by BakingInsightsAI",
+          "heading": "Alfredo for food trucks",
+          "lead": "Alfredo helps food truck owners see which items earn the most and what guests nearby want.",
+          "description": "Alfredo helps food truck owners see which items earn the most and what guests nearby want.",
+          "looks_at": [
+            "Sales by item and day",
+            "What each order earns",
+            "Places nearby and their reviews"
+          ],
+          "examples": [
+            {
+              "what": "Nearby reviews praise quick lunch options, and your most popular wrap is quick to serve.",
+              "do": "highlight it on your lunch menu."
+            },
+            {
+              "what": "Your chicken wrap earns more per order than your steak wrap and sells nearly as well.",
+              "do": "give it more visibility."
+            }
+          ]
+        }
+      ]
+    },
     "pages": {
       "honesty": {
         "eyebrow": "The numbers rule",
         "heading": "We do not make up numbers.",
         "subline": "Every suggestion you try stays on the record, with the date you chose and an honest answer.",
+        "ilforno_href": "https://www.ilfornotr.com",
+        "ilforno_heading": "Running live at il forno.",
+        "ilforno_body": "Every il forno location has run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so.",
         "promises_heading": "Our four promises",
         "promises": [
           {
@@ -881,6 +1043,8 @@
             "body": "Results stay hidden until a test is finished, so nobody calls it early, not even us."
           }
         ],
+        "privacy_heading": "Your data stays yours.",
+        "privacy": "Your data belongs to your business, and we take protecting it very seriously. No other customer can ever see it. It is never sold, never shared, and never used to train AI models. Only your own team and the few people at Alfredo who need it to run and support your account can access it.",
         "notbot_heading": "Not a chatbot guessing.",
         "notbot": "A chatbot answers whatever you ask, from whatever you paste in, and it can sound certain when it is not. Alfredo works only from your own numbers, keeps a record of every change you try, and tells you plainly when something did not work or when it is too early to tell.",
         "examples_note": "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own.",
@@ -1030,7 +1194,7 @@
         "more_lead": "More than ten locations?",
         "more_link": "Talk to us",
         "more_tail": "and we will put together an arrangement that fits your group, with a straight number.",
-        "proof": "Tested with a brewpub and live across a 14 location restaurant chain.",
+        "proof": "Live across every il forno location since October 2026. Tested with a brewpub.",
         "plan_details": "See what is included",
         "compare_eyebrow": "For comparison",
         "compare_heading": "What the same ground costs elsewhere",
@@ -1104,7 +1268,7 @@
       "where_eyebrow": "Where we are",
       "where_heading": "Early, and honest about it.",
       "where": [
-        "Tested with a brewpub and live across a 14 location restaurant chain.",
+        "Live across every il forno location since October 2026. Tested with a brewpub.",
         "Patent pending with the USPTO.",
         "Now taking on a small number of partners, and we work with each of them directly."
       ],
@@ -1161,13 +1325,13 @@
     "product": {
       "intro": {
         "eyebrow": "What it does",
-        "heading": "What Alfredo finds, one part at a time.",
+        "heading": "Everything Alfredo does, in one place.",
         "lede": "Every finding comes with what to do about it. You decide. Alfredo keeps the record.",
         "nav_label": "Chapters"
       },
       "label": "Illustrative example",
       "hero_sources_label": "What Alfredo reads, every week",
-      "demo_note": "Interactive preview with illustrative numbers. Nothing is saved.",
+      "demo_note": "Illustrative numbers. Nothing is saved.",
       "overview": {
         "eyebrow": "Everything in one place",
         "heading": "What Alfredo looks at.",
@@ -1603,8 +1767,95 @@
       "close": {
         "heading": "See what Alfredo finds in your numbers.",
         "body": "A short conversation about what Alfredo could help you try.",
-        "cta": "Request a demo",
+        "cta": "Request a 30 minute call",
         "cta_href": "pilot.html#pilot"
+      },
+      "week_intro": "You choose what to try and when to check back.",
+      "outcomes": {
+        "eyebrow": "What Alfredo looks after",
+        "heading": "Four jobs, one place.",
+        "nav_label": "What Alfredo looks after",
+        "tabs": [
+          {
+            "key": "guests-in",
+            "stage": "around",
+            "name": "Bring more guests in",
+            "lede": "The places around you, who has gone quiet, and what reviews say about you and the places nearby.",
+            "also": "Also in here: guests who stopped coming, your reviews next to nearby places, busy times around you."
+          },
+          {
+            "key": "sales",
+            "stage": "menu",
+            "name": "Grow sales",
+            "lede": "A menu built around what sells and what earns, and the pairs guests already order together.",
+            "also": "Also in here: pairings guests already choose, sales by item, hour and day."
+          },
+          {
+            "key": "margins",
+            "stage": "discounts",
+            "name": "Protect margins",
+            "lede": "The money that leaves without a discount, and the costs that quietly went up.",
+            "also": "Also in here: ingredient costs to confirm, what each dish really earns."
+          },
+          {
+            "key": "works",
+            "stage": "track-record",
+            "name": "Know what works",
+            "lede": "Every change you try ends in one of four answers, including the ones that did not work.",
+            "also": "Also in here: your record of every change, baselines from before the change, a check back date you choose."
+          }
+        ]
+      },
+      "full_list": {
+        "eyebrow": "Everything in Alfredo",
+        "heading": "The full list, in one look.",
+        "foot": "Request a call and we will walk through the ones that matter to your business.",
+        "items": [
+          {
+            "name": "This week",
+            "line": "A short list of changes worth trying"
+          },
+          {
+            "name": "Track record",
+            "line": "Every change ends in one of four answers"
+          },
+          {
+            "name": "Around you",
+            "line": "Places nearby and when your area is busy"
+          },
+          {
+            "name": "Guests",
+            "line": "Regulars, and who has gone quiet"
+          },
+          {
+            "name": "Reviews",
+            "line": "Yours, next to the places down the street"
+          },
+          {
+            "name": "Costs",
+            "line": "Ingredient prices that quietly went up"
+          },
+          {
+            "name": "Discounts",
+            "line": "Money off list prices, recorded or not"
+          },
+          {
+            "name": "Pairings",
+            "line": "What guests already order together"
+          },
+          {
+            "name": "Menu",
+            "line": "Feature what sells and earns"
+          },
+          {
+            "name": "Recipe costing",
+            "line": "What each dish really earns"
+          },
+          {
+            "name": "Ask it anything",
+            "line": "Ask in plain words, get a plain answer"
+          }
+        ]
       }
     },
     "record": {
@@ -1673,7 +1924,7 @@
         "spots_tail": "spots open"
       },
       "footer_line": "© 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers.",
-      "image_disclosure": "Images are AI generated for illustration. No person or business shown is real.",
+      "image_disclosure": "Example findings and numbers are illustrative and do not show a real business. Interface images are AI generated for illustration.",
       "contact": {
         "email": "contact@bakinginsightsai.com",
         "instagram": "@alfredobybia",
@@ -1710,7 +1961,7 @@
           "output": "index.html",
           "legacy": false,
           "title": "Restaurant analytics | Alfredo by BakingInsightsAI",
-          "description": "Alfredo puts your sales, costs, guests, reviews and the places nearby together and finds what is worth acting on, then says honestly how it went.",
+          "description": "Alfredo reads your sales, costs, guests, reviews and nearby places, and tells you what to try each week. For independent restaurants, bars and cafes.",
           "next": {
             "label": "What Alfredo does",
             "href": "product.html"
@@ -1762,7 +2013,7 @@
           "output": "pilot.html",
           "legacy": false,
           "title": "About us | Alfredo by BakingInsightsAI",
-          "description": "Why Alfredo exists, who it is built with, and where it is today. Tested with a brewpub, and live across a 14 location restaurant chain.",
+          "description": "Why Alfredo exists, who it is built with, and where it is today. Tested with a brewpub, and live across every il forno location since October 2026.",
           "next": {
             "label": "What it costs",
             "href": "pricing.html"
@@ -1836,6 +2087,12 @@
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}"
       ]
     },
+    "pilot.html": {
+      "canonical": "https://bakinginsightsai.com/pilot.html",
+      "jsonld": [
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}"
+      ]
+    },
     "pricing.html": {
       "canonical": "https://bakinginsightsai.com/pricing.html",
       "jsonld": [
@@ -1847,13 +2104,49 @@
       "canonical": "https://bakinginsightsai.com/faq.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Who is Alfredo for?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How is Alfredo different from a restaurant analytics dashboard?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"A dashboard shows you what happened and leaves the next move to you. Alfredo suggests what to try, as one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"My POS already suggests things. Why add Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Because your POS only sees what rang through the register. It cannot tell you that guests nearby keep complaining about slow lunches, that an ingredient you use in seven dishes just went up 40 percent, or whether last month's change actually worked. Alfredo can. It connects to the POS system you already use, adds your costs, guests, reviews and the places nearby, and tells you each week what is worth trying. Then it checks back and tells you honestly how it went. Keep your POS. Alfredo makes it more useful.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Why not just ask an AI chatbot?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"You can, but you would be doing the work. Every week you would export your sales, gather your invoices, copy in your reviews, check the places nearby, and paste it all in. Then you would have to remember what you tried last month and work out yourself whether it worked. A chatbot only knows what you give it, and it can sound sure of a number it made up. Alfredo is already connected to your business. It looks at everything every week, remembers every change you try, checks back on the date you choose, and only uses your own numbers. When it does not know, it says so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo replace anyone on my team?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo work with my POS?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does setup take?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What does Alfredo do with my sales data?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I know if a change worked?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo change my menu or prices on its own?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No. Alfredo recommends and you decide. Nothing on your menu moves until you say so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo help with menu engineering and food costs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much does Alfredo cost?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Counter is $99 a month for one location, House is $199 a month for one to three locations, and Group is $299 a month for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is there a free trial or founding offer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data private?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. Your data is private to your business. Only you and the Alfredo team can see it, and it is never used for any other customer or to train AI models.\"\n      }\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is Alfredo by BakingInsightsAI?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across every il forno location since October 2026 and was tested with a brewpub.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Who is Alfredo for?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data private and secure?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, and we take it very seriously. Your data belongs to your business. No other customer can ever see it, and it is never sold, never shared, and never used to train AI models. Access is limited to your own team and the few people at Alfredo who need it to run and support your account.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How is Alfredo different from a restaurant analytics dashboard?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo tells you what to try, where a dashboard shows you what happened and leaves the next move to you. Alfredo gives you one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"My POS already suggests things. Why add Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Because your POS only sees what rang through the register. It cannot tell you that guests nearby keep complaining about slow lunches, that an ingredient you use in seven dishes just went up 40 percent, or whether last month's change actually worked. Alfredo can. It connects to the POS system you already use, adds your costs, guests, reviews and the places nearby, and tells you each week what is worth trying. Then it checks back and tells you honestly how it went. Keep your POS. Alfredo makes it more useful.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Why not just ask an AI chatbot?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"You can, but you would be doing the work. Every week you would export your sales, gather your invoices, copy in your reviews, check the places nearby, and paste it all in. Then you would have to remember what you tried last month and work out yourself whether it worked. A chatbot only knows what you give it, and it can sound sure of a number it made up. Alfredo is already connected to your business. It looks at everything every week, remembers every change you try, checks back on the date you choose, and only uses your own numbers. When it does not know, it says so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo replace anyone on my team?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Alfredo does not replace anyone on your team. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo work with my POS?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does setup take?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo takes about two weeks to set up. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What does Alfredo do with my sales data?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I know if a change worked?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo tells you, because every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo change my menu or prices on its own?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Alfredo never changes your menu or your prices on its own. Alfredo recommends and you decide. Nothing on your menu moves until you say so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo help with menu engineering and food costs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. Recipe costing is included in the House and Group plans: share your recipes and ingredient costs and Alfredo shows what each dish really earns. Alfredo still works on sales alone if you would rather not share costs.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much does Alfredo cost?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is $99 a month on Counter for one location, $199 a month on House for one to three locations, and $299 a month on Group for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is there a free trial or founding offer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change. We only ask for payment details if you choose to continue. If you stop, nothing is charged.\"\n      }\n    }\n  ]\n}"
       ]
     },
-    "pilot.html": {
-      "canonical": "https://bakinginsightsai.com/pilot.html",
+    "restaurants.html": {
+      "canonical": "https://bakinginsightsai.com/restaurants.html",
       "jsonld": [
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent restaurants\",\n      \"item\": \"https://bakinginsightsai.com/restaurants.html\"\n    }\n  ]\n}"
+      ]
+    },
+    "bars.html": {
+      "canonical": "https://bakinginsightsai.com/bars.html",
+      "jsonld": [
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent bars\",\n      \"item\": \"https://bakinginsightsai.com/bars.html\"\n    }\n  ]\n}"
+      ]
+    },
+    "breweries.html": {
+      "canonical": "https://bakinginsightsai.com/breweries.html",
+      "jsonld": [
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for breweries and taprooms\",\n      \"item\": \"https://bakinginsightsai.com/breweries.html\"\n    }\n  ]\n}"
+      ]
+    },
+    "cafes.html": {
+      "canonical": "https://bakinginsightsai.com/cafes.html",
+      "jsonld": [
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent cafes\",\n      \"item\": \"https://bakinginsightsai.com/cafes.html\"\n    }\n  ]\n}"
+      ]
+    },
+    "bakeries.html": {
+      "canonical": "https://bakinginsightsai.com/bakeries.html",
+      "jsonld": [
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent bakeries\",\n      \"item\": \"https://bakinginsightsai.com/bakeries.html\"\n    }\n  ]\n}"
+      ]
+    },
+    "food-trucks.html": {
+      "canonical": "https://bakinginsightsai.com/food-trucks.html",
+      "jsonld": [
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for food trucks\",\n      \"item\": \"https://bakinginsightsai.com/food-trucks.html\"\n    }\n  ]\n}"
       ]
     }
   }

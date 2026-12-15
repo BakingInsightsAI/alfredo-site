@@ -11,5 +11,5 @@
    YAML says is what the page says, with nothing in between. */
 import content from './content.json';
 
-export const { site, home, product, pages, pilot, record, faq } = content.data;
+export const { site, home, product, pages, pilot, record, faq, industries } = content.data;
 export const perPage = content.pages;

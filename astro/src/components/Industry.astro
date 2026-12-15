@@ -1,0 +1,76 @@
+---
+/* One business type's page, built from industries.yaml.
+
+   Six pages, one shape: the heading and the opening line, the three
+   things Alfredo looks at there, two examples of what it finds, and the
+   same closing paragraph and call on all six. Nothing here is a new
+   component. The hero is the .phero every page but home already uses,
+   the examples are the card the pairing story on Why trust it uses, the
+   Try this inside them is the .tip the product page uses, and the label
+   under each one is the .card-label that every invented example on this
+   site carries.
+
+   The examples are invented, so each one says so, per card rather than
+   once under both: a single label over a pair is how a real result ends
+   up sitting under a line saying it was made up. */
+import V15 from '../layouts/V15.astro';
+import { site, industries } from '../lib/data.js';
+
+const { page: key } = Astro.props;
+const p = industries.pages.find((x) => x.key === key);
+---
+<V15 output={p.output}>
+
+  {/* The hero is the .phero-grid every page but home uses: the heading
+      and the opening line on the left, and one card beside them. What
+      goes in that card here is the three things Alfredo looks at for this
+      kind of business, which is the first thing the reader wants and the
+      thing that is different on each of the six pages.
+
+      Put under the hero instead, as a heading and a list down the left,
+      the hero was half an empty column at 1440: checks/heroes.js measured
+      45 to 49 per cent of its width unused against 30 allowed, on all six
+      pages. This is the same component the other heroes use, holding the
+      content that was already going to be there. */}
+  <section class="phero band">
+    <div class="wrap phero-grid">
+      <div>
+        <h1>{p.heading}</h1>
+        <p class="lede" style="margin-top:14px">{p.lead}</p>
+      </div>
+      <aside class="hero-vis">
+        <div class="glass glass-solid" style="padding:22px;border-radius:18px">
+          <h2 class="t-h3">{industries.looks_at_heading}</h2>
+          <ul class="looks">
+            {p.looks_at.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <div class="grid2" style="margin-top:0">
+        {p.examples.map((e) => (
+          <div class="ixcard glass glass-solid" style="padding:22px;border-radius:18px">
+            <p class="t-h3">{e.what}</p>
+            {/* .tip is the product page's Try this block, and there it sits
+                inside the dark app screen, so its label is set in the
+                stage's muted ink. On a card in the page's own theme that
+                colour is wrong: in light it measured 1.89 against a floor
+                of 4.5. .ixcard puts the label back on the page's own
+                muted ink, which is what every other label on a card here
+                uses. */}
+            <p class="tip" style="margin:14px 0 0"><small>{industries.try_label}</small>{e.do}</p>
+            <p class="t-label card-label">{industries.label_illustrative}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="t-body measure" style="margin-top:28px">{industries.closing}</p>
+      <p style="margin-top:20px"><a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a></p>
+    </div>
+  </section>
+
+</V15>

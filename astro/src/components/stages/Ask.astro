@@ -1,0 +1,29 @@
+---
+/* Ask it anything: a question in plain words, an answer in plain words.
+
+   Off the product page since v26 and kept here on purpose. See the
+   README beside this file. */
+import { product } from '../../lib/data.js';
+const p = product;
+const byId = Object.fromEntries(p.chapters.map((c) => [c.id, c]));
+const costs = byId.costs, disc = byId.discounts;
+/* The three questions this stage offers. The first is the one in the
+   YAML; the other two are the questions the weekly list already answers,
+   asked in the owner's words, so no new claim is made. */
+const asks = [
+  { q: p.ask.question, a: p.ask.answer },
+  { q: 'Which dishes stopped paying for themselves?', a: costs.flags[0].note },
+  { q: 'Are my discounts under control?', a: disc.body + ' ' + disc.rows[0].note },
+];
+---
+<div class="stage">
+  <div class="chat" id="chat-log">
+    {/* The reply, not the part's own paragraph said again. */}
+    <p class="bub al">{p.ask.answer}</p>
+  </div>
+  <div class="qs" id="qs">
+    {asks.map((a) => (
+      <button class="sb" type="button" data-question={a.q} data-answer={a.a}>{a.q}</button>
+    ))}
+  </div>
+</div>

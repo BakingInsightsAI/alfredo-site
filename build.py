@@ -172,6 +172,33 @@ def in_story_order(site):
     return [by_key[k] for k in STORY]
 
 
+def industry_pages(data):
+    """The six business type pages, as page records like the story's.
+
+    They are deliberately not in site.yaml's `pages`: that list is the
+    story, and in_story_order fails the build the moment it and STORY
+    disagree, which is the guard that keeps the chapter order honest. A
+    landing page a reader arrives on from a search is not a chapter, so it
+    gets its own list and the same shape, and everything that walks pages
+    walks both.
+    """
+    return [
+        {
+            "key": entry["key"],
+            "output": entry["output"],
+            "title": entry["title"],
+            "description": entry["description"],
+            "industry": True,
+        }
+        for entry in data["industries"]["pages"]
+    ]
+
+
+def all_pages(data):
+    """Every page with an address, story first, in the order they are served."""
+    return in_story_order(data["site"]) + industry_pages(data)
+
+
 def page_url(site, page):
     """The absolute address of a page. The home page is the bare domain."""
     base = site["site_url"].rstrip("/")
@@ -212,6 +239,25 @@ def organization_ld(site):
         "sameAs": [
             site["contact"]["instagram_href"],
             site["contact"]["facebook_href"],
+        ],
+    }
+
+
+def breadcrumb_ld(site, page):
+    """Home, then this page. Two items, which is the whole of the trail.
+
+    An industry page hangs straight off the home page: there is no middle
+    level to invent, and inventing one would describe a structure the site
+    does not have.
+    """
+    base = site["site_url"].rstrip("/")
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": page["crumb_home"], "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": page["heading"],
+             "item": f"{base}/{page['output']}"},
         ],
     }
 
@@ -284,25 +330,62 @@ def blocks_for(key, data, page):
         out.append(software_ld(site, data["pages"]["pricing"], page_url(site, pricing_page)))
     if key == "faq":
         out.append(faq_ld(data["faq"]))
+    entry = next((e for e in data["industries"]["pages"] if e["key"] == key), None)
+    if entry is not None:
+        out.append(breadcrumb_ld(site, dict(entry, crumb_home=data["industries"]["crumb_home"])))
     return [ld(b) for b in out]
 
 
 # ----------------------------------------------------------- the machine files
 
+# The crawlers production names one by one.
+#
+# A bare "User-agent: *  Allow: /" already permits every one of these, so
+# none of this grants access that was not there. What it does is say so
+# out loud: several of these read a file looking for their own name and
+# treat its absence as a reason to be careful, and a search or answer
+# engine that is unsure is one that leaves the site out. Naming them is
+# the only way to be unambiguous to a reader that only looks for itself.
+#
+# Grouped by what they are for, which is also the order a person reading
+# the file would want them in: search, then the answer engines, then the
+# two that govern whether a page may be used for training and the one
+# Apple uses for both.
+#
+# This is the one place on the site where naming a product is right, and
+# the copy rule that bans it says so: these are user agent strings in a
+# machine file, not words in a sentence a reader meets.
+CRAWLERS = [
+    ("Search", ["Googlebot", "Bingbot"]),
+    ("Answer engines", ["GPTBot", "OAI-SearchBot", "ChatGPT-User",
+                        "ClaudeBot", "Claude-User", "Claude-SearchBot",
+                        "PerplexityBot", "Perplexity-User"]),
+    ("Training and Apple", ["Google-Extended", "Applebot", "Applebot-Extended"]),
+]
+
+
 def robots_txt(site):
-    """Staging stays shut. Production opens, and points at the sitemap."""
+    """Staging stays shut. Production opens, and points at the sitemap.
+
+    Staging is unchanged and must stay that way: one line, everything
+    disallowed, no sitemap named. A staging site that is indexable
+    competes with the real one for the same words.
+    """
     if site.get("staging"):
         return "User-agent: *\nDisallow: /\n"
-    return (
-        "User-agent: *\n"
-        "Allow: /\n"
-        "\n"
-        f"Sitemap: {site['site_url'].rstrip('/')}/sitemap.xml\n"
-    )
+    out = ["User-agent: *", "Allow: /", ""]
+    for label, agents in CRAWLERS:
+        out.append(f"# {label}")
+        for agent in agents:
+            out.append(f"User-agent: {agent}")
+            out.append("Allow: /")
+            out.append("")
+    out.append(f"Sitemap: {site['site_url'].rstrip('/')}/sitemap.xml")
+    return "\n".join(out) + "\n"
 
 
-def sitemap_xml(site):
-    """The six pages a reader can land on.
+def sitemap_xml(data):
+    """Every page a reader can land on: the story, then the six industry pages.
 
     The redirect stubs are left out on purpose: board.html, menu.html and
     intel.html exist so old links keep working, and listing a redirect in a
@@ -310,9 +393,10 @@ def sitemap_xml(site):
     because a date from the clock would make this file drift on its own and
     the --check run would fail tomorrow for no reason.
     """
+    site = data["site"]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for page in in_story_order(site):
+    for page in all_pages(data):
         lines.append("  <url>")
         lines.append(f"    <loc>{page_url(site, page)}</loc>")
         lines.append("  </url>")
@@ -343,7 +427,7 @@ def llms_txt(data):
     out = [
         f"# {site['brand_name']}",
         "",
-        f"> {site['plain_sentence']}",
+        f"> {data['faq']['entries'][0]['a'].split('. ')[0]}.",
         "",
         "Alfredo is for restaurants, bars, breweries, cafes, bakeries and food",
         "trucks that ring their sales through a POS. It puts your sales, costs,",
@@ -359,12 +443,29 @@ def llms_txt(data):
         "Alfredo connects to the POS system you already use, with no new hardware and",
         "no staff training.",
         "",
+        "Customer data is private to each business. It is never sold, never shared, and",
+        "never used to train AI models. Access is limited to the customer's own team and",
+        "the Alfredo staff who run and support the account.",
+        "",
         "## Pages",
         "",
     ]
     for page in in_story_order(site):
         key = page["key"]
         out.append(f"- [{page['title'].split(' | ')[0]}]({page_url(site, page)}): {blurb[key]}")
+    out += [
+        "",
+        "## For your kind of business",
+        "",
+        "One page each, with what Alfredo looks at there and two examples of"
+        " the kind of thing it finds.",
+        "",
+    ]
+    for entry in data["industries"]["pages"]:
+        out.append(
+            f"- [{entry['heading']}]"
+            f"({site['site_url'].rstrip('/')}/{entry['output']}): {entry['lead']}"
+        )
     out += [
         "",
         "## Pricing",
@@ -413,7 +514,7 @@ def render_all(data):
     # still built through blocks_for, and tools/export.py hands that to the
     # Astro build.
     rendered["robots.txt"] = robots_txt(site)
-    rendered["sitemap.xml"] = sitemap_xml(site)
+    rendered["sitemap.xml"] = sitemap_xml(data)
     rendered["llms.txt"] = llms_txt(data)
     return rendered
 

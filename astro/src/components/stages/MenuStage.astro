@@ -1,0 +1,37 @@
+---
+/* Menu: feature what sells and earns, move the rest down, then approve.
+   Lifted out of product.astro in v26, unchanged. */
+import { product, home } from '../../lib/data.js';
+const p = product;
+const menu = Object.fromEntries(p.chapters.map((c) => [c.id, c])).menu;
+/* The Try this line in product.yaml is "Move the fish tacos to the top of
+   the menu", which is the weekly list row of the same name said a second
+   time. v26 takes that row off This week, so on the product page the line
+   is a suggestion about something a reader can no longer see, the same
+   way the Discounts stage's "Also this week" was. `showTry` leaves it out
+   there and keeps it everywhere else; the copy is untouched in the YAML
+   and the stage is unchanged wherever the row is on the page with it. */
+const { showTry = true } = Astro.props;
+---
+<div class="stage">
+  <div class="sh"><span>{menu.name}</span><span>{p.label}</span></div>
+  {/* "Menu score 68" and "$17.50 together" were two figures with
+      nothing in product.yaml saying what they measure or cover.
+      A number a reader cannot interpret is not information. */}
+  <p class="t-strong">{menu.score_note}</p>
+  {menu.finding && <p class="t-body measure" style="margin-top:10px">{menu.finding}</p>}
+  <div id="mn">
+    {menu.rows.map((r, i) => (
+      <button class="mi" type="button" aria-pressed={i < 2 ? 'true' : 'false'}>
+        <span>{`${r.name}, ${r.price}`}</span>
+        <span class={i < 2 ? 'tag f' : 'tag'} data-on={menu.featured_state} data-off={menu.demoted_state}>
+          {i < 2 ? menu.featured_state : menu.demoted_state}
+        </span>
+      </button>
+    ))}
+  </div>
+  {showTry && menu.try && <p class="tip" style="margin:16px 0 0"><small>{home.app.try}</small>{menu.try}</p>}
+  <div class="acts"><button class="sb go" type="button" id="mnOk">{menu.approve}</button></div>
+  <p class="stage-foot" id="mnMsg" data-dirty="Not saved yet. Approve when it looks right."
+     data-approved={menu.approved}>{`${menu.feature} or ${menu.demote.toLowerCase()}, then approve.`}</p>
+</div>

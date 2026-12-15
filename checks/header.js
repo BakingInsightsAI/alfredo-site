@@ -25,17 +25,22 @@
 
        node checks/header.js
        BASE=.../ node checks/header.js                            */
-const { chromium } = require('playwright');
-const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+const { ENGINE, launch } = require('./engine.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
+const PAGES = ALL_PAGES();
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
 
 (async () => {
-  const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
-  for (const [w, h, phone] of [[390, 844, true], [1440, 900, false]]) {
+  const b = await launch();
+  console.log(`  engine: ${ENGINE}`);
+  /* v27. Four phone widths rather than one. The header is three things
+     in a row now, one of them a word in a pill, and 390 is the widest of
+     the four phones this site is actually opened on: a label that fits
+     at 390 can still be the thing that pushes the row apart at 320. */
+  for (const [w, h, phone] of [[320, 700, true], [360, 780, true], [390, 844, true], [430, 932, true], [1440, 900, false]]) {
     console.log(`\n  ${w} BY ${h}`);
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone });
     const pg = await ctx.newPage();
@@ -117,6 +122,6 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     await ctx.close();
   }
   await b.close();
-  console.log(bad ? `\n  ${bad} HEADER FAULT(S)` : '\n  the header is one clean row at both sizes, on every page');
+  console.log(bad ? `\n  ${bad} HEADER FAULT(S)` : '\n  the header is one clean row at every size, on every page');
   process.exit(bad ? 1 : 0);
 })();

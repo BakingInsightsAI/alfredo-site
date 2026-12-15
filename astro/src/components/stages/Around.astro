@@ -1,0 +1,35 @@
+---
+/* Around you: the busy hours chart, the notes from nearby, and the
+   suggestion. Lifted out of product.astro in v26, unchanged. */
+import { product, home } from '../../lib/data.js';
+const p = product;
+const around = p.around;
+---
+<div class="stage" id="areaStage" data-fill>
+  <div class="sh"><span>{around.stage_label}</span><span>{p.label}</span></div>
+  <div class="area">
+    {around.hours.map((h, i) => (
+      <div class={`col${around.gap.includes(i) ? ' gap' : ''}`}>
+        <div class="a" style={`height:${around.area[i]}%`}></div>
+        <div class="y" style={`height:${around.you[i]}%`}></div>
+      </div>
+    ))}
+    <span class="gapnote" style="left:4%">{around.gap_note}</span>
+  </div>
+  {/* What the chart is drawn from, so it does not read as the
+      sales of the places nearby, which it is not. */}
+  <p class="note" style="margin-top:10px">{around.chart_note}</p>
+  <div class="hrs" aria-hidden="true">{around.hours.map((h) => <span>{h}</span>)}</div>
+  <p class="legend2">
+    <span><i style="background:rgba(249,196,125,.35)"></i>{around.area_label}</span>
+    <span><i style="background:var(--rasp)"></i>{around.you_label}</span>
+  </p>
+  <p class="sr-only">{`${around.area_label} against ${around.you_label}, hour by hour. ${around.gap_note}.`}</p>
+  <div class="near">
+    {around.nearby.map((n) => (
+      <div class="np"><span>{n.name}</span><span>{n.says}</span></div>
+    ))}
+  </div>
+  {around.finding && <p class="t-body measure" style="margin-top:16px">{around.finding}</p>}
+  <div class="tip" style="margin:16px 0 0"><small>{around.try_label}</small>{around.try}</div>
+</div>

@@ -78,7 +78,10 @@ bash "$HERE/prodshape.sh" >/dev/null   # the production shaped copy the last che
 # prodshape rebuilds that tree from scratch, which takes the light copy
 # of it with it. So the copy is made here, after, rather than by whoever
 # called this: the speed gate reads it two steps later.
-if [ "$THEME" = light ]; then bash "$HERE/lightcopy.sh" >/dev/null; fi
+# A pass that asks for a theme gets a copy of the tree with that theme
+# forced on. The first pass asks for none and reads the build as served,
+# which since v26 is light.
+if [ -n "$THEME" ]; then bash "$HERE/themecopy.sh" "$THEME" >/dev/null; fi
 bash "$HERE/serve.sh" >/dev/null
 step words    env BASE="$BASE" node "$HERE/words.js"        # every copy rule, on every page
 step visible  env BASE="$BASE" node "$HERE/visible.js" --shots   # nothing with text left at opacity 0
@@ -99,11 +102,22 @@ step pixopen  env BASE_ROOT="$BASE_ROOT" node "$HERE/pixels.js" "$SITE_LABEL" --
 step focus    env BASE="$BASE" node "$HERE/focus.js"
 step form     env BASE="$BASE" node "$HERE/form_test.js"
 step ai       env AI_MACHINE_FILES="$AI_MACHINE_FILES" /usr/local/bin/python3.13 "$HERE/aicheck.py" "$AI_TREE"
+step meta     env BASE="$BASE" node "$HERE/meta.js"        # one h1, one description under 160, the prices in the markup
+step crawlers env BASE="$BASE" node "$HERE/crawlers.js"    # robots, and every address in the machine files
+step privacy  env BASE="$BASE" node "$HERE/privacy.js"     # one promise about a business own numbers, and no claim nobody checked
+step tabs     env BASE="$BASE" node "$HERE/tabs.js"        # one pane at a time, and every stage inside one still works
+step tabs-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/tabs.js"
+step prodcopy env BASE="$BASE" node "$HERE/productcopy.js" # what the product page must and must not say
 step flow     env BASE="$BASE" node "$HERE/flow.js"         # the whole journey, both sizes, both motion settings
 step theme    env BASE="$BASE" node "$HERE/theme.js"        # the toggle works, is kept, survives no storage
+step theme-wk env ENGINE=webkit BASE="$BASE" node "$HERE/theme.js"   # and the same in the other engine
 step clip     env BASE="$BASE" node "$HERE/clip.js"         # plays once, skips, replays, list in the server HTML
 step pin      env BASE="$BASE" node "$HERE/pin.js"          # one pinned bar at a time, flush to the top edge
-step header   env BASE="$BASE" node "$HERE/header.js"       # the header is one clean row at 390 and 1440
+step header   env BASE="$BASE" node "$HERE/header.js"       # the header is one clean row at 320, 360, 390, 430 and 1440
+step menu     env BASE="$BASE" THEME="$THEME" node "$HERE/menu.js"   # the pill, the panel, the trap, and the theme row inside it
+step findings env BASE="$BASE" node "$HERE/findings.js"     # the diagram says what the clip does not, and the four answers are a row
+step partner  env BASE="$BASE" THEME="$THEME" AI_TREE="$AI_TREE" node "$HERE/partner.js"
+step indlinks env BASE="$BASE" AI_TREE="$AI_TREE" node "$HERE/industrylinks.js"  # the six industry words lead to the six pages, and the sentences are unchanged  # the il forno mark: right file, right shape, named, and the old wording gone
 # The banner is the thing that used to push the header down, so the bar
 # has to be measured both with it and without it. NOSHIFT_BASE is the
 # production shaped tree, which has no banner.
@@ -127,6 +141,10 @@ step phone-wk env ENGINE=webkit BASE="$BASE" node "$HERE/phone.js"
 # transition that left a pinned bar mid flight only showed up here.
 step pin-wk      env ENGINE=webkit BASE="$BASE" node "$HERE/pin.js"
 step header-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/header.js"
+step menu-wk     env ENGINE=webkit BASE="$BASE" THEME="$THEME" node "$HERE/menu.js"
+step findings-wk env ENGINE=webkit BASE="$BASE" node "$HERE/findings.js"
+step partner-wk  env ENGINE=webkit BASE="$BASE" THEME="$THEME" AI_TREE="$AI_TREE" node "$HERE/partner.js"
+step indlinks-wk env ENGINE=webkit BASE="$BASE" AI_TREE="$AI_TREE" node "$HERE/industrylinks.js"
 step heroline-wk env ENGINE=webkit BASE="$BASE" node "$HERE/heroline.js"
 step clipfit-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/clipfit.js"
 step logo-wk     env ENGINE=webkit BASE="$BASE" node "$HERE/logo.js"

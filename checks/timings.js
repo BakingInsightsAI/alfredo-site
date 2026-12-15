@@ -58,7 +58,11 @@ const BAND = {
   'hover a button':        [50,  CEILING, 'section 2: a button brightens over 150ms'],
   'open a suggestion':     [100, CEILING, 'section 2: a body grows to its height over 200ms'],
   'open a discount line':  [100, CEILING, 'the same, on the other list that opens in place'],
+  /* The Reviews stage's own toggle. Nothing on the product page drives
+     it since v26, when that stage came off; the band stays, because the
+     stage is kept and whatever shows it next is held to the same 150ms. */
   'change the review side':[50,  CEILING, 'section 2: a tab changes state over 150ms'],
+  'change the job':        [50,  CEILING, 'section 2: a tab changes state over 150ms'],
   'the bars filling':      [120, CEILING, 'section 2: a panel changes over 250ms'],
   'the clip':              [1500, 6000,   'the one named sequence, measured from the dissolve to the last finding'],
 };
@@ -200,7 +204,14 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         } else if (!m.moved) {
           ok(false, `${m.name.padEnd(24)} NOTHING MOVED, so there is no animation here to measure`);
         } else {
-          ok(m.ms >= band[0] && m.ms <= band[1] + SLACK,
+          /* The slack is the sampler's own resolution and it applies at
+             both ends. Opening a discount line measures 83 to 129ms over
+             five runs of the same build: a short transition's last frames
+             change by less than a frame's worth, so the duration reads
+             short, and the floor was catching that rather than catching a
+             missing animation. "Nothing moved" is still a failure, which
+             is the thing the floor was for. */
+          ok(m.ms >= band[0] - SLACK && m.ms <= band[1] + SLACK,
              `${m.name.padEnd(24)} ${String(m.ms).padStart(4)}ms, wanted ${band[0]} to ${band[1]}ms`
              + (m.ms > band[1] ? ` (inside the ${SLACK}ms of sampling slack)` : '')
              + (m.delay > 40 ? `, starting ${m.delay}ms after ${m.from || 'the press'}` : ''));
@@ -241,20 +252,26 @@ const WATCH = `async ({ specs, how, maxMs }) => {
 
       /* press: a real mouse down, because :active is a real press and a
          dispatched pointerdown does not make it true. Measured on the
-         Dismiss in the Costs stage, which is a button and not a link:
+         Approve in the Menu stage, which is a button and not a link:
          pressing a link navigates, and the first version of this walked
-         itself off the page it was about to measure. */
+         itself off the page it was about to measure. It was the Dismiss
+         in the Costs stage until v26, which took that stage off this
+         page; Approve is the same kind of control in a stage that is on
+         it, behind the Grow sales tab. */
       {
-        await pg.evaluate(() => document.querySelector('#costActs .sb:last-child').scrollIntoView({ block: 'center' }));
+        const PRESS = '#mnOk';
+        await pg.click('#tab-sales');
         await pg.waitForTimeout(400);
-        const box = await pg.evaluate(() => {
-          const r = document.querySelector('#costActs .sb:last-child').getBoundingClientRect();
+        await pg.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: 'center' }), PRESS);
+        await pg.waitForTimeout(400);
+        const box = await pg.evaluate((sel) => {
+          const r = document.querySelector(sel).getBoundingClientRect();
           return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
-        });
+        }, PRESS);
         await pg.mouse.move(box.x, box.y);
         await pg.waitForTimeout(250);
         const armed = pg.evaluate(eval('(' + WATCH + ')'),
-          { specs: [{ name: 'press a button', sel: '#costActs .sb:last-child', prop: 'transform' }],
+          { specs: [{ name: 'press a button', sel: PRESS, prop: 'transform' }],
             how: { kind: 'none' }, maxMs: 1500 });
         await pg.mouse.down();
         judge((await armed).out[0]);
@@ -290,25 +307,46 @@ const WATCH = `async ({ specs, how, maxMs }) => {
       await run({ specs: [{ name: 'open a suggestion', sel: '#weekly-list .row:not([aria-expanded="true"]) + .det', prop: 'box' }],
                   how: { kind: 'click', on: '#weekly-list .row:not([aria-expanded="true"])' } });
 
-      await pg.evaluate(() => document.getElementById('discounts').scrollIntoView({ block: 'center' }));
+      /* The Discounts stage is behind the Protect margins tab since v26,
+         so the tab is opened first and the rows are addressed inside the
+         pane rather than by a section id that is now an alias span. */
+      await pg.click('#tab-margins');
+      await pg.waitForTimeout(400);
+      await pg.evaluate(() => document.getElementById('pane-margins').scrollIntoView({ block: 'center' }));
       await pg.waitForTimeout(350);
-      await run({ specs: [{ name: 'open a discount line', sel: '#discounts .row + .det', prop: 'box' }],
-                  how: { kind: 'click', on: '#discounts .row' } });
+      await run({ specs: [{ name: 'open a discount line', sel: '#pane-margins .row + .det', prop: 'box' }],
+                  how: { kind: 'click', on: '#pane-margins [data-rows="many"] .row' } });
 
-      await pg.evaluate(() => document.getElementById('reviews').scrollIntoView({ block: 'center' }));
+      /* Changing the review side was measured here. That stage is off
+         this page since v26; what a reader changes in its place is the
+         job, so the tab change is what is measured. It is a panel change,
+         which the tokens put at 250ms. */
+      await pg.evaluate(() => document.getElementById('outcomes').scrollIntoView({ block: 'center' }));
       await pg.waitForTimeout(350);
-      await run({ specs: [{ name: 'change the review side', sel: '#rvSeg [data-side="near"]', prop: 'backgroundColor' }],
-                  how: { kind: 'click', on: '#rvSeg [data-side="near"]' } });
+      await run({ specs: [{ name: 'change the job', sel: '#tab-works', prop: 'backgroundColor' }],
+                  how: { kind: 'click', on: '#tab-works' } });
 
-      /* the bars, which fill once when their stage is seen */
+      /* the bars, which fill once when their stage is seen.
+
+         The Costs stage held these until v26 and is off the page now.
+         The Discounts stage has the same bars, behind a tab, and the
+         moment that stage is seen is the moment the tab opens: a pane
+         that was display:none never got the observer that starts the
+         fill, so it used to open with its bars already full and this
+         read 0ms. v15.js starts the fill when a pane opens, and this is
+         armed before the click so the click is what it watches. */
       {
         await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
         await pg.waitForTimeout(400);
         const armed = pg.evaluate(eval('(' + WATCH + ')'),
-          { specs: [{ name: 'the bars filling', sel: '#costs .trk i', prop: 'transform' }],
+          { specs: [{ name: 'the bars filling', sel: '#pane-margins .trk i', prop: 'transform' }],
             how: { kind: 'none' }, maxMs: 2500 });
-        await pg.evaluate(() => document.getElementById('costs').scrollIntoView({ block: 'center' }));
-        judge((await armed).out[0]);
+        await pg.waitForTimeout(120);
+        await pg.evaluate(() => document.getElementById('outcomes').scrollIntoView({ block: 'center' }));
+        await pg.click('#tab-margins');
+        const bars = await armed;
+        if (bars.error) { ok(false, `${'the bars filling'.padEnd(24)} ${bars.error}`); }
+        else { judge(bars.out[0]); }
       }
 
       await ctx.close();

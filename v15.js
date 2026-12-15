@@ -23,14 +23,23 @@
      head. This only has to write it. Storage can throw in a private
      window, and a theme toggle that throws takes the rest of the page
      with it, so every touch of it is wrapped. */
+  /* v27. One function, because there are two ways to choose now: the
+     sun in the header on a laptop, and the Appearance row in the menu
+     panel on a phone, where the sun is no longer in the header. Both
+     write the same key, so a choice is a choice wherever it was made. */
+  var setTheme = function (next) {
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('alfredo-theme', next); } catch (e) {}
+    /* The phone paints its own chrome from this, so it moves with the
+       theme rather than staying on whichever one the page opened in. */
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', next === 'dark' ? '#000000' : '#f3efe9'); }
+    window.dispatchEvent(new Event('resize'));
+  };
   var themeT = $('themeT');
   if (themeT) {
     themeT.addEventListener('click', function () {
-      var h = document.documentElement;
-      var next = h.dataset.theme === 'light' ? 'dark' : 'light';
-      h.dataset.theme = next;
-      try { localStorage.setItem('alfredo-theme', next); } catch (e) {}
-      window.dispatchEvent(new Event('resize'));
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
     });
   }
 
@@ -49,14 +58,63 @@
      The same links as the header, in a glass sheet. */
   var menuT = $('menuT'), sheet = $('sheet');
   if (menuT && sheet) {
+    var FOCUSABLE = 'a[href], button:not([disabled])';
+    var label = menuT.querySelector('.menuT-label');
+    var segs = [].slice.call(sheet.querySelectorAll('[data-theme-set]'));
+    /* Which of Light and Dark is the one in use. Read from the document
+       rather than from storage, so a window that refuses storage still
+       shows the right one. */
+    var markTheme = function () {
+      var now = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      segs.forEach(function (sg) {
+        sg.setAttribute('aria-pressed', sg.getAttribute('data-theme-set') === now ? 'true' : 'false');
+      });
+    };
     var setSheet = function (open) {
       sheet.toggleAttribute('open', open);
+      document.body.classList.toggle('menu-open', open);
       menuT.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var a = sheet.querySelector('a'); if (a) a.focus(); } else { menuT.focus(); }
+      /* The word says what pressing it will do next, which is the same
+         thing the two lines say by crossing. */
+      if (label) { label.textContent = open ? 'Close' : 'Menu'; }
+      if (open) {
+        /* Clear of the header, measured rather than guessed. The panel
+           used to open under it, which was fine while the header was
+           under the panel's own ground; now that the pill stays on top
+           so Close can be pressed, a fixed 84px top left the first row
+           of the panel sliding under it. The staging banner moves the
+           header down as well, so the number is different there. */
+        var bar = $('hdr');
+        if (bar) { sheet.style.paddingTop = Math.round(bar.getBoundingClientRect().bottom + 12) + 'px'; }
+        markTheme();
+        var a = sheet.querySelector(FOCUSABLE); if (a) a.focus();
+      } else {
+        menuT.focus();
+      }
     };
     menuT.addEventListener('click', function () { setSheet(!sheet.hasAttribute('open')); });
     sheet.addEventListener('click', function (e) { if (e.target === sheet) setSheet(false); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.hasAttribute('open')) setSheet(false); });
+    segs.forEach(function (sg) {
+      sg.addEventListener('click', function () {
+        setTheme(sg.getAttribute('data-theme-set'));
+        markTheme();
+      });
+    });
+    markTheme();
+    addEventListener('keydown', function (e) {
+      if (!sheet.hasAttribute('open')) return;
+      if (e.key === 'Escape') { setSheet(false); return; }
+      if (e.key !== 'Tab') return;
+      /* The panel says aria-modal, so tabbing has to behave as though it
+         is: everything behind it is still in the document, and without
+         this the next Tab from the last row lands on the page under the
+         sheet, where a reader cannot see what they are focused on. */
+      var items = [].slice.call(sheet.querySelectorAll(FOCUSABLE));
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1], now = document.activeElement;
+      if (e.shiftKey && (now === first || !sheet.contains(now))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (now === last || !sheet.contains(now))) { e.preventDefault(); first.focus(); }
+    });
   }
 
   /* ------------------------------------------ the whole business scene --
@@ -181,6 +239,69 @@
     } else { walk(); }
   }
 
+  /* ------------------------------------------------- the outcome tabs ---
+     Four tabs, one pane. The whole set is in the markup before this runs:
+     every pane, every stage inside it, and the first one already shown.
+     This only moves `hidden` and `aria-selected` about, so a reader with
+     no scripting gets the first job and all four stages in the document
+     rather than an empty section.
+
+     Roving tabindex, which is what a tab set is supposed to do: one stop
+     on the way through the page, then the arrows move between the four.
+     Tabbing through four tabs to reach the panel is not navigation. */
+  var otabs = all('.otab');
+  if (otabs.length) {
+    var panes = otabs.map(function (t) { return $(t.getAttribute('aria-controls')); });
+    var show = function (i, moveFocus) {
+      otabs.forEach(function (t, n) {
+        var on = n === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) { t.removeAttribute('tabindex'); } else { t.setAttribute('tabindex', '-1'); }
+        if (panes[n]) { if (on) { panes[n].removeAttribute('hidden'); } else { panes[n].setAttribute('hidden', ''); } }
+      });
+      if (moveFocus) { otabs[i].focus(); }
+      /* The stages size themselves from their own box, and a pane that
+         was hidden had none. The charts listen for this. */
+      dispatchEvent(new Event('resize'));
+      /* A stage that fills its bars when it is seen never gets to: the
+         observer that would have told it ran while the pane was
+         display:none, so the pane opens with its bars already at full
+         size and the one moment they were meant to move has passed.
+         Opening the pane IS that moment, so the fill is started here.
+         Under reduced motion the stylesheet makes it instant, as it does
+         everywhere else, and nothing below runs twice: a pane reopened
+         fills again, which is what a reader would expect of it. */
+      var pane = panes[i];
+      if (!pane || reduced()) return;
+      all('[data-fill]', pane).forEach(function (el) {
+        el.classList.remove('is-seen');
+        /* A forced reflow between the two, rather than waiting a frame
+           for one. The browser has to take the collapsed state before it
+           will transition away from it, and reading a layout property is
+           what makes it do that, in this tick. Two frames of waiting
+           instead put the whole fill at 365ms against a 320ms ceiling:
+           the delay is not the animation, but it is inside the span the
+           motion check measures, and the ceiling is about what a reader
+           waits through. */
+        void el.offsetHeight;
+        el.classList.add('is-seen');
+      });
+    };
+    otabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, i2 = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') { i2 = (i + 1) % otabs.length; }
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') { i2 = (i - 1 + otabs.length) % otabs.length; }
+        else if (k === 'Home') { i2 = 0; }
+        else if (k === 'End') { i2 = otabs.length - 1; }
+        if (i2 < 0) return;
+        e.preventDefault();
+        show(i2, true);
+      });
+    });
+  }
+
   /* ----------------------------------------------- the chapter strip ----
      The strip follows the page. It never pins at the same time as the
      header: on this page the header is not fixed at all. */
@@ -270,6 +391,40 @@
         }
         det.classList.toggle('open', open);
         row.setAttribute('aria-expanded', open ? 'true' : 'false');
+        /* A row opens downwards, so on a short screen the thing a reader
+           opened it for can end up under the fold: at 390 by 700 the Try
+           this button for one of the suggestions landed 23px below it,
+           and nothing moved. Only when it is actually off screen, only
+           downwards, and never further than the row's own top, so the
+           thing they pressed stays in sight. Closing a row moves nothing.
+
+           Measured after the row has finished opening, not at the click.
+           A det grows through a transition, so at the moment the class
+           goes on it is still its closed height and its bottom is still
+           on screen: checked there, this did nothing at all, which is
+           how it was written the first time. */
+        if (!open) return;
+        var settle = function () {
+          var end = det.getBoundingClientRect().bottom;
+          if (end <= innerHeight) return;
+          var by = Math.min(end - innerHeight + 16,
+                            row.getBoundingClientRect().top - 12);
+          /* Instant, not smooth. A smooth scroll is the browser's own
+             animation and runs well past the 320ms ceiling the motion
+             tokens set: measured, opening a suggestion went from 200ms
+             to 434ms, because the box kept moving for the whole glide.
+             The row is already open when this runs, so there is nothing
+             to follow; the page simply ends up where it should be. */
+          if (by > 0) { scrollBy({ top: by, behavior: 'auto' }); }
+        };
+        if (reduced()) { requestAnimationFrame(settle); return; }
+        var done = false;
+        var once = function () { if (done) return; done = true; det.removeEventListener('transitionend', once); settle(); };
+        det.addEventListener('transitionend', once);
+        /* Nothing guarantees a transitionend: a browser that skips the
+           transition, or a det already at its full height, never fires
+           one, and then this would simply never run. */
+        setTimeout(once, 320);
       });
     });
   });

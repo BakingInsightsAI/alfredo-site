@@ -42,9 +42,10 @@
 
    Usage: node checks/rules.js                                          */
 const { chromium } = require('playwright');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
@@ -158,11 +159,18 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       const id = hash.split('#')[1];
       const target = document.getElementById(id);
       if (!target) return { found: false };
-      const part = target.closest('.ch');
+      /* .ch is a part with words beside a frame; .ch-full is a part that
+         is one column, which is what v26's tab set and full list are. An
+         anchor inside one of those was landing on the zero height alias
+         span itself, which is never "on screen", and the fault it was
+         reporting was this selector and not the page. */
+      const part = target.closest('.ch, .ch-full');
       const box = (part || target).getBoundingClientRect();
       /* The part it lands on has to be on screen, under whatever is
-         pinned. The chapter strip is the only pinned bar here. */
-      const bar = document.querySelector('.chwrap');
+         pinned. The chapter strip was the pinned bar on the product page
+         until v26; the header is now, on this page like every other, and
+         where neither is there the top of the viewport is the line. */
+      const bar = document.querySelector('.chwrap') || document.querySelector('.hdr.pinned');
       const under = bar ? bar.getBoundingClientRect().bottom : 0;
       return { found: true, part: part ? part.id : null,
                seen: box.bottom > under + 4 && box.top < innerHeight };

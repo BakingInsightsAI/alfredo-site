@@ -1,0 +1,136 @@
+# The six business types, one page each.
+#
+# These are not part of the story order. Home, What it does, Why trust it,
+# About us and Pricing are a sequence a reader walks; these are landing
+# pages a reader arrives on from a search for their own kind of business,
+# and each one hands them to the same call. They are listed in the
+# sitemap, in llms.txt and in the footer sentence, and nowhere in the nav,
+# so the chapter order is untouched.
+#
+# Every page is built from this file alone: the title, the heading, the
+# opening line, the three things Alfredo looks at and the two examples.
+# The closing paragraph and the call are the same on all six, so they are
+# written once below rather than six times.
+#
+# The two examples on each page are invented, and each carries the
+# visible label the site gives every invented example.
+# "the POS system you already use", in full, everywhere. It is the one
+# phrase for the POS on this site, and checks/words.js fails on the
+# shorter form.
+closing: "Alfredo works with the POS system you already use. You approve every change, and each one ends with a verdict: Worked, No effect, Backfired, or Not enough information. The first 10 businesses get every feature, with no limits, free for six months."
+looks_at_heading: "What Alfredo looks at"
+try_label: "Try this:"
+label_illustrative: "Illustrative example"
+crumb_home: "Home"
+
+pages:
+  - key: restaurants
+    output: restaurants.html
+    # the word in the footer sentence that links here
+    footer_word: "restaurants"
+    title: "Restaurant analytics for independent restaurants | Alfredo by BakingInsightsAI"
+    heading: "Alfredo for independent restaurants"
+    lead: "Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns."
+    description: "Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns."
+    looks_at:
+      - "Menu items that sell and earn the most"
+      - "Regulars who have gone quiet"
+      - "What nearby reviews praise or criticize"
+    examples:
+      - what: "Nearby reviews mention slow lunch service, and yours praise speed."
+        do: "feature your quick lunch service."
+      - what: "Avocado costs went up 40 percent this month, and it is in seven dishes."
+        do: "pair your avocado dishes with a side or a drink as a combo."
+
+  - key: bars
+    output: bars.html
+    # the word in the footer sentence that links here
+    footer_word: "bars"
+    title: "Analytics for bars and cocktail lounges | Alfredo by BakingInsightsAI"
+    heading: "Alfredo for independent bars"
+    lead: "Alfredo helps independent bars bring more guests through the door and keep more of what they make."
+    description: "Alfredo helps independent bars bring more guests through the door and keep more of what they make."
+    looks_at:
+      - "Which nights and drinks to promote"
+      - "What each drink earns"
+      - "What guests praise at nearby bars"
+    examples:
+      - what: "Guests nearby praise live music, and your live music nights draw more orders."
+        do: "promote them."
+      - what: "Happy hour fills the bar, but few guests stay for dinner."
+        do: "add a happy hour bite that leads into the dinner menu."
+
+  - key: breweries
+    output: breweries.html
+    # the word in the footer sentence that links here
+    footer_word: "breweries"
+    title: "Analytics for breweries and taprooms | Alfredo by BakingInsightsAI"
+    # Not "independent breweries and taprooms": at 390 that heading runs
+    # to four lines of display type, which checks/type.js fails at three.
+    # The word is still in the line under it, where it costs nothing.
+    heading: "Alfredo for breweries and taprooms"
+    lead: "Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for."
+    description: "Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for."
+    looks_at:
+      - "Tap list performance"
+      - "What each pour earns"
+      - "What guests ask for at nearby taprooms"
+    examples:
+      - what: "Guests at nearby taprooms ask for more nonalcoholic choices, and you already serve them."
+        do: "feature them on the tap list."
+      - what: "Your pale ale earns more per pour than your IPA and sells nearly as well."
+        do: "feature the pale ale."
+
+  - key: cafes
+    output: cafes.html
+    # the word in the footer sentence that links here
+    footer_word: "cafes"
+    title: "Analytics for independent cafes and coffee shops | Alfredo by BakingInsightsAI"
+    heading: "Alfredo for independent cafes"
+    lead: "Alfredo helps independent cafes decide what to feature and which items to pair."
+    description: "Alfredo helps independent cafes decide what to feature and which items to pair."
+    looks_at:
+      - "Sales by hour"
+      - "Items ordered together"
+      - "What guests ask for at nearby cafes"
+    examples:
+      - what: "Guests at nearby cafes ask for more dairy free drinks, and you already offer them."
+        do: "feature them on the menu."
+      - what: "Latte drinkers often order a croissant, but the menu never suggests the pairing."
+        do: "suggest a croissant with each latte."
+
+  - key: bakeries
+    output: bakeries.html
+    # the word in the footer sentence that links here
+    footer_word: "bakeries"
+    title: "Analytics for independent bakeries and dessert shops | Alfredo by BakingInsightsAI"
+    heading: "Alfredo for independent bakeries"
+    lead: "Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising."
+    description: "Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising."
+    looks_at:
+      - "Item sales by day"
+      - "What each item earns"
+      - "What guests ask for at nearby bakeries"
+    examples:
+      - what: "Guests at nearby bakeries ask for dairy free desserts, and you already make them."
+        do: "give them more visibility."
+      - what: "Chocolate cake earns more per sale than almond cake and sells nearly as well."
+        do: "feature it this week."
+
+  - key: food-trucks
+    output: food-trucks.html
+    # the word in the footer sentence that links here
+    footer_word: "food trucks"
+    title: "Analytics for food trucks | Alfredo by BakingInsightsAI"
+    heading: "Alfredo for food trucks"
+    lead: "Alfredo helps food truck owners see which items earn the most and what guests nearby want."
+    description: "Alfredo helps food truck owners see which items earn the most and what guests nearby want."
+    looks_at:
+      - "Sales by item and day"
+      - "What each order earns"
+      - "Places nearby and their reviews"
+    examples:
+      - what: "Nearby reviews praise quick lunch options, and your most popular wrap is quick to serve."
+        do: "highlight it on your lunch menu."
+      - what: "Your chicken wrap earns more per order than your steak wrap and sells nearly as well."
+        do: "give it more visibility."

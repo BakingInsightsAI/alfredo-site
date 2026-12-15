@@ -58,7 +58,7 @@ footer_line: "\u00a9 2026 Alfredo, a BakingInsights AI product. Patent pending. 
 # The images are generated, and saying so on every page is a condition of
 # using them. The handoff's own wording used a word this site does not use,
 # so this is the reworded line.
-image_disclosure: "Images are AI generated for illustration. No person or business shown is real."
+image_disclosure: "Example findings and numbers are illustrative and do not show a real business. Interface images are AI generated for illustration."
 
 contact:
   email: "contact@bakinginsightsai.com"
@@ -89,7 +89,12 @@ pages:
     output: index.html
     legacy: false
     title: "Restaurant analytics | Alfredo by BakingInsightsAI"
-    description: "Alfredo puts your sales, costs, guests, reviews and the places nearby together and finds what is worth acting on, then says honestly how it went."
+    # v23. The old line said what Alfredo puts together. This one says
+    # what a reader gets and who it is for, which is what a search result
+    # has room to show, and it opens with the name. 149 characters, under
+    # the 160 a result will print. One string, read by the description,
+    # the og:description and the twitter:description alike.
+    description: "Alfredo reads your sales, costs, guests, reviews and nearby places, and tells you what to try each week. For independent restaurants, bars and cafes."
     next: { label: "What Alfredo does", href: "product.html" }
 
   - key: product
@@ -127,7 +132,7 @@ pages:
     output: pilot.html
     legacy: false
     title: "About us | Alfredo by BakingInsightsAI"
-    description: "Why Alfredo exists, who it is built with, and where it is today. Tested with a brewpub, and live across a 14 location restaurant chain."
+    description: "Why Alfredo exists, who it is built with, and where it is today. Tested with a brewpub, and live across every il forno location since October 2026."
     next: { label: "What it costs", href: "pricing.html" }
 
 # The three steps between a visitor and a working install. They are a real

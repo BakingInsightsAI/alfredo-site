@@ -287,3 +287,226 @@ zero width too.
 It exits non-zero when a chart is not drawn. To see it catch the original
 bug, take `data-fill` off `#areaStage` in astro/src/pages/product.astro,
 rebuild, and run it again.
+
+---
+
+## pages.js
+
+Not a check: the list of pages the checks sweep, in one place.
+
+Every check that reads "every page" used to carry its own copy of the six.
+The six industry pages were added in v23, and the first sweep after that
+printed "all 6 pages clean" while six pages went unread. A check that
+measures nothing reports a pass, and a hard coded list is how that happens
+without anybody noticing. One list, imported.
+
+`PAGES` in the environment still overrides it, for a one page run.
+
+## meta.js
+
+What a search result and an answer engine read, measured on the built
+pages: exactly one h1 per page and that h1 a sentence rather than the
+brand name, one description under 160 characters with the og and the
+twitter copies word for word the same, no banned word in any of them, an
+absolute canonical, every ld+json block parsing, and the prices inside the
+SoftwareApplication markup read back off the rendered pricing page rather
+than out of the data the markup was built from.
+
+It also counts the pages it read and fails if that is not the whole list,
+because every other assertion in it passes by doing nothing.
+
+    node checks/meta.js
+    BASE=.../ node checks/meta.js
+
+To see it catch something, change one page's twitter:description in the
+served copy and run it again: it names the page and says which of the
+three strings differs.
+
+## crawlers.js
+
+robots.txt, the machine files, and the links in them.
+
+Production names thirteen crawlers one by one, each allowed, with the
+Sitemap line kept. A bare `User-agent: *  Allow: /` already permits all of
+them, so this is not about access: several look for their own name and
+treat its absence as a reason to be careful. Staging is the opposite and
+the more important rule: two lines, everything disallowed, no sitemap
+named, and noindex on every page.
+
+Then every address in sitemap.xml and llms.txt, mapped onto the build
+being served and fetched from it, has to answer 200, and the six industry
+links have to be in the footer. Fetching the live site instead would say
+nothing about the build about to be pushed.
+
+    node checks/crawlers.js
+    PROD_ROOT=checks/.work/prodshape node checks/crawlers.js
+
+The production half needs `bash checks/prodshape.sh` to have run. Without
+it the check fails and says so rather than skipping quietly.
+
+To see it catch something, delete one `User-agent:` line from the
+production shaped robots.txt and run it again.
+
+## privacy.js
+
+What the site says about a customer's own numbers, and what it must never
+say.
+
+One promise, in three places: the questions page, the trust card on Why
+trust it, and the line under the five sources all have to say never sold,
+never shared, never used to train AI. Three pages saying three slightly
+different things about data is how a reader decides none of them is load
+bearing.
+
+The retired sentence, "Only you and the Alfredo team can see it", must not
+come back anywhere, in copy, in a machine file or in structured data.
+
+And nothing unconfirmed: encryption, SOC, GDPR, HIPAA, certified. Each is
+the kind of word that gets added to a privacy paragraph because it sounds
+like it belongs there. Adding one has to be a decision somebody makes on
+purpose, not a sentence that slips in.
+
+It also holds the new homepage line at 390, 768 and 1440 in both themes:
+drawn, inside the page, at or over the 14px floor, using at least 80 per
+cent of its own column, and no more than four lines. The last two are
+there because the line first shipped 52px wide and 291px tall at 390, one
+word a line, while every assertion about it being drawn and inside the
+page passed.
+
+    node checks/privacy.js
+    BASE=.../ node checks/privacy.js
+
+To see it catch something, take `.srcs-note { grid-column: 1 / -1; }` out
+of the served stylesheet and run it again.
+
+## tabs.js
+
+The four jobs behind four tabs on the product page, at 1440, 768 and 390,
+in both themes and both engines.
+
+The whole set is in the markup before any script runs: four tabs, four
+panes, four stages, the first pane shown. So the first thing here is that
+the page is whole and correct with nothing pressed, and the rest is what
+pressing does. One pane at a time, by pointer and by arrow key, round the
+end and back. The row wraps rather than scrolling sideways, no two pills
+overlap, each clears 44px.
+
+Then each stage, opened from a pane that was hidden, which is the state
+the long page never had: a Discounts row opens, a Track record answer
+selects, the Menu Approve responds. The frames size themselves from their
+own box and a box that was display:none has none, so a stage measured
+only in the pane that opens by default can look fine and be broken in the
+three that do not.
+
+    node checks/tabs.js
+    ENGINE=webkit BASE=.../ node checks/tabs.js
+
+To see it catch something, take the `hidden` off one pane in the served
+product.html and run it again.
+
+## productcopy.js
+
+What the product page must and must not say after v26.
+
+"Request a demo", "fish tacos" and "Monday discount" have to be gone, read
+off the markup rather than the rendered text because a hidden pane is
+still part of the page and a retired example hiding in one is still on it.
+Then: one h1, every stage carrying its visible Illustrative label, and
+every id an old link may ask for still on the page, including the eleven
+that belonged to parts the tabs took over or that came off entirely.
+
+    node checks/productcopy.js
+
+To see it catch something, put "Request a demo" back in the served page,
+delete one `Illustrative example`, or remove the `intel` span.
+
+## menu.js
+
+The phone menu: the pill in the header, the panel it opens, and the
+theme choice that moved into it when the sun came off the header at
+those widths.
+
+At 320, 360, 390 and 430, on every page, it asks that the header is
+three things and that the sun is not one of them, that the pill is a
+44px target with the word Menu in it at 14px and two lines 16 by 1.6,
+and that it says what it controls. Then, at 390: a tap opens it and the
+word becomes Close, a second tap shuts it, Enter opens it, Tab stays
+inside the open panel both ways, Escape closes it and gives focus back
+to the pill, a tap on the ground outside closes it, and the Appearance
+row switches the theme, writes it down, moves its own mark, moves the
+phone chrome colour with it, and still holds after a reload.
+
+Takes ENGINE and THEME. THEME tells it which theme the build under test
+is served in, so it knows which of Light and Dark should already be
+marked and which one to press.
+
+## findings.js
+
+The home page's findings and the four answers under the close.
+
+The diagram used to draw the clip's trivia finding over again, so this
+asks that no finding in the diagram mentions it, that the clip still
+does, that the reviews finding is there with its source line and its
+Try this, that every one of the five sources now feeds at least one
+finding, and that tapping the new card lights Reviews and Around you
+and nothing else.
+
+Then the row of four answers under the check back sentence, at 1440,
+768 and 390: four chips a reader can actually see, in order, under the
+sentence, each with its own colour and its own dot, no sideways scroll,
+inside the page, and at most one row at 1440 and 768 and two at 390.
+
+## partner.js
+
+The il forno mark, which is the first thing on this site that belongs to
+somebody else.
+
+At 1440 and 390, in both themes and in whichever engine it is told to
+use: the hero line carries the mark inside the sentence, in the file
+that matches the theme, really drawn, at the proportions of the file
+itself, about 1.1 times the line's own size, inside the line and the
+page, and not alone on a line unless the wrap puts it there. Then the
+block on Why trust it: first among the trust cards, with the heading and
+the body word for word, a link to ilfornotr.com carrying rel noopener,
+the right file at 28px, and the mark inside its card.
+
+Then every page is walked for any other placement, and each one has to
+say "il forno", show one file rather than both, be drawn, keep the
+file's shape, and carry width and height attributes at the file's real
+size so nothing moves when it lands.
+
+Last, the built files: the strings "14 location" and "No person or
+business shown is real" are gone from all of them, llms.txt carries the
+new image line, and the home page's structured data does not repeat the
+old claim.
+
+Takes ENGINE, THEME and AI_TREE. THEME tells it which file should be the
+one shown; AI_TREE is the tree of built files it reads for the last part.
+
+## industrylinks.js
+
+The six industry words, in the home page hero sentence and in the answer
+about who Alfredo is for.
+
+The six pages written for restaurants, bars, breweries, cafes, bakeries
+and food trucks were reachable from the footer, the sitemap and llms.txt
+and from nowhere else a reader looks. The words themselves lead there
+now, and the risk is not the link but the sentence: a split that drops a
+comma, doubles a word or links the wrong page.
+
+So at 1440 and 390 it reads each sentence back off the page and holds it
+to the string in the YAML, character for character, then asks of each of
+the twelve links that it carries the right page for its word, that it is
+the colour of the words around it, that it is underlined, that it is at
+least 44px to press, and that it is still a word inside a line rather
+than a block of its own. Then it asks the server for all six pages and
+wants a 200 and a heading from each.
+
+The word list and both sentences are read out of src/data, so a seventh
+page or a renamed one is this check's business without anybody having to
+come back and tell it.
+
+Note for aicheck.py: one of those sentences is an FAQ answer, whose
+structured data has to stay plain text. aicheck strips the markup before
+comparing the two, and separately refuses any markup inside an answer
+that is not a link.

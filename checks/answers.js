@@ -31,7 +31,11 @@ const PLACES = [
      on this page through .verdict above, and on the product page
      through .a4 below. Were the hero to show them again, this line
      comes back. */
-  ['product.html', '.a4', 'b i', 'b'],
+  /* Behind the fourth tab since v26, so `open` says what to press
+     before the four answers are on the screen to be measured: a dot
+     inside a pane that is display:none has no size and no colour, and
+     this would have reported the stage as broken when it is shut. */
+  ['product.html', '.a4', 'b i', 'b', '#tab-works'],
 ];
 const CLEAR = /rgba\(0, 0, 0, 0\)|transparent/;
 
@@ -46,8 +50,9 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     await ctx.addInitScript(`try { localStorage.setItem('alfredo-theme', '${theme}'); } catch (e) {}`);
     const pg = await ctx.newPage();
     let at = '';
-    for (const [page, host, dotSel, wordSel] of PLACES) {
+    for (const [page, host, dotSel, wordSel, open] of PLACES) {
       if (at !== page) { await pg.goto(BASE + page, { waitUntil: 'networkidle' }); await pg.waitForTimeout(400); at = page; }
+      if (open) { await pg.click(open).catch(() => {}); await pg.waitForTimeout(400); }
       const r = await pg.evaluate(([host, dotSel, wordSel]) => {
         const out = [];
         for (const e of document.querySelectorAll(host)) {

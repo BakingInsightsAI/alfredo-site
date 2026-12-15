@@ -175,12 +175,25 @@ const widest = () => document.documentElement.scrollWidth;
     ok(offs.length === 0, 'no control makes the page scroll sideways' + (offs.length ? ': ' + offs.join(', ') : ''));
 
     await reviewToggle(pg, ok, '390px ');
-    /* The named ones, by what they are supposed to say afterwards. */
+    /* The named ones, by what they are supposed to say afterwards, each
+       inside its own tab since v26. The sweep above presses every control
+       on the page, tabs included, so whichever job it finished on is the
+       one that is open: each of these opens its own rather than trusting
+       that. The Costs stage was named here and is off the page now; what
+       stands in its place is the Track record line, which is on it. */
+    await pg.click('#tab-sales').catch(() => {});
+    await pg.waitForTimeout(350);
+    await pg.click('#mnOk').catch(() => {});
+    await pg.waitForTimeout(350);
+    await pg.click('#tab-works').catch(() => {});
+    await pg.waitForTimeout(350);
+    await pg.click('#a4 .a4:nth-of-type(3)').catch(() => {});
+    await pg.waitForTimeout(350);
     const say = await pg.evaluate(() => {
       const t = (id) => { const e = document.getElementById(id); return e ? (e.textContent || '').trim() : null; };
-      return { cost: t('costMsg'), menu: t('mnMsg') };
+      return { record: t('a4ex'), menu: t('mnMsg') };
     });
-    ok(!!say.cost && say.cost.length > 8, 'the cost line answers the press: "' + (say.cost || '') + '"');
+    ok(!!say.record && say.record.length > 8, 'the track record line answers the press: "' + (say.record || '').slice(0, 40) + '"');
     ok(!!say.menu && say.menu.length > 8, 'the menu line answers the press: "' + (say.menu || '') + '"');
     await ctx.close();
   }
@@ -190,7 +203,7 @@ const widest = () => document.documentElement.scrollWidth;
   {
     const ctx = await b.newContext({ viewport: VP, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
     const pg = await ctx.newPage();
-    for (const page of ['index.html', 'product.html']) {
+    for (const page of ['index.html', 'product.html', 'restaurants.html']) {
       await pg.goto(BASE + page, { waitUntil: 'networkidle' });
       await pg.waitForTimeout(900);
       const r = await pg.evaluate(() => {

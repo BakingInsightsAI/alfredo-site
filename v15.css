@@ -143,6 +143,17 @@
   --plum: #7B2A6B;
   --rasp: #D8436A;
   --amber: #F4A340;
+  /* v30. The focus ring colour, by the name rule 15 of CLAUDE.md gives
+     it. The rule says "the focus ring is 2px of --ring at a 2px
+     offset", and --ring was never defined: six declarations written
+     against it across v26 to v29 were invalid at computed value time
+     and did nothing at all, which is how a tab stop with no visible
+     ring and a selected tab with no border both got onto the site.
+     checks/focus.js found the first of those.
+
+     It follows --amber, so a theme that moves the amber moves the ring
+     with it. */
+  --ring: var(--amber);
   --gold: #F9C47D;
   /* The accent as INK. Amber is a light on a black ground and a smudge
      on a bone one: #F4A340 on #f3efe9 is 1.8 to 1, and the wordmark's
@@ -393,7 +404,38 @@ html[data-theme="light"] .gradline { background: none; color: var(--ink); -webki
 /* A link inside a sentence still has to be big enough to press. Padding
    on an inline box grows the box a finger hits without changing the
    line it sits on, which is the only way to have both. */
-.note a, .lede a, .ans a, .compare a { padding: 14px 2px; }
+.note a, .lede a, .lede-sub a, .ans a, .compare a { padding: 14px 2px; }
+
+/* v29. The six kinds of business, each one the link to its own page, in
+   the hero sentence and in one answer on the questions page.
+
+   The colour is the sentence's own: these are words in a line of prose
+   that happen to lead somewhere, not a call to action, and six of them
+   in one sentence set in a second colour would read as a list rather
+   than a sentence. The underline is the one the footer's six already
+   carry, at the same offset, and it is drawn at a third strength so it
+   sits under the words rather than through the line.
+
+   Hover brightens the underline to the full ink, inside the hover query
+   so a finger never triggers it, and keyboard focus gets the ring every
+   other control on this site gets. */
+/* No padding at the sides. The rule above gives a link in prose 2px
+   either side so a thumb has something to hit, and with six of them in
+   one sentence that is 24px of the line pushed along: the words after
+   each link move, which is a change to the sentence's layout and not
+   just to its underlines. The height is what a thumb needs and vertical
+   padding on an inline box does not move the line, so the 14px stays
+   and the 2px goes. qa.js exempts a link inside prose from the 44px
+   rule for this reason. */
+a.ind-link { padding: 14px 0; }
+a.ind-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--t-hover) var(--ease-in-out); }
+@supports not (color: color-mix(in srgb, red 50%, transparent)) {
+  /* Safari before 16.2 does not know color-mix. An underline at the
+     word's own colour is still the right underline, only louder. */
+  .ind-link { text-decoration-color: currentColor; }
+}
+@media (hover: hover) { a.ind-link:hover { text-decoration-color: currentColor; } }
+a.ind-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
 
 /* ------------------------------------------------------------ 5. buttons --
    Pill shaped glass. The primary one in the dark carries an ember edge
@@ -601,9 +643,37 @@ html[data-theme="light"] .themeT { background: rgba(255,255,255,.7); border-colo
 html[data-theme="light"] .themeT .sun { display: block; }
 html[data-theme="light"] .themeT .moon { display: none; }
 
-.menuT { display: none; width: 44px; height: 44px; border-radius: 50%; place-items: center; border: 1px solid var(--line-strong); background: rgba(255,255,255,.07); }
-.menuT b { display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; margin: 2px 0; }
+/* v27. The menu button is a labelled pill, the same height and glass as
+   the other pills in the header, so the row reads as three things of one
+   kind: the logo, Menu, and Request a call.
+
+   The label is set at 14px outright rather than from --t-small. The pill
+   only shows at 900 and under, and --t-small is still 15px between 640
+   and 900, which would make the one word in the header a size nothing
+   else beside it is. */
+.menuT {
+  display: none; align-items: center; gap: 9px;
+  min-height: 44px; padding: 9px 14px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255,255,255,.07);
+  color: var(--ink);
+  transition: background var(--t-hover) var(--ease-in-out), transform var(--t-press) var(--ease-in-out);
+}
+.menuT:active { transform: scale(.98); }
+.menuT-label { font-size: 14px; font-weight: 600; line-height: 1; }
+/* Two lines, not three: 16px wide, 1.6px thick, 5px apart. The box is
+   the height the two of them and the gap make, so they sit on the
+   middle of the pill without a third one to balance them. */
+.menuT-bars { position: relative; display: block; width: 16px; height: 8.2px; flex: none; }
+.menuT-bars b { position: absolute; left: 0; display: block; width: 16px; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform var(--t-hover) var(--ease-in-out); }
+.menuT-bars b:first-child { top: 0; }
+.menuT-bars b:last-child { bottom: 0; }
+/* The X. Transform only, 150ms, and the reduced motion rule at the foot
+   of this file makes it instant along with everything else. */
+.menuT[aria-expanded="true"] .menuT-bars b:first-child { transform: translateY(3.3px) rotate(45deg); }
+.menuT[aria-expanded="true"] .menuT-bars b:last-child { transform: translateY(-3.3px) rotate(-45deg); }
 html[data-theme="light"] .menuT { background: rgba(255,255,255,.7); border-color: rgba(20,17,23,.14); }
+@media (hover: hover) { .menuT:hover { background: rgba(255,255,255,.16); } }
+@media (hover: hover) { html[data-theme="light"] .menuT:hover { background: rgba(255,255,255,.9); } }
 
 /* the phone sheet */
 .sheet {
@@ -613,6 +683,11 @@ html[data-theme="light"] .menuT { background: rgba(255,255,255,.7); border-color
   background: rgba(0, 0, 0, .5);
 }
 .sheet[open] { display: flex; }
+/* v27. While the panel is open the header sits above its ground, so the
+   pill a reader is looking at, now with the word Close on it, is a thing
+   they can press. It was under the scrim before, which did not matter
+   when the button was three lines and said nothing, and does now. */
+body.menu-open .hdr { z-index: 46; }
 html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 .sheet-card { width: 100%; max-width: 520px; padding: 10px; border-radius: 22px; }
 .sheet-card a {
@@ -623,6 +698,36 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 @media (hover: hover) { .sheet-card a:hover { background: rgba(255,255,255,.08); } }
 @media (hover: hover) { html[data-theme="light"] .sheet-card a:hover { background: rgba(20,17,23,.06); } }
 .sheet-card .btn { width: 100%; margin-top: 8px; }
+/* v27. The last row of the panel: the theme choice, as a row with a name
+   on it rather than a symbol in the header.
+
+   Not called .seg: that name is taken, by the Reviews stage's own
+   switch, which is a 4px pill holding two buttons. A button called .seg
+   here picked up that padding and came out as a 44px circle with the
+   word spilling out of it. The second time in this round that a class
+   named after what it is collided with one already in the file. */
+.sheet-appear { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 16px 2px; border-top: 1px solid var(--line); }
+.sheet-appear-label { font-size: var(--t-body); color: var(--ink); }
+/* Neither the label nor the two choices shrink. The label is the longer
+   of the two, so without this the choices are squeezed to the width of
+   their own padding and the words inside them hang out: Light and Dark
+   came out as two circles with the letters spilling over the edge. */
+.sheet-appear-label { flex: 1 1 auto; min-width: 0; }
+.theme-picks { display: flex; gap: 8px; flex: none; }
+.theme-opt { flex: none; white-space: nowrap; }
+.theme-opt {
+  min-height: 44px; padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255,255,255,.07);
+  /* Ink, not mute. Both of these are a word a reader has to read to
+     choose, and mute on the panel's glass measures 3.63 against a floor
+     of 4.5. Which one is in use is said by the ring and the fill. */
+  color: var(--ink); font-size: 14px; font-weight: 600;
+  transition: color var(--t-hover) var(--ease-in-out), border-color var(--t-hover) var(--ease-in-out), background var(--t-hover) var(--ease-in-out);
+}
+.theme-opt[aria-pressed="true"] { border-color: var(--ring); color: var(--ink); background: rgba(255,255,255,.14); }
+html[data-theme="light"] .theme-opt { background: rgba(255,255,255,.7); border-color: rgba(20,17,23,.14); }
+html[data-theme="light"] .theme-opt[aria-pressed="true"] { background: rgba(20,17,23,.07); border-color: var(--ring); }
+@media (hover: hover) { .theme-opt:hover { border-color: var(--ring); } }
 
 @media (max-width: 900px) {
   /* The real logo is wider than the word was when it was set in a
@@ -641,9 +746,58 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
      with their words hanging out of them, over the wordmark, and Book a
      call wrapped onto three lines. checks/header.js measures that now. */
   .hdr .navr .nav-link { display: none; }
-  .menuT { display: grid; }
+  .menuT { display: inline-flex; }
+  /* v27. The sun comes off the header here. The choice is not gone: it
+     is the last row of the panel the Menu pill opens, with its name
+     written out. Three things in the row instead of four is what gives
+     the label beside the lines the room to exist. */
+  .hdr .navr .themeT { display: none; }
   .hdr nav.nav-inner { padding-left: 16px; padding-right: 6px; }
   .navr { gap: 8px; }
+}
+
+/* v27. The narrowest phones. Menu is a word now, not a circle, and a
+   word needs room: at 320 the three things in the row wanted 258px of
+   the 258px there are, and the label was squeezed to 69px of the 77px
+   it needs, which is the fault header.js reads as a label hanging out
+   of its box. The logo comes down two pixels and the three paddings
+   come in; nothing changes at 390 and over. */
+@media (max-width: 400px) {
+  .wordmark .lg { height: 18px; }
+  /* The space between the logo and the two controls is 16px everywhere
+     else. At 320 that gap is most of what the row is short by. */
+  .hdr nav.nav-inner { gap: 8px; }
+  /* Neither of the two controls shrinks. A flex item that is squeezed
+     wraps its words rather than reporting how much room it wanted, so a
+     row that is short by a few pixels looks like a row that fits until
+     somebody reads it. */
+  .hdr .navr .btn { padding-left: 10px; padding-right: 10px; flex: none; white-space: nowrap; }
+  /* The pill does not shrink. A word in a box two pixels narrower than
+     the word is the fault this is here to avoid, and of the three things
+     in the row it is the one whose size is its content. */
+  .menuT { padding-left: 11px; padding-right: 11px; gap: 7px; flex: none; }
+  .navr { gap: 4px; }
+}
+
+/* The smallest phone still sold. At 320 the row wants 261px of the 258px
+   there are, and the three pixels have to come from somewhere: the logo
+   is the one thing in the row whose size is a choice rather than a word
+   that has to fit. Two more pixels off it here, and nothing above 340
+   is touched. */
+@media (max-width: 340px) {
+  /* 320 is the one width where the row cannot be had for nothing. The
+     three things in it want 282px and there are 258px, and that was
+     true before the pill as well: the call button was quietly wrapping
+     onto two lines there, and no check saw it because header.js only
+     ever ran at 390 and 1440.
+
+     So the logo comes down to 14px and the call button takes the label
+     size, which is 13px and the floor for a label this site will draw.
+     Both are this width alone. */
+  .wordmark .lg { height: 14px; }
+  .hdr nav.nav-inner { gap: 6px; padding-right: 4px; }
+  .hdr .navr .btn { padding-left: 6px; padding-right: 6px; font-size: var(--t-label); }
+  .menuT { padding-left: 10px; padding-right: 10px; gap: 6px; }
 }
 
 /* --------------------------------------------------------- 8. the hero --
@@ -684,8 +838,67 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
    or below it. */
 .word { margin: 14px 0 0; font-size: 0; line-height: 0; }
 .hero .lede { margin-top: 26px; max-width: 36ch; }
+/* v23. The hero's first line is a heading now rather than a paragraph,
+   and it has to read exactly as the paragraph did. Margins are already
+   zeroed for every heading above, and .lede sets the size and the
+   leading, but the h1 rule also sets the serif display face, its weight
+   and its tracking, and those reach this line and change it: measured at
+   320, the same sentence set in Newsreader fits two lines where it used
+   to take three, so every line under it moved up by 28px. This takes
+   back the three the size and leading do not cover. */
+h1.lede { font-family: inherit; font-weight: 400; letter-spacing: normal; }
 .hero .cta { margin-top: 30px; }
 .proofline { margin-top: 20px; font-size: var(--t-small); color: var(--mute); max-width: 46ch; }
+
+/* v28. The il forno mark, inside a line of words on the home page and
+   on its own above the first trust card on Why trust it.
+
+   Only a height is ever set. The width comes from the file's own
+   proportions, which is what keeps a partner's mark the shape they drew
+   it, and the width and height attributes in the markup hold the space
+   before the file arrives so nothing on the page moves when it does.
+
+   The theme here is an attribute rather than a colour scheme, so a
+   picture element cannot pick the file: the stylesheet does. Light is
+   what a page carries unless it says otherwise, so the cream one is the
+   exception and is named by the attribute. */
+/* v29b. The mark is sized to the cap height of the words beside it,
+   not to their em box.
+
+   At 1.1em it stood 15.39px tall in a 14px line whose capitals are 11px
+   and whose lowercase is 8px: a wordmark that is all capitals, drawn
+   40 per cent taller than the capitals next to it, which is what reads
+   as too big. 0.92em is 12.88px, a hair over the cap height, which is
+   where a word set in capitals belongs.
+
+   Every value here is written out rather than left to default, because
+   the one thing worse than a size that is wrong is a size two engines
+   work out differently: the height in em, the width from the file's own
+   shape, the baseline shift, the box type, and a line-height on the
+   wrapper that cannot inherit something taller from the paragraph. The
+   width and height attributes stay on the img, which is what holds the
+   space before the file lands, and any of these rules outranks them. */
+.ilf { display: inline-block; line-height: normal; }
+.ilf img { display: none; height: 0.92em; width: auto; vertical-align: -0.08em; }
+.ilf .ilf-l { display: inline-block; }
+html[data-theme="dark"] .ilf .ilf-l { display: none; }
+html[data-theme="dark"] .ilf .ilf-d { display: inline-block; }
+/* On Why trust it it is a mark above a heading, at a size of its own
+   rather than the line's. */
+.ilf-mark img { height: 28px; }
+.ilf-mark { display: block; }
+/* v29. The partner strip, across the page above the four promises
+   rather than a fifth card among them. Same surface and same type as a
+   promise card, which is what the two codas further down the page do
+   as well: a thing of the same kind, one card wide. */
+.ilf-strip { display: block; }
+.ilf-strip p { max-width: 66ch; }
+/* v30. 44px to press. The mark inside it is 28px and stays 28px; the
+   box around it is what grows, because a link that is 31px tall is one
+   a thumb misses. checks/qa.js and checks/widths.js both read it at
+   249x31 at every width from 320 to 1440. */
+a.ilf-link { display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; }
+a.ilf-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* ----------------------------------------------------------- 9. the clip --
    A laptop on a desk, a phone on a phone. The report is cold grey and
@@ -1039,6 +1252,10 @@ html[data-theme="light"] .scene { background: none; }
   box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
   transition: border-color var(--t-panel) var(--ease-in-out), box-shadow var(--t-panel) var(--ease-in-out), filter var(--t-panel) var(--ease-in-out);
 }
+/* v25. The line about what happens to the data, under the drawing. Small
+   text in the page's muted ink, on the section's own ground where nothing
+   is drawn over it. */
+.srcs-note { margin-top: 20px; max-width: 52ch; font-size: var(--t-small); color: var(--mute); }
 .node b { display: block; font-size: var(--t-body); font-weight: 600; }
 .node small { display: block; font-size: var(--t-small); color: var(--mute); margin-top: 1px; }
 .node.on { border-color: rgba(244,163,64,.75); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }
@@ -1254,6 +1471,78 @@ html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
 
 .ch { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 56px; align-items: center; padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
 .ch.flip .txt { order: 2; }
+/* v26. A section on the product page that is one column rather than words
+   beside a frame: the tab set and the full list. Same vertical rhythm and
+   the same scroll margin as .ch, because they sit in the same stack and a
+   link landing on one should stop in the same place. */
+.ch-full { padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
+/* The first part after the hero starts nearer to it. A .ch is two
+   columns centred against each other, so its words begin below its own
+   padding edge rather than at it, and with the chapter strip gone from
+   between the two there was 188px between the last line of the hero and
+   the first line under it, against the 172px one section's spacing
+   accounts for. checks/heroes.js calls the difference a hole, and it is
+   one. Only the first part, because everywhere else the two paddings
+   meeting is the page's rhythm and not a gap. */
+.band > .wrap > .ch:first-child,
+.band > .wrap > .ch-full:first-child { padding-top: 32px; }
+/* An id a link from somebody's inbox still asks for, kept alive at the
+   top of the section that answers it.
+
+   These were .sr-only spans, which is position: absolute and clipped to
+   one pixel. A browser given one of them scrolls that pixel to the top of
+   the viewport, and the pixel is wherever the absolute box happened to
+   land: measured at 1280, product.html#board put the top of This week
+   342px above the screen, so the reader arrived below its heading with no
+   idea what they were looking at. Nothing showed it, because an anchor
+   that lands in the wrong place looks exactly like one that works.
+
+   In flow, no height, and the same scroll margin the sections carry, so
+   the reader lands on the section's own top edge. */
+.anchor-alias { display: block; height: 0; scroll-margin-top: 84px; }
+.ch-full h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
+
+/* The four tabs. Pills in the site's own button style, so there is no new
+   control here: .btn carries the shape, the focus ring and the 44px, and
+   these add only which one is chosen.
+
+   A row that wraps, never one that scrolls sideways. A tab a reader has
+   to find by dragging is a tab they will not find. */
+.otabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.otab[aria-selected="true"] { border-color: var(--ring); color: var(--ink); background: var(--s-2, rgba(255,255,255,.07)); }
+/* The border too, not only the ground. A tab is a .btn as well as an
+   .otab, and the light theme's own .btn rule counts one more thing than
+   ".otab[aria-selected=true]" does, so it was the button's edge that
+   won and the chosen tab kept everything but its ring. */
+html[data-theme="light"] .otab[aria-selected="true"] { background: rgba(20,17,23,.07); border-color: var(--ring); }
+.opane { margin-top: 26px; }
+.opane-lede { color: var(--mute); max-width: 56ch; }
+.opane > .stage { margin-top: 18px; }
+/* Clear of the frame above it. The stage casts a shadow on the page, and
+   measured off the rendered pixels the muted ink in that shadow came to
+   4.22 against a floor of 4.5: the ground under those words is not the
+   page's own ground. Full ink and clear of the shadow, because the line
+   says what else is in the job and is not something to skip. */
+.opane-also { margin-top: 20px; max-width: 64ch; color: var(--ink); }
+/* A pane that is off is out of the page, not merely invisible: hidden is
+   what the script toggles and what every check that walks the document
+   reads. Browsers drop display:none for [hidden] when any display is set
+   on the element, so this says it again. */
+.opane[hidden] { display: none; }
+/* With no scripting there is nothing to press, so all four jobs are
+   shown rather than one and three a reader cannot reach. The bootstrap
+   in the head puts `js` on the html element, so this is the real
+   question "did any script run", not a guess about the browser. */
+html:not(.js) .opane[hidden] { display: block; }
+html:not(.js) .otabs { display: none; }
+
+/* The full list. Eleven quiet cards, name then one line, in the glass the
+   rest of the site uses for a card. */
+.flist { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
+.flist li { padding: 16px 18px; border-radius: 16px; }
+.flist b { display: block; }
+.flist span { display: block; margin-top: 4px; color: var(--mute); }
+.flist-foot { margin-top: 18px; max-width: 56ch; }
 .ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
 .ch .txt p { margin-top: 16px; font-size: var(--t-lead); color: var(--mute); max-width: 42ch; }
 .proof { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(131,225,182,.35); background: rgba(131,225,182,.08); font-size: var(--t-small); max-width: 46ch; color: var(--ink); }
@@ -1390,6 +1679,20 @@ html[data-theme="light"] .endcta { background: none; }
    thing in its section has no heading to clear. */
 .sec > .wrap > .grid3:first-child { margin-top: 0; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+/* v23. What Alfredo looks at, on an industry page: three short lines,
+   set as the plan cards set theirs, with the same gap and the same marker
+   the rest of the site uses for a list of things you get. No new token
+   and no new size: body type on the existing rhythm. */
+/* The Try this block on an industry card is the product page's .tip, but
+   on the page's ground rather than inside the dark app screen, so its
+   label takes the page's muted ink instead of the stage's. */
+.ixcard .tip small { color: var(--mute); }
+.looks { display: grid; gap: 12px; margin-top: 20px; max-width: 46ch; }
+.looks li { position: relative; padding-left: 20px; font-size: var(--t-body); }
+.looks li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+}
 
 .plan { border-radius: 20px; padding: var(--pad-card); display: flex; flex-direction: column; gap: 12px; }
 .plan.is-best { border-color: rgba(244,163,64,.45); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 50px rgba(244,163,64,.14), var(--glass-shadow); }
@@ -1526,6 +1829,27 @@ html[data-theme="light"] .close .t-strong { color: #ffffff; }
 }
 .hero .lede strong { font-weight: 500; color: var(--ink-strong); }
 .close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
+/* v27. The four answers as one row of chips under that sentence.
+
+   The band is dark in both themes, so these take the light verdict
+   colours in both and need no light theme override: the -ink variants
+   are for a verdict sitting on the bone ground, which this is not.
+
+   The border is the colour at half strength, which is how .chip already
+   does it, so a row of four does not read as four boxes. The row wraps
+   on a phone rather than scrolling sideways. */
+.vchips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.vchip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--cb); color: var(--c); font-size: var(--t-small); line-height: 1.25; }
+.vchip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+/* Prefixed, because the kind words on their own are not free: .back is
+   already the close band's display serif, and a chip called .back came
+   out set in it, 410px wide and four times the size of the three beside
+   it. The pixel sweep would have read it as text on a dark ground and
+   passed it. */
+.vchip.v-worked { --c: var(--worked); --cb: rgba(131,225,182,.5); }
+.vchip.v-none { --c: var(--noeffect); --cb: rgba(217,223,233,.5); }
+.vchip.v-back { --c: var(--backfired); --cb: rgba(255,171,150,.5); }
+.vchip.v-unclear { --c: var(--unclear); --cb: rgba(201,182,240,.5); }
 html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
 /* Equal heights, and the buttons on one baseline across the three. */
 .plan { height: 100%; }
@@ -1667,7 +1991,21 @@ html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
 .foot { padding-block: 40px 28px; border-top: 1px solid var(--line); margin-top: 0; }
 html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198; border-top-color: rgba(255,255,255,.08); }
 .foot-top { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: start; }
-.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
+/* The footer's links are rows in a list, and a row is a tap target, so
+   each one is 44px tall. v23 put six links inside the footer's sentence,
+   and this rule turned each of those words into a 44px tall box in the
+   middle of a line: the sentence came apart, with the words on their own
+   baselines and the commas adrift. So the rule says which links it means.
+   The wordmark, the two lists and the social links are rows. */
+.foot .wordmark,
+.foot nav a,
+.foot ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
+.foot a { color: var(--mute); text-decoration: none; }
+/* A link inside running prose is a word, not a row. It reads as a link
+   because it is underlined and set in the page's own ink, not because it
+   is a box: a 44px box inside a sentence is not a bigger tap target, it
+   is a broken sentence. */
+.foot .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 @media (hover: hover) { .foot a:hover { color: var(--ink); } }
 @media (hover: hover) { html[data-theme="light"] .close + .foot a:hover { color: #fff; } }
 .foot h3 { font-size: var(--t-label); font-weight: 600; color: var(--ink); margin-bottom: 10px; }
@@ -1720,6 +2058,13 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .srcs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
   .srcs .node { grid-column: span 2; }
   .srcs .node:nth-child(4), .srcs .node:nth-child(5) { grid-column: span 3; }
+  /* v26. Four tabs on a phone sit two and two. flex-wrap does that on its
+     own once each one is wide enough to need the room, and this makes sure
+     of it: two per row, never four squeezed or one row scrolling off the
+     right edge. */
+  .otabs { gap: 8px; }
+  .otab { flex: 1 1 calc(50% - 4px); }
+  .flist { grid-template-columns: minmax(0, 1fr); }
   .node { padding: 9px 12px; }
   .node small { display: none; }
   .brain { width: 150px; }

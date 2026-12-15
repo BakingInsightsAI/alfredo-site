@@ -1,0 +1,24 @@
+---
+/* The il forno logo.
+
+   A partner's mark, not ours, so it is used as it was given: two PNGs,
+   1200 by 135, one dark grey for a light ground and one cream for a
+   dark one. Neither is altered, and width and height are written out at
+   their real size so the browser knows the shape before the file lands
+   and nothing moves when it does. Only the height is ever set in CSS;
+   the width follows from it, so the proportions hold at every size.
+
+   Two files rather than one that is recoloured: the theme here is a
+   data-theme attribute, not a colour scheme media query, so a picture
+   element cannot choose between them. The stylesheet shows one and
+   hides the other, and a hidden one is out of the accessibility tree,
+   so the name is read once rather than twice. */
+import { asset as A } from '../lib/shared.js';
+const { className = '' } = Astro.props;
+---
+<span class={`ilf ${className}`.trim()}>
+  <img class="ilf-l" src={A('assets/ilforno_logo.png')} alt="il forno"
+       width="1200" height="135" decoding="async">
+  <img class="ilf-d" src={A('assets/ilforno_logo_cream.png')} alt="il forno"
+       width="1200" height="135" decoding="async">
+</span>

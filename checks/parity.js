@@ -29,18 +29,31 @@ const CONTENT = process.env.CONTENT ||
 const MUST = {
   'index.html': [
     'home.v15.intro_word', 'home.v15.lede', 'home.v15.cta_call', 'home.v15.cta_think',
-    'home.proof.claim', 'home.v15.scene_heading', 'home.v15.scene_say',
+    /* v28: the proof line is in two halves now, with the partner's
+       mark between them, so both halves are asked for. */
+    'home.proof.claim_before', 'home.proof.claim_after',
+    'home.v15.scene_heading', 'home.v15.scene_say',
     'home.v15.brain_line', 'home.v15.close_lead', 'home.v15.price_line',
     'home.v15.sources[].name', 'home.v15.sources[].line',
     'site.founding.body', 'site.founding.audience',
   ],
+  /* v26: the page is five sections, not a walk through eleven parts.
+     What it carries is the hero, the weekly list's own chapter, the four
+     jobs, the full list and the close. The chapters whose stages are
+     behind a tab do not show their own name, heading and body any more,
+     and the five whose stages came off the page show nothing at all:
+     their copy is still in product.yaml and their components are still
+     in components/stages, which is what the README there is for, but a
+     string this page does not show is not this page's to carry. */
   'product.html': [
     'product.intro.heading', 'product.intro.lede', 'product.demo_note',
-    'product.chapters[].name', 'product.chapters[].heading', 'product.chapters[].body',
-    'product.ask.heading', 'product.ask.body', 'product.ask.note', 'product.ask.question',
+    'product.hero_sources_label', 'product.week_intro',
+    'product.outcomes.eyebrow', 'product.outcomes.heading',
+    'product.outcomes.tabs[].name', 'product.outcomes.tabs[].lede', 'product.outcomes.tabs[].also',
+    'product.full_list.eyebrow', 'product.full_list.heading', 'product.full_list.foot',
+    'product.full_list.items[].name', 'product.full_list.items[].line',
     'product.close.heading', 'product.close.body',
     'pages.honesty.verdicts[].word', 'pages.honesty.verdicts[].meaning',
-    'home.proof.day_one',
   ],
   'honesty.html': [
     'pages.honesty.heading', 'pages.honesty.subline', 'pages.honesty.promises_heading',
@@ -121,11 +134,15 @@ function pick(root, spec) {
       process.exit(1);
     }
     await pg.waitForTimeout(400);
-    /* Everything the page says, including what is behind a disclosure:
-       a question whose answer is in a closed details is still on the
-       page, and innerText alone would not see it. */
+    /* Everything the page says, including what is behind a disclosure
+       or a tab: a question whose answer is in a closed details, or a job
+       behind a pane a reader has not pressed yet, is still on the page,
+       and innerText alone would not see either. Both are opened rather
+       than read out of the markup, so what is counted is still text that
+       renders, not a string that happens to be in the document. */
     const text = flat(await pg.evaluate(() => {
       document.querySelectorAll('details').forEach((d) => { d.open = true; });
+      document.querySelectorAll('.opane[hidden]').forEach((x) => x.removeAttribute('hidden'));
       return document.body.innerText;
     }));
 

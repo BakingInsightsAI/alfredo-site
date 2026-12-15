@@ -11,8 +11,10 @@
    page. Nothing was deleted from the YAML. */
 import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
-import { site, home } from '../lib/data.js';
+import { site, home, pages, industries } from '../lib/data.js';
+import { industryParts } from '../lib/shared.js';
 import Logo from '../components/Logo.astro';
+import IlForno from '../components/IlForno.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
@@ -55,18 +57,45 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
     <div class="wrap hero-grid">
       <div>
         <p class="intro-word">{v.intro_word}</p>
-        <h1 class="word"><span class="sr-only">alfredo</span><Logo /></h1>
+        {/* The wordmark is a drawing of the name, so it carries the name
+            as its own label and is no longer a heading. The heading is the
+            sentence below, which is what this page is actually about.
+
+            The brand prefix in front of that heading is visually hidden,
+            not shown. Shown, styled as the hero eyebrow asks, it adds a
+            line above the heading and moves everything under it: measured
+            at 320, 390, 768, 1024 and 1440, the call moved down by 25 to
+            63px and the top of the clip with it, which is a change to the
+            look of the page and, at 320, spends most of what is left of
+            the 700px first screen. Hidden, the page reads exactly as it
+            did and a machine still gets the brand in front of the claim. */}
+        <div class="word"><span class="sr-only">{v.logo_alt}</span><Logo /></div>
         {/* Two lines, two thoughts. What Alfredo is and what it costs,
             in ink at lead size; then what it does and who it is for,
             quieter and smaller. Two paragraphs rather than one sentence
             run on, because the second is not a continuation of the first. */}
-        <p class="lede"><strong>{v.lede_strong}</strong></p>
-        <p class="lede-sub">{v.lede}</p>
+        <h1 class="lede"><span class="sr-only">{v.h1_prefix} </span><strong>{v.lede_strong}</strong></h1>
+        {/* v29. The six kinds of business in this sentence are the six
+            pages written for them, and until now the only way a reader
+            found one was the footer. The sentence itself does not
+            change: it is split on those six words and nothing else, so
+            every character of it comes back in the same order, and the
+            words carry a link each. */}
+        <p class="lede-sub">{industryParts(v.lede, industries.pages).map((part) => (
+          part.href ? <a class="ind-link" href={part.href}>{part.text}</a> : part.text
+        ))}</p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>
         </div>
-        <p class="proofline">{`${home.proof.claim} ${v.proof_tail}`}</p>
+        {/* v28. The partner's mark sits inside the sentence, between
+            "every" and "location", at a little over the line's own size
+            and standing on its baseline. The spaces around it are real
+            spaces in the markup, so the line breaks where a line of
+            words would break and the mark is only ever on a line of its
+            own if the wrap puts it there. */}
+        <p class="proofline">{home.proof.claim_before}{' '}<IlForno
+          />{' '}{`${home.proof.claim_after} ${v.proof_tail}`}</p>
       </div>
       {/* #app is where the Action Center used to be anchored. The
           Action Center is not on this page any more, but the anchor has
@@ -115,6 +144,28 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
         </div>
       </div>
 
+      {/* The line about what happens to all of this, under the drawing
+          rather than inside it.
+
+          It was under the five sources, in their own column, which is
+          where it belongs at 1440 and only there. Below the laptop the
+          drawing collapses to one column and the wires fan from the
+          source cards down to the middle: the amber curves were drawn
+          straight through the sentence, and the pixel sweep read the
+          brightest thing under the words as the ground and put the
+          contrast at 1.09 against a floor of 4.5. A line a reader has to
+          pick out of a drawing is not a line.
+
+          Here it is clear of the wire field at every width, and it reads
+          as a note on the whole of what Alfredo looks at, which is what
+          it is about.
+
+          No icon: a lock would be the site's first inline icon beside
+          running text, and the brief says the existing icon style or
+          none. There is no such style here, only the logo and the two
+          social marks in the footer. */}
+      <p class="srcs-note">{v.sources_privacy}</p>
+
       <p class="steps">
         {findings.map(() => <i aria-hidden="true"></i>)}
         <span>{home.app.label}</span>
@@ -129,6 +180,22 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
       <p class="lead">{v.close_lead}</p>
       {/* The promise the whole site rests on, said once, here. */}
       <p class="t-lead close-checkback">{v.close_checkback}</p>
+
+      {/* v27. The four answers, right under the sentence that says
+          Alfredo checks back, in the colours they carry everywhere else
+          on the site. Four, not three, and "Not enough information" has
+          a colour of its own rather than a shade of "No effect".
+
+          Labels only. What each one means is the job of Why trust it,
+          and the sentence above already says what they are for. The
+          words are read from pages.yaml, with the full stop each one is
+          written with there taken off, so the site keeps one list of
+          them rather than two that can drift apart. */}
+      <div class="vchips">
+        {pages.honesty.verdicts.map((w) => (
+          <span class={`vchip v-${w.kind}`}><i aria-hidden="true"></i>{w.word.replace(/\.$/, '')}</span>
+        ))}
+      </div>
 
       <div class="offer" id="foundingOffer">
         <div>

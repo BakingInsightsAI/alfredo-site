@@ -1,0 +1,26 @@
+---
+/* Guests: the regulars, and who has gone quiet.
+
+   Off the product page since v26 and kept here on purpose. See the
+   README beside this file. */
+import { product } from '../../lib/data.js';
+const p = product;
+const guests = Object.fromEntries(p.chapters.map((c) => [c.id, c])).guests;
+---
+<div class="stage" data-fill>
+  <div class="sh"><span>{guests.quiet_name}</span><span>{p.label}</span></div>
+  <div class="kp">
+    {guests.tiles.map((t) => <div><small>{t.name}</small><b>{t.figure}</b><small>{t.note}</small></div>)}
+  </div>
+  <div class="bars2">
+    <div class="b2">
+      <span>{guests.quiet_name}</span><b>{guests.quiet_figure}</b>
+      <span class="trk"><i class="cost" style="width:34%"></i></span>
+    </div>
+  </div>
+  <p class="tip" style="margin:18px 0 0"><small>{guests.quiet_name}</small>{guests.quiet_note}</p>
+  {guests.second && (
+    <p class="tip" style="margin:12px 0 0"><small>{guests.second_label}</small>{`${guests.second} ${guests.second_try}`}</p>
+  )}
+  <p class="stage-foot">{guests.who_note}</p>
+</div>

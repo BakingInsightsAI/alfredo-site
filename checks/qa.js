@@ -9,10 +9,11 @@ const DATA = JSON.parse(require('fs').readFileSync(CONTENT, 'utf8')).data;
 const NAV_CTA = (DATA.site.next && DATA.site.next.nav_cta_label) || DATA.site.nav_cta.label;
 // the same opt in switch the repo checks use, defined once
 const { stubBeacon } = require('./stub-beacon.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const EXE = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
-const ALL = ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
+const ALL = ALL_PAGES();
 const WIDTHS = [360, 390, 768, 1024, 1440];
 let fails = 0;
 const ok = (c, m) => { console.log('    ' + (c ? 'pass  ' : 'FAIL  ') + m); if (!c) fails++; };
@@ -123,7 +124,11 @@ const CONTRAST = `window.__sweep = function () {
         for (let i = 1; i < hs.length; i++) if (hs[i] > hs[i-1] + 1) skips++;
         return { over: document.documentElement.scrollWidth - innerWidth, small,
           h1: document.querySelectorAll('h1').length, skips, skip: !!document.querySelector('.skip'),
-          disclosure: /Images are AI generated for illustration/.test(document.body.innerText) };
+          /* v30: the line was reworded in v28, when a real partner's
+             mark went on the site and "no business shown is real"
+             stopped being true. The old pattern matched nothing and
+             this failed on every page. */
+          disclosure: /Interface images are AI generated for illustration/.test(document.body.innerText) };
       });
       const line = String(W).padStart(4) + 'px ' + p.padEnd(13);
       ok(r.over <= 0, line + 'no horizontal overflow' + (r.over > 0 ? ' (' + r.over + 'px)' : ''));

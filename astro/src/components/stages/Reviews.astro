@@ -1,0 +1,40 @@
+---
+/* Reviews: yours, next to the places down the street.
+
+   Off the product page since v26 and kept here on purpose. See the
+   README beside this file. */
+import { product, home } from '../../lib/data.js';
+const p = product;
+const reviews = Object.fromEntries(p.chapters.map((c) => [c.id, c])).reviews;
+---
+<div class="stage">
+  <div class="seg" id="rvSeg" role="group" aria-label={reviews.switch_label}>
+    <button type="button" data-side="you" aria-pressed="true">{reviews.you_label}</button>
+    <button type="button" data-side="near" aria-pressed="false">{reviews.near_label}</button>
+  </div>
+  {/* The two sets are stacked in one grid cell and crossfaded, so the
+      toggle changes the chips themselves rather than one word under an
+      unchanged set, and nothing below them moves when it is pressed.
+      The set that is off ends at visibility: hidden, not opacity 0, so
+      it is out of the page for a reader, for a screen reader and for
+      every check that walks the document. */}
+  <div class="chipstack">
+    <div class="chipset is-on" data-chips="you">
+      {(reviews.themes_you ?? reviews.pairs.flatMap((pr) => pr.themes_you)).map((t) => <span class="chip g">{t}</span>)}
+    </div>
+    <div class="chipset" data-chips="near" aria-hidden="true">
+      {(reviews.themes_near ?? reviews.pairs.flatMap((pr) => pr.themes_near)).map((t) => <span class="chip r">{t}</span>)}
+    </div>
+  </div>
+  {/* The ratings read "4.8 out of 5" with no window on them, so a
+      reader could not tell whether that was this month or ever.
+      product.yaml defines none and this site does not invent one,
+      so the themes carry the part. */}
+  <div class="saystack">
+    <p class="vs is-on" data-says="you">{reviews.says_you ?? `${reviews.themes_label}, ${reviews.you_label.toLowerCase()}.`}</p>
+    <p class="vs" data-says="near" aria-hidden="true">{reviews.says_near ?? `${reviews.themes_label}, ${reviews.near_label.toLowerCase()}.`}</p>
+  </div>
+  {reviews.finding && <p class="t-body measure" style="margin-top:16px">{reviews.finding}</p>}
+  <p class="tip" style="margin:18px 0 0"><small>{reviews.try_label ?? home.app.try}</small>{reviews.try}</p>
+  <p class="stage-foot">{p.label}</p>
+</div>

@@ -13,11 +13,12 @@
 
    Usage: node checks/words.js [page ...]                                 */
 const { chromium } = require('playwright');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const ARGS = process.argv.slice(2).filter(a => a.endsWith('.html'));
 const ALL = ARGS.length ? ARGS
-  : ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
+  : ALL_PAGES();
 
 let fails = 0;
 const ok = (c, m) => { console.log('    ' + (c ? 'pass  ' : 'FAIL  ') + m); if (!c) fails++; };
@@ -38,6 +39,12 @@ const BANNED_PHRASES = [
   // claims the site does not make about itself or about anyone else
   'does the homework', 'you run the restaurant', 'you run the room',
   'the only', 'nobody else', 'no one else',
+  /* The POS, everywhere, is "the POS system you already use". The short
+     form reads the same to a person and is a different promise to a
+     reader deciding whether their own till is covered, and once one page
+     says it the next one copies it. The full phrase does not contain the
+     short one, so this fails on the short form only. */
+  'the POS you already use',
   // three answers, before there were four. Both the count and the two
   // lines that were retired with it.
   'three words', 'one of three', 'three ways',

@@ -4,11 +4,12 @@
 const { chromium } = require('playwright');
 // the same opt in switch the repo checks use, defined once
 const { stubBeacon } = require('./stub-beacon.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE=process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const EXE='/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
 const WIDTHS=[360,390,430,1366,1440,320,768];
-const PAGES=['index.html','product.html','honesty.html','pricing.html','pilot.html', 'faq.html'];
+const PAGES=ALL_PAGES();
 let bad=0;
 (async()=>{
   const b=await chromium.launch({executablePath:EXE,args:['--no-sandbox','--headless=new']});

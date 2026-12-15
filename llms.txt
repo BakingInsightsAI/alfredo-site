@@ -1,6 +1,6 @@
 # Alfredo by BakingInsightsAI
 
-> Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.
+> Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks.
 
 Alfredo is for restaurants, bars, breweries, cafes, bakeries and food
 trucks that ring their sales through a POS. It puts your sales, costs,
@@ -16,6 +16,10 @@ publicly. If we cannot trace it, you do not see it.
 Alfredo connects to the POS system you already use, with no new hardware and
 no staff training.
 
+Customer data is private to each business. It is never sold, never shared, and
+never used to train AI models. Access is limited to the customer's own team and
+the Alfredo staff who run and support the account.
+
 ## Pages
 
 - [Restaurant analytics](https://bakinginsightsai.com/): The opening: what Alfredo is, and a week of suggestions as an owner would see them.
@@ -24,6 +28,17 @@ no staff training.
 - [About us](https://bakinginsightsai.com/pilot.html): About us: why Alfredo exists and where it is today.
 - [Pricing, from $99 a month](https://bakinginsightsai.com/pricing.html): Pricing: the three plans, what is in each, and the founding offer.
 - [Questions and answers](https://bakinginsightsai.com/faq.html): Questions and answers about Alfredo, in short.
+
+## For your kind of business
+
+One page each, with what Alfredo looks at there and two examples of the kind of thing it finds.
+
+- [Alfredo for independent restaurants](https://bakinginsightsai.com/restaurants.html): Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.
+- [Alfredo for independent bars](https://bakinginsightsai.com/bars.html): Alfredo helps independent bars bring more guests through the door and keep more of what they make.
+- [Alfredo for breweries and taprooms](https://bakinginsightsai.com/breweries.html): Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.
+- [Alfredo for independent cafes](https://bakinginsightsai.com/cafes.html): Alfredo helps independent cafes decide what to feature and which items to pair.
+- [Alfredo for independent bakeries](https://bakinginsightsai.com/bakeries.html): Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.
+- [Alfredo for food trucks](https://bakinginsightsai.com/food-trucks.html): Alfredo helps food truck owners see which items earn the most and what guests nearby want.
 
 ## Pricing
 
@@ -45,4 +60,4 @@ The first 10 businesses get everything free for six months, and 9 of 10 spots ar
 ## Notes
 
 Every example on the site is labeled as an illustrative example.
-Images are AI generated for illustration. No person or business shown is real.
+Example findings and numbers are illustrative and do not show a real business. Interface images are AI generated for illustration.

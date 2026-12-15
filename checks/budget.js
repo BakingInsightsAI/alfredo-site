@@ -14,9 +14,10 @@
 */
 const { chromium } = require('playwright');
 const zlib = require('node:zlib');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 const CAP = 150 * 1024;
 const ISLANDS = ['index.html'];      // the only page with a React island
 

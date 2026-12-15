@@ -19,6 +19,7 @@
    Usage: node checks/pixels.js [folder] [--open] [width ...]            */
 const { chromium } = require('playwright');
 const { stubBeacon } = require('./stub-beacon.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 // The root the folder argument hangs off, not a folder itself. It used to
 // end in alfredo-site-staging/, so the moment checks.sh started passing the
 // folder name as well this fetched .../alfredo-site-staging/alfredo-site-
@@ -31,7 +32,7 @@ if (SUB && !SUB.endsWith('/')) { SUB += '/'; }
 const OPEN = process.argv.includes('--open');
 const WIDTHS = process.argv.slice(3).map(Number).filter(Boolean);
 const USE = WIDTHS.length ? WIDTHS : [390, 768, 1440];
-const PAGES = ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
+const PAGES = ALL_PAGES();
 
 function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
 function L(r, g, b) { return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); }

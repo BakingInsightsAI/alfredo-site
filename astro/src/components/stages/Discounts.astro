@@ -1,0 +1,32 @@
+---
+/* Discounts: what was recorded against what came off list prices, and
+   the rows behind it. Lifted out of product.astro in v26.
+
+   The "Also this week" line that used to close this stage is not here.
+   It was about the Monday discount, which is one of the two rows v26
+   takes off the weekly list, so on this page it now points at something
+   a reader cannot see. The copy is untouched in product.yaml. */
+import { product } from '../../lib/data.js';
+const p = product;
+const disc = Object.fromEntries(p.chapters.map((c) => [c.id, c])).discounts;
+---
+<div class="stage" data-fill>
+  <div class="sh"><span>{disc.rows_label}</span><span>{p.label}</span></div>
+  <div class="bars2">
+    {disc.bars.map((b) => (
+      <div class="b2">
+        <span>{b.name}</span><b>{b.figure}</b>
+        <span class="trk"><i class={b.kind === 'gap' ? 'cost' : undefined} style={`width:${b.width}%`}></i></span>
+      </div>
+    ))}
+  </div>
+  <p class="stage-foot" style="margin-bottom:6px">{disc.open_hint}</p>
+  <div data-rows="many">
+    {disc.rows.map((r, i) => (
+      <>
+        <button class={i === 0 ? 'row hot' : 'row'} type="button"><span>{r.name}</span><span>{r.figure}</span></button>
+        <div class="det"><div><p class="tip">{r.note}</p></div></div>
+      </>
+    ))}
+  </div>
+</div>

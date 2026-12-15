@@ -32,7 +32,7 @@ def render() -> str:
     build.resolve_faq(data)           # and the substitutions it then makes
     site = data["site"]
     per_page = {}
-    for page in site["pages"]:
+    for page in build.all_pages(data):
         per_page[page["output"]] = {
             "canonical": build.page_url(site, page),
             "jsonld": build.blocks_for(page["key"], data, page),

@@ -17,10 +17,11 @@
    Usage: node checks/noshift.js [page ...]                               */
 const { chromium } = require('playwright');
 const { stubBeacon } = require('./stub-beacon.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8817/alfredo-prod/';
 const PAGES = process.argv.slice(2).filter(a => a.endsWith('.html'));
-const USE = PAGES.length ? PAGES : ['index.html', 'product.html', 'honesty.html', 'pilot.html', 'pricing.html', 'faq.html'];
+const USE = PAGES.length ? PAGES : ALL_PAGES();
 
 /* What each page is allowed. Zero everywhere except two pages that already
    shifted before any of this week's work, both around the moment the fonts

@@ -1,0 +1,20 @@
+---
+/* Pairings: what guests already order together.
+
+   Off the product page since v26 and kept here on purpose. See the
+   README beside this file. */
+import { product } from '../../lib/data.js';
+const p = product;
+const pairs = Object.fromEntries(p.chapters.map((c) => [c.id, c])).pairings;
+---
+<div class="stage">
+  <div class="sh"><span>{pairs.rate_label}</span><span>{p.label}</span></div>
+  <div class="pair">
+    <span class="pill">{pairs.rows[0].pair.split(' and ')[0]}</span>
+    <span class="plus" aria-hidden="true">+</span>
+    <span class="pill">{pairs.rows[0].pair.split(' and ')[1]}</span>
+  </div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i class="o"></i></div>
+  <p class="t-strong measure" style="text-align:center;margin-inline:auto">{pairs.together_line}</p>
+  <p class="tip" style="margin:18px 0 0"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
+</div>

@@ -16,13 +16,18 @@
 
 intro:
   eyebrow: "What it does"
-  heading: "What Alfredo finds, one part at a time."
+  # v26. The page was a walk through eleven parts, one after another, and
+  # the heading said so. It is four jobs and a list now, so the heading
+  # says what the page is rather than how it is arranged.
+  heading: "Everything Alfredo does, in one place."
   lede: "Every finding comes with what to do about it. You decide. Alfredo keeps the record."
   nav_label: "Chapters"
 
 label: "Illustrative example"
 hero_sources_label: What Alfredo reads, every week
-demo_note: Interactive preview with illustrative numbers. Nothing is saved.
+# v26: shorter. "Interactive preview" described the walkthrough this page
+# used to be.
+demo_note: "Illustrative numbers. Nothing is saved."
 
 # ---------------------------------------------------------------- overview
 # Everything in one place, above the chapter viewer, so a reader sees the
@@ -357,5 +362,76 @@ ask:
 close:
   heading: "See what Alfredo finds in your numbers."
   body: "A short conversation about what Alfredo could help you try."
-  cta: "Request a demo"
+  # v26. The same words the button on every other page uses. A demo is a
+  # word for the seller; a call is the thing the reader is agreeing to.
+  cta: "Request a 30 minute call"
   cta_href: "pilot.html#pilot"
+
+# ------------------------------------------------------------------- v26 ---
+# The product page is four jobs and a list now, not a walk through eleven
+# parts. These are the words those two sections are built from. Every one
+# of them names something already on the site: the tabs mount the stages
+# that were on this page before, and the full list names the parts, in
+# the words their own chapters use.
+
+# One line under This week, in place of the chapter's longer body, since
+# the stage below it says the rest.
+week_intro: "You choose what to try and when to check back."
+
+outcomes:
+  eyebrow: "What Alfredo looks after"
+  heading: "Four jobs, one place."
+  # The tab set's own name, for a reader using a screen reader.
+  nav_label: "What Alfredo looks after"
+  # Each tab mounts a stage that was already on this page, unchanged. The
+  # "also" line names what else sits behind that job: parts that are off
+  # the page now, said in a line rather than shown as eleven stages.
+  tabs:
+    - key: guests-in
+      stage: around
+      name: "Bring more guests in"
+      lede: "The places around you, who has gone quiet, and what reviews say about you and the places nearby."
+      also: "Also in here: guests who stopped coming, your reviews next to nearby places, busy times around you."
+    - key: sales
+      stage: menu
+      name: "Grow sales"
+      lede: "A menu built around what sells and what earns, and the pairs guests already order together."
+      also: "Also in here: pairings guests already choose, sales by item, hour and day."
+    - key: margins
+      stage: discounts
+      name: "Protect margins"
+      lede: "The money that leaves without a discount, and the costs that quietly went up."
+      also: "Also in here: ingredient costs to confirm, what each dish really earns."
+    - key: works
+      stage: track-record
+      name: "Know what works"
+      lede: "Every change you try ends in one of four answers, including the ones that did not work."
+      also: "Also in here: your record of every change, baselines from before the change, a check back date you choose."
+
+full_list:
+  eyebrow: "Everything in Alfredo"
+  heading: "The full list, in one look."
+  foot: "Request a call and we will walk through the ones that matter to your business."
+  items:
+    - name: "This week"
+      line: "A short list of changes worth trying"
+    - name: "Track record"
+      line: "Every change ends in one of four answers"
+    - name: "Around you"
+      line: "Places nearby and when your area is busy"
+    - name: "Guests"
+      line: "Regulars, and who has gone quiet"
+    - name: "Reviews"
+      line: "Yours, next to the places down the street"
+    - name: "Costs"
+      line: "Ingredient prices that quietly went up"
+    - name: "Discounts"
+      line: "Money off list prices, recorded or not"
+    - name: "Pairings"
+      line: "What guests already order together"
+    - name: "Menu"
+      line: "Feature what sells and earns"
+    - name: "Recipe costing"
+      line: "What each dish really earns"
+    - name: "Ask it anything"
+      line: "Ask in plain words, get a plain answer"

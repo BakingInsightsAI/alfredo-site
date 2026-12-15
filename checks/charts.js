@@ -31,10 +31,15 @@ const WIDTHS = (process.env.WIDTHS || '390,1440').split(',').map(Number);
 const FLOOR = 20;
 
 /* page, the part to bring into view, the bars, and which way they grow. */
+/* page, the part to bring into view, the bars, which way they grow, and
+   the tab to open first where the chart is inside one. Since v26 #around
+   is a zero height alias span rather than the section, and the stage it
+   named is in the first pane: #areaStage is the frame itself and is what
+   these have to read. */
 const CHARTS = [
-  { page: 'product.html', part: '#around', hash: '#around', bars: '#around .area .a', axis: 'height', name: 'Around you, the area behind' },
-  { page: 'product.html', part: '#around', hash: '#around', bars: '#around .area .y', axis: 'height', name: 'Around you, your own hours' },
-  { page: 'product.html', part: '.trk', hash: '', bars: '.trk i', axis: 'width', name: 'the track bars' },
+  { page: 'product.html', part: '#areaStage', hash: '#around', bars: '#areaStage .area .a', axis: 'height', name: 'Around you, the area behind' },
+  { page: 'product.html', part: '#areaStage', hash: '#around', bars: '#areaStage .area .y', axis: 'height', name: 'Around you, your own hours' },
+  { page: 'product.html', part: '.trk', hash: '', bars: '.trk i', axis: 'width', name: 'the track bars', tab: 'tab-margins' },
 ];
 
 let bad = 0;
@@ -70,6 +75,13 @@ async function measure(b, c, w, mode) {
      grow from there too, not only when scrolled past. */
   await pg.goto(BASE + c.page + (mode === 'motion' ? c.hash : ''), { waitUntil: 'load' });
   await pg.waitForTimeout(500);
+  /* A chart inside a tab has to be opened first. With no script there is
+     nothing to press and nothing to open: every pane is shown, which is
+     what the stylesheet does when the bootstrap never ran. */
+  if (c.tab && mode !== 'no script') {
+    await pg.click('#' + c.tab).catch(() => {});
+    await pg.waitForTimeout(400);
+  }
   const found = await pg.evaluate((s) => {
     const el = document.querySelector(s);
     if (!el) return false;

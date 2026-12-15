@@ -26,10 +26,11 @@
    Usage: node visible.js [--shots] [width ...]                          */
 const { chromium } = require('playwright');
 const fs = require('fs');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const OUT = process.env.OUT || 'out/scroll';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 const SHOTS = process.argv.includes('--shots');
 const WIDTHS = process.argv.slice(2).map(Number).filter(Boolean);
 const USE = WIDTHS.length ? WIDTHS : [320, 360, 390, 430, 768, 1366, 1440];

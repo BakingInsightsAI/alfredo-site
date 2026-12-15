@@ -21,9 +21,10 @@
 const fs = require('fs');
 const path = require('path');
 const { ENGINE, launch } = require('./engine.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const ROOT = process.env.REPO_ROOT || path.join(__dirname, '..');
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pricing.html,pilot.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 
 /* The colours each file paints with. They are the whole difference
    between the two drawings. */

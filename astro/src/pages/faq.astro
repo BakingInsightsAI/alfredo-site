@@ -3,7 +3,8 @@
    and the answers are faq.yaml's own, with the braces already resolved
    by build.py's pipeline. */
 import V15 from '../layouts/V15.astro';
-import { site, faq } from '../lib/data.js';
+import { site, faq, industries } from '../lib/data.js';
+import { industryParts } from '../lib/shared.js';
 ---
 <V15 output="faq.html">
 
@@ -50,7 +51,17 @@ import { site, faq } from '../lib/data.js';
           {faq.entries.filter((e) => e.section === s.key).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>
-              <div class="ans">{e.a}</div>
+              {/* v29. One answer names the six kinds of business, and
+                  each word there is the link to that kind's own page.
+                  The sentence is split, never rewritten, so the text a
+                  reader sees is still character for character the text
+                  in the structured data: checks/aicheck.py compares the
+                  two with the markup taken out. */}
+              <div class="ans">{e.industry_links
+                ? industryParts(e.a, industries.pages).map((part) => (
+                    part.href ? <a class="ind-link" href={part.href}>{part.text}</a> : part.text
+                  ))
+                : e.a}</div>
             </details>
           ))}
         </div>

@@ -1,0 +1,31 @@
+---
+/* Track record: the four answers, each one a button that shows a real
+   row from the record. Lifted out of product.astro in v26, unchanged. */
+import { product, pages, record } from '../../lib/data.js';
+const p = product;
+const rec = Object.fromEntries(p.chapters.map((c) => [c.id, c]))['track-record'];
+/* The answer as a light, and the same answer as ink. On a bone ground
+   the light colours are unreadable as letters, so a row carries both
+   and the stylesheet takes whichever it needs. */
+const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', back: 'var(--backfired)', unclear: 'var(--unclear)' };
+const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
+const verdicts = pages.honesty.verdicts;
+---
+<div class="stage">
+  <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
+  <div class="ans4" id="a4">
+    {verdicts.map((v, i) => {
+      /* The four answers are written with a full stop in pages.yaml and the
+         record's rows are not, so they are matched on the words. */
+      const row = record.rows.find((r) => r.answer === v.word.replace(/\.$/, ''));
+      return (
+        <button class="a4" type="button" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
+                data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>
+          <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
+          <span>{v.meaning}</span>
+        </button>
+      );
+    })}
+  </div>
+  <p class="a4ex" id="a4ex">{`${record.rows[0].action}. ${record.rows[0].answer}: ${record.rows[0].note}`}</p>
+</div>

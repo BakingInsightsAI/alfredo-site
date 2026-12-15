@@ -22,8 +22,9 @@
        node checks/rhythm.js
        ENGINE=webkit BASE=.../ node checks/rhythm.js             */
 const { ENGINE, launch } = require('./engine.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pricing.html,pilot.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 const MOST_EMPTY = Number(process.env.MOST_EMPTY || 160);
 
 let bad = 0;

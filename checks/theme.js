@@ -18,24 +18,82 @@
 
        node checks/theme.js
        BASE=.../ node checks/theme.js                             */
-const { chromium } = require('playwright');
-const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+const { ENGINE, launch } = require('./engine.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
-/* Which tree this is. The light pass runs the whole suite against a copy
-   of the build with data-theme already on the html element, so a page
-   there starts light because it was served that way. The toggle still
-   has to work, and the choice still has to be kept; what cannot be
-   asked of that copy is what the site does with no choice stored, which
-   is the dark pass's question. */
-const SERVED = process.env.THEME === 'light' ? 'light' : 'dark';
+const PAGES = ALL_PAGES();
+/* Which tree this is. Since v26 the site is served light: the attribute
+   is in the markup, so a reader with scripting off gets the same page as
+   everyone else, and the script in the head only applies dark for
+   somebody who chose it.
+
+   The dark pass runs the whole suite against a copy with the attribute
+   forced to dark. The toggle still has to work there and the choice
+   still has to be kept; what cannot be asked of a forced copy is what
+   the site does for a visitor with nothing stored, because that copy's
+   markup answers it. That question belongs to the pass that reads the
+   build as it is served, and is asked there. */
+const SERVED = process.env.THEME === 'dark' ? 'dark' : 'light';
 const OTHER = SERVED === 'light' ? 'dark' : 'light';
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
 
 (async () => {
-  const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
+  const b = await launch();
+  console.log(`\n  engine: ${ENGINE}`);
+
+  /* -------------------------------------- 0. what a first visitor gets */
+  /* The question the whole of v26 turns on, asked of the build as it is
+     served and in both engines. A forced copy cannot answer it, so the
+     dark pass skips this one and says so. */
+  if (SERVED === 'light') {
+    console.log('\n  A VISITOR WHO HAS NEVER BEEN HERE');
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } });
+    const pg = await ctx.newPage();
+    await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+    await pg.waitForTimeout(250);
+    const first = await pg.evaluate(() => ({
+      theme: document.documentElement.dataset.theme || 'none',
+      stored: (() => { try { return localStorage.getItem('alfredo-theme'); } catch (e) { return 'threw'; } })(),
+      bg: getComputedStyle(document.body).backgroundColor,
+      meta: (document.querySelector('meta[name="theme-color"]') || {}).content,
+    }));
+    ok(first.stored === null, `nothing is stored in a fresh profile (${first.stored})`);
+    ok(first.theme === 'light', `and the page is light (${first.theme})`);
+    ok(/243, 239, 233/.test(first.bg), `on the light ground (${first.bg})`);
+    ok(first.meta === '#f3efe9', `with the light theme colour (${first.meta})`);
+
+    /* A choice, then a reload, then the choice again. Stored and read
+       across a navigation, which is the part a toggle that only swaps a
+       class would get wrong. */
+    await pg.click('#themeT');
+    await pg.waitForTimeout(300);
+    await pg.reload({ waitUntil: 'networkidle' });
+    await pg.waitForTimeout(250);
+    const kept = await pg.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      meta: (document.querySelector('meta[name="theme-color"]') || {}).content,
+    }));
+    ok(kept.theme === 'dark', `a chosen dark survives a reload (${kept.theme})`);
+    ok(kept.meta === '#000000', `and the theme colour goes with it (${kept.meta})`);
+
+    /* And back, so the persistence is not one way. */
+    await pg.click('#themeT');
+    await pg.waitForTimeout(300);
+    await pg.reload({ waitUntil: 'networkidle' });
+    await pg.waitForTimeout(250);
+    const back = await pg.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      stored: localStorage.getItem('alfredo-theme'),
+    }));
+    ok(back.theme === 'light' && back.stored === 'light',
+       `and a chosen light survives one too (${back.theme}, stored ${back.stored})`);
+    await ctx.close();
+  } else {
+    console.log('\n  A VISITOR WHO HAS NEVER BEEN HERE');
+    console.log('    pass  asked of the build as served, in the light pass, where the markup is the real one');
+  }
 
   /* ------------------------------------------- 1. it is there and works */
   console.log('\n  THE TOGGLE IS ON EVERY PAGE AND SWITCHES');
@@ -45,7 +103,7 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     await pg.goto(BASE + p, { waitUntil: 'networkidle' });
     await pg.waitForTimeout(300);
     const start = await pg.evaluate(() => ({
-      theme: document.documentElement.dataset.theme || 'dark',
+      theme: document.documentElement.dataset.theme || 'none',
       label: (document.getElementById('themeT') || {}).ariaLabel,
       bg: getComputedStyle(document.body).backgroundColor,
     }));
@@ -99,12 +157,12 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
 
   /* ------------------------------------------- 3. storage may refuse */
   console.log('\n  A WINDOW THAT REFUSES STORAGE STILL WORKS');
-  if (SERVED === 'light') {
-    /* Nothing to ask here. These pages carry the attribute in the
-       markup, so what they do with no choice stored is what the
-       document says rather than what the default is. The dark pass is
-       where that question belongs, and it is asked there. */
-    console.log('    pass  the default with no storage is the dark pass\'s question, and is asked there');
+  if (SERVED === 'dark') {
+    /* Nothing to ask here. This copy carries a forced attribute, so what
+       it does with no choice stored is what the copy says rather than
+       what the site does. The light pass reads the build as it is
+       served, so that question belongs there, and is asked there. */
+    console.log('    pass  the default with no storage is the light pass\'s question, and is asked there');
   } else {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } });
     const pg = await ctx.newPage();
@@ -120,13 +178,15 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     pg.on('pageerror', (e) => errors.push(String(e).slice(0, 80)));
     await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
     await pg.waitForTimeout(400);
-    const before = await pg.evaluate(() => document.documentElement.dataset.theme || 'dark');
+    const before = await pg.evaluate(() => document.documentElement.dataset.theme || 'none');
     await pg.click('#themeT');
     await pg.waitForTimeout(400);
     const after = await pg.evaluate(() => document.documentElement.dataset.theme);
     const menu = await pg.evaluate(() => !!document.getElementById('sheet'));
-    ok(before === 'dark', `with no storage it defaults to dark (${before})`);
-    ok(after === 'light', `and the toggle still switches it for this visit (${after})`);
+    /* v26: a first time visitor gets light, and gets it from the markup
+       rather than from a script that may not run. */
+    ok(before === 'light', `with no storage it defaults to light (${before})`);
+    ok(after === 'dark', `and the toggle still switches it for this visit (${after})`);
     ok(errors.length === 0, `nothing threw${errors.length ? ': ' + errors.join(' | ') : ''}`);
     ok(menu, 'and the rest of the page is still there');
     await ctx.close();

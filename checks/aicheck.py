@@ -21,7 +21,15 @@ LABEL = sys.argv[2] if len(sys.argv) > 2 else ROOT.name
 # correctly has none of its own, so where to read them is an input.
 # Unset, it is the same directory, which is what it has always been.
 MACHINE = pathlib.Path(os.environ.get("AI_MACHINE_FILES") or ROOT)
-PAGES = ["index.html", "product.html", "honesty.html", "pilot.html", "pricing.html", "faq.html"]
+# The story, then the six industry pages. Written out rather than read
+# from checks/pages.js because this is the python half of the suite and a
+# second reader of that file would be a second implementation of it; the
+# list below is short, and crawlers.js fails if a sitemap address is not a
+# page, so a page added to one list and not the other is caught there.
+STORY = ["index.html", "product.html", "honesty.html", "pilot.html", "pricing.html", "faq.html"]
+INDUSTRY = ["restaurants.html", "bars.html", "breweries.html", "cafes.html",
+            "bakeries.html", "food-trucks.html"]
+PAGES = STORY + INDUSTRY
 
 BANNED = ["intelligence", "segments", "dayparts", "margin bleed", "repricing queue",
           "till", "A/B", "upload", "photograph", "confidence score", "loop", "venue",
@@ -52,7 +60,8 @@ for name in PAGES:
     found[name] = (parsed, types)
     print(f"    {name:<14} {len(parsed)} block(s): {', '.join(types)}")
 
-check(all("Organization" in found[n][1] for n in PAGES), "Organization on all six pages")
+check(all("Organization" in found[n][1] for n in PAGES),
+      f"Organization on all {len(PAGES)} pages")
 check(all(found[n][1].count("SoftwareApplication") == 1 for n in ("index.html", "product.html", "pricing.html")),
       "SoftwareApplication on home, what it does and pricing, once each")
 check(not any("SoftwareApplication" in found[n][1] for n in ("honesty.html", "pilot.html", "faq.html")),
@@ -115,9 +124,29 @@ check(len(visible) == len(qs), f"the page shows {len(visible)} questions and the
 # two are compared. Decoding does not soften the check: it only puts the
 # two sides in the same alphabet, and a real difference in wording, a
 # word, a comma or a space still fails.
-same = all(unescape(v[0]) == q["name"] and unescape(v[1]) == q["acceptedAnswer"]["text"]
+# v29: one answer names the six kinds of business, and each of those
+# words is now the link to that kind's own page. The structured data has
+# to stay plain text, so the two sides are no longer the same string of
+# markup even though they are the same sentence. The tags come out of
+# the prose side before the comparison, and the comparison itself is
+# unchanged: still character for character, still on the whole answer,
+# so a word, a comma or a space out of place still fails. What it stops
+# noticing is the markup itself, which is the one difference that is
+# supposed to be there.
+TAG = re.compile(r"<[^>]+>")
+words = lambda t: unescape(TAG.sub("", t)).strip()
+same = all(words(v[0]) == q["name"] and words(v[1]) == q["acceptedAnswer"]["text"]
            for v, q in zip(visible, qs))
 check(same, "every visible question and answer is the one in the structured data, character for character")
+# The markup that was taken out above is only allowed to be a link. An
+# answer that grew a span, a strong or a line break would read
+# differently from the sentence a machine is given, and stripping tags
+# would have hidden exactly that.
+# Take the links out, and nothing that looks like a tag may be left.
+# Written the other way round first, comparing both sides with every
+# tag stripped, it compared a string with itself and could not fail.
+stray = [v[1] for v in visible if TAG.search(re.sub(r"</?a\b[^>]*>", "", v[1]))]
+check(not stray, f"the only markup inside an answer is a link ({len(stray)} with something else)")
 check(not any("{" in q["acceptedAnswer"]["text"] for q in qs), "no unfilled price or count token in any answer")
 
 print("\n  THE BEACON")
@@ -145,7 +174,11 @@ else:
     check("Sitemap: https://bakinginsightsai.com/sitemap.xml" in robots, "production robots names the sitemap")
 sm = (MACHINE / "sitemap.xml").read_text()
 locs = re.findall(r"<loc>(.*?)</loc>", sm)
-check(len(locs) == 6, f"sitemap lists six pages: {len(locs)}")
+# Every page a reader can land on: the story and the six industry pages.
+# It said six until v23, which is the number the site had then; the count
+# is read from the list now so that adding a page cannot leave this
+# asserting yesterday's number.
+check(len(locs) == len(PAGES), f"sitemap lists every page: {len(locs)} of {len(PAGES)}")
 check(all(u.startswith("https://bakinginsightsai.com") for u in locs), "every address is absolute and on the live domain")
 check(not any(x in sm for x in ("board.html", "menu.html", "intel.html")), "no redirect stub in the sitemap")
 

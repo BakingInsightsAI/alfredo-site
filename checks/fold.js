@@ -59,6 +59,14 @@ const OTHERS = [
   ['pilot.html',   '.phero .lede'],
   ['pricing.html', '.phero .lede'],
   ['faq.html',     '.phero .lede'],
+  /* The six industry pages lead with the same hero, so each one has to
+     say what it is before anything is scrolled, same as the chapters. */
+  ['restaurants.html',  '.phero .lede'],
+  ['bars.html',         '.phero .lede'],
+  ['breweries.html',    '.phero .lede'],
+  ['cafes.html',        '.phero .lede'],
+  ['bakeries.html',     '.phero .lede'],
+  ['food-trucks.html',  '.phero .lede'],
 ];
 
 const ROOT = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/');

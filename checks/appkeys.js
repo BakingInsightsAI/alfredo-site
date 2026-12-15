@@ -24,6 +24,7 @@
        node checks/appkeys.js
        BASE=.../ node checks/appkeys.js                           */
 const { chromium } = require('playwright');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 
@@ -40,30 +41,56 @@ const here = (pg) => pg.evaluate(() => {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const pg = await ctx.newPage();
 
-  /* ----------------------------------------- 1. the chapter strip */
-  console.log('\n  THE CHAPTER STRIP');
+  /* -------------------------------------------- 1. the outcome tabs */
+  /* This was the chapter strip, ten links down a page of eleven parts.
+     v26 made the page four jobs behind four tabs, and a tab set has a
+     keyboard contract a row of links does not: one stop on the way
+     through the page, then the arrows move between the tabs. Tabbing
+     through four tabs to reach the panel is not navigation. */
+  console.log('\n  THE OUTCOME TABS');
   await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
   await pg.waitForTimeout(400);
-  const strip = await pg.evaluate(() => {
-    const links = [...document.querySelectorAll('#chnav a')];
-    return { n: links.length, hrefs: links.map(a => a.getAttribute('href')),
-             focusable: links.every(a => a.tabIndex >= 0) };
+  const tabs = await pg.evaluate(() => {
+    const t = [...document.querySelectorAll('.otab')];
+    return {
+      n: t.length,
+      roles: t.every((x) => x.getAttribute('role') === 'tab'),
+      listed: !!document.querySelector('[role="tablist"]'),
+      /* Exactly one stop: the chosen tab. The other three are reached
+         with the arrows, which is what tabindex -1 means here. */
+      stops: t.filter((x) => x.tabIndex >= 0).length,
+      selected: t.filter((x) => x.getAttribute('aria-selected') === 'true').length,
+      first: t[0] && t[0].getAttribute('aria-selected') === 'true',
+      panes: t.length === [...document.querySelectorAll('.opane')].length,
+      shown: [...document.querySelectorAll('.opane')].filter((x) => !x.hasAttribute('hidden')).length,
+    };
   });
-  /* Ten since Around you was added second. The count is written out
-     rather than read off the page, because a strip that lost a part
-     would otherwise agree with itself. */
-  ok(strip.n === 10, `ten parts in the strip (${strip.n})`);
-  ok(strip.focusable, 'every one of them is in the tab order');
-  await pg.evaluate(() => document.querySelector('#chnav a[href="#costs"]').focus());
-  await pg.keyboard.press('Enter');
-  await pg.waitForTimeout(700);
-  const landed = await pg.evaluate(() => {
-    const part = document.getElementById('costs').getBoundingClientRect();
-    const bar = document.querySelector('.chwrap').getBoundingClientRect();
-    return { top: Math.round(part.top), under: Math.round(bar.bottom) };
-  });
-  ok(landed.top >= -40 && landed.top < 400,
-     `Enter on a part moves the page to it (Costs at ${landed.top}, strip ends at ${landed.under})`);
+  /* Four, written out rather than read off the page, because a set that
+     lost a tab would otherwise agree with itself. */
+  ok(tabs.n === 4, `four tabs (${tabs.n})`);
+  ok(tabs.roles && tabs.listed, 'in a tablist, each one a tab');
+  ok(tabs.panes, 'one pane for each');
+  ok(tabs.first && tabs.selected === 1, `the first is chosen on load, and only it (${tabs.selected} selected)`);
+  ok(tabs.shown === 1, `one pane is shown (${tabs.shown})`);
+  ok(tabs.stops === 1, `one tab stop for the whole set (${tabs.stops})`);
+
+  /* The arrows, from the keyboard alone. */
+  await pg.evaluate(() => document.querySelector('.otab').focus());
+  await pg.keyboard.press('ArrowRight');
+  await pg.waitForTimeout(400);
+  const moved = await pg.evaluate(() => ({
+    focused: document.activeElement.id,
+    selected: [...document.querySelectorAll('.otab')].findIndex((x) => x.getAttribute('aria-selected') === 'true'),
+    shown: [...document.querySelectorAll('.opane')].filter((x) => !x.hasAttribute('hidden')).map((x) => x.id),
+  }));
+  ok(moved.selected === 1 && moved.shown.length === 1 && moved.shown[0] === 'pane-sales',
+     `right arrow moves to the second tab and its pane (${moved.shown.join(', ')})`);
+  ok(moved.focused === 'tab-sales', `and the focus goes with it (${moved.focused})`);
+  await pg.keyboard.press('ArrowLeft');
+  await pg.waitForTimeout(400);
+  const back = await pg.evaluate(() => [...document.querySelectorAll('.opane')]
+    .filter((x) => !x.hasAttribute('hidden')).map((x) => x.id));
+  ok(back.length === 1 && back[0] === 'pane-guests-in', `left arrow comes back (${back.join(', ')})`);
 
   /* -------------------------------- 2, 3. This week, by keyboard alone */
   console.log('\n  THE WHOLE TRIAL, WITHOUT A POINTER');
@@ -120,7 +147,15 @@ const here = (pg) => pg.evaluate(() => {
   ok(filed && done, 'and the whole trial finishes with no pointer at all');
 
   /* ------------------------------- 4. the findings and the four answers */
+  /* Behind the fourth tab since v26, so it is opened first, by keyboard,
+     which is also the point: a stage inside a pane has to be reachable
+     the same way the rest of the page is. */
   console.log('\n  THE FINDINGS AND THE FOUR ANSWERS');
+  await pg.evaluate(() => document.getElementById('tab-works').focus());
+  await pg.keyboard.press('Enter');
+  await pg.waitForTimeout(400);
+  const opened = await pg.evaluate(() => !document.getElementById('pane-works').hasAttribute('hidden'));
+  ok(opened, 'Know what works opens from the keyboard');
   const answers = await pg.evaluate(() => {
     const a = [...document.querySelectorAll('#a4 .a4')];
     return { n: a.length, says: a.every(x => x.hasAttribute('aria-pressed')),
@@ -157,7 +192,7 @@ const here = (pg) => pg.evaluate(() => {
 
   /* ------------------------------------------- 6. no positive tabindex */
   console.log('\n  NOTHING JUMPS THE QUEUE');
-  for (const p of ['index.html', 'product.html', 'honesty.html', 'pilot.html', 'pricing.html', 'faq.html']) {
+  for (const p of ALL_PAGES()) {
     await pg.goto(BASE + p, { waitUntil: 'networkidle' });
     const positive = await pg.evaluate(() =>
       [...document.querySelectorAll('[tabindex]')].filter(e => +e.getAttribute('tabindex') > 0)

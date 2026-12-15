@@ -1,63 +1,60 @@
 ---
-/* The product page: one part at a time.
+/* The product page: everything Alfredo does, in one place.
 
-   The header scrolls away here and the chapter strip is the only thing
-   that pins, flush to the top edge. Two pinned bars, or one pinned bar
-   with a gap above it, is what checks/pin.js refuses.
+   It was a walk through eleven parts, one after another, with a pinned
+   chapter strip to get around it. v26 makes it five sections: the hero,
+   this week, four jobs behind four tabs, the full list, and the call.
 
-   Every anchor the site has ever had still lands on the right part:
-   the nine ids, plus #board and #demo on This week, #intel on Reviews
-   and #chat on Ask, which were the names these parts had before.
+   The four tabs mount the stages that were already on this page, each
+   one unchanged, frame for frame. The five stages that are not on the
+   page any more are in components/stages beside the four that are, with
+   their copy still in product.yaml and their styles still in v15.css.
+   Astro bundles what is imported, so a stage no page imports costs the
+   built site nothing and stays one import away from being used.
 
-   Every example is illustrative and says so inside its own frame. The
-   one real figure, the 57 ingredient cost errors, sits outside every
-   illustrative frame, in the words column, marked as real. */
+   Anchors. Every id this page has ever had still lands somewhere on it.
+   weekly-list, board and demo are This week; outcomes is the tabs, and
+   the ids of the parts those tabs took over, and of the parts that came
+   off, are empty targets inside it, so a link from somebody's inbox
+   lands on the section that answers it rather than nowhere. A browser
+   given an anchor it cannot find simply stays where it is, which is the
+   failure this prevents and which nothing on the page would show.
+
+   Every example is illustrative and says so inside its own frame. */
 import V15 from '../layouts/V15.astro';
-import { site, product, pages, record, home } from '../lib/data.js';
-import Logo from '../components/Logo.astro';
+import { site, product, home } from '../lib/data.js';
+import Around from '../components/stages/Around.astro';
+import MenuStage from '../components/stages/MenuStage.astro';
+import Discounts from '../components/stages/Discounts.astro';
+import TrackRecord from '../components/stages/TrackRecord.astro';
+import WeeklyList from '../components/stages/WeeklyList.astro';
 
 const p = product;
 /* The five things Alfredo reads, which the home page's scene also names.
    One list, in home.yaml, read by both pages. */
 const v = home.v15;
-const byId = Object.fromEntries(p.chapters.map((c) => [c.id, c]));
-const week = byId['weekly-list'], disc = byId.discounts, costs = byId.costs;
-const guests = byId.guests, reviews = byId.reviews, pairs = byId.pairings;
-const menu = byId.menu, rec = byId['track-record'];
-/* The answer as a light, and the same answer as ink. On a bone ground
-   the light colours are unreadable as letters, so a row carries both
-   and the stylesheet takes whichever it needs. */
-/* The keys are the kinds record.yaml and pages.yaml use, which for the
-   third one is "back" and not "backfired". It was spelled the long way
-   here, so that lookup came back undefined, --c was never set, and the
-   Backfired answer was the one card on the page with no coloured dot
-   and no colour on its word. checks/answers.js holds every verdict to
-   having both. */
-const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', back: 'var(--backfired)', unclear: 'var(--unclear)' };
-const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
-const verdicts = pages.honesty.verdicts;
-/* Around you is a part of this preview and not of the page at the root,
-   so it is beside `chapters` in the YAML rather than in it: putting it
-   in that list would rewrite the product page the root site builds.
-   Here it goes second, straight after This week. */
-const around = p.around;
-const chapterStrip = p.chapters.map((c) => ({ id: c.id, name: c.name }));
-/* This week, Around you, Track record, then the rest: the order the
-   parts are written in below. */
-const rest = chapterStrip.filter((c) => c.id !== 'weekly-list' && c.id !== 'track-record');
-const strip = [chapterStrip[0], { id: around.id, name: around.name },
-               chapterStrip.find((c) => c.id === 'track-record'),
-               ...rest, { id: 'ask', name: 'Ask' }];
-/* The three questions the Ask part offers. The first is the one in the
-   YAML; the other two are the questions the weekly list already answers,
-   asked in the owner's words, so no new claim is made. */
-const asks = [
-  { q: p.ask.question, a: p.ask.answer },
-  { q: 'Which dishes stopped paying for themselves?', a: costs.flags[0].note },
-  { q: 'Are my discounts under control?', a: disc.body + ' ' + disc.rows[0].note },
+const week = Object.fromEntries(p.chapters.map((c) => [c.id, c]))['weekly-list'];
+const out = p.outcomes;
+const list = p.full_list;
+
+/* The three rows This week shows, named rather than sliced: a slice
+   would quietly change which three if the order in home.yaml ever moved.
+   The other two are still in the data and still on the home page. */
+const WEEK_ROWS = [
+  'Put a burger and pint deal',
+  'Bring back the regulars',
+  'Put your speed on the lunch menu',
 ];
+
+/* The ids the parts behind the tabs used to carry, and the ids of the
+   parts that came off the page, both landing on the tab set. Written out
+   rather than derived, because this list is a promise about links that
+   already exist and not a thing to be recomputed from what is on the
+   page today. */
+const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
+                     'costs', 'guests', 'reviews', 'pairings', 'ask', 'chat'];
 ---
-<V15 output="product.html" pins="chapters">
+<V15 output="product.html">
 
   <section class="phero band">
     <div class="wrap phero-grid">
@@ -67,15 +64,8 @@ const asks = [
         <p class="lede">{p.intro.lede}</p>
         <p class="note" style="margin-top:14px">{p.demo_note}</p>
       </div>
-      {/* The 57 card used to sit here first, which was the Costs part's own
-          result on this page twice over. Then it was the weekly list in
-          miniature, which was the three cards of the This week part directly
-          below it, word for word: the same fault with different words.
-          What the hero shows now is on no other part of this page: the five
-          things Alfredo reads, which is where every part below starts. */}
-      {/* Not aria-hidden any more: the old block here was decoration that
-          repeated the page, and this one is the only place the five sources
-          are named on it. */}
+      {/* The five things Alfredo reads, which is where every section
+          below starts. */}
       <aside class="hero-vis">
         <ul class="vis-srcs">
           {v.sources.map((s) => (
@@ -92,331 +82,71 @@ const asks = [
 
   <div class="band"><div class="wrap">
 
-    <div class="chwrap">
-      <nav class="chnav" id="chnav" aria-label={p.intro.nav_label}>
-        {strip.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
-      </nav>
-    </div>
-
     {/* ------------------------------------------------------ this week -- */}
     <section class="ch" id="weekly-list">
-      <span id="board" class="sr-only" aria-hidden="true"></span>
-      <span id="demo" class="sr-only" aria-hidden="true"></span>
+      <span id="board" class="anchor-alias" aria-hidden="true"></span>
+      <span id="demo" class="anchor-alias" aria-hidden="true"></span>
       <div class="txt">
         <span class="eyebrow"><i></i>{week.name}</span>
         <h2>{week.heading}</h2>
-        <p>{week.body}</p>
+        <p>{p.week_intro}</p>
       </div>
-      <div class="stage">
-        <div class="sh"><span class="sr-only">alfredo</span><Logo /><span>{home.app.updated}</span></div>
-        <div data-rows="one">
-          {/* All five, not the first three. v21 names five findings for this part
-             and three of them were being cut off the end of the list. */}
-          {home.app.cards.map((c, i) => (
-            <>
-              <button class="row" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
-                <span class="t-strong">{c.title}</span>
-                <span>{c.tags.join(', ')}</span>
-              </button>
-              <div class={i === 0 ? 'det open' : 'det'}>
-                <div>
-                  <p class="tip"><small>{home.app.what_label}</small>{c.what}</p>
-                  <p class="tip"><small>{home.app.why_label}</small>{c.why}</p>
-                  <p class="tip"><small>{home.app.try}</small>{c.do}</p>
-                  <div class="acts" id={`wa${i}`}>
-                    <button class="sb go" type="button" data-try={String(i)}>{home.app.try}</button>
-                    <button class="sb" type="button" data-not={String(i)}>Not right now</button>
-                  </div>
-                </div>
-              </div>
-            </>
-          ))}
-        </div>
-        <p class="stage-foot">{home.app.label}</p>
-      </div>
+      <WeeklyList only={WEEK_ROWS} />
     </section>
 
-        {/* ----------------------------------------------------- around you --
-        #intel used to land on the capabilities overview, which is not on
-        this page any more. It belongs here: the part about what is
-        happening outside your four walls. */}
-    <section class="ch flip" id="around">
-      <span id="intel" class="sr-only" aria-hidden="true"></span>
+    {/* ------------------------------------------------------- outcomes -- */}
+    <section class="ch-full" id="outcomes">
+      {RETIRED_IDS.map((id) => <span id={id} class="anchor-alias" aria-hidden="true"></span>)}
       <div class="txt">
-        <span class="eyebrow"><i></i>{around.eyebrow}</span>
-        <h2>{around.heading}</h2>
-        <p>{around.body}</p>
+        <span class="eyebrow"><i></i>{out.eyebrow}</span>
+        <h2>{out.heading}</h2>
       </div>
-      <div class="stage" id="areaStage" data-fill>
-        <div class="sh"><span>{around.stage_label}</span><span>{p.label}</span></div>
-        <div class="area">
-          {around.hours.map((h, i) => (
-            <div class={`col${around.gap.includes(i) ? ' gap' : ''}`}>
-              <div class="a" style={`height:${around.area[i]}%`}></div>
-              <div class="y" style={`height:${around.you[i]}%`}></div>
-            </div>
-          ))}
-          <span class="gapnote" style="left:4%">{around.gap_note}</span>
-        </div>
-        {/* What the chart is drawn from, so it does not read as the
-            sales of the places nearby, which it is not. */}
-        <p class="note" style="margin-top:10px">{around.chart_note}</p>
-        <div class="hrs" aria-hidden="true">{around.hours.map((h) => <span>{h}</span>)}</div>
-        <p class="legend2">
-          <span><i style="background:rgba(249,196,125,.35)"></i>{around.area_label}</span>
-          <span><i style="background:var(--rasp)"></i>{around.you_label}</span>
-        </p>
-        <p class="sr-only">{`${around.area_label} against ${around.you_label}, hour by hour. ${around.gap_note}.`}</p>
-        <div class="near">
-          {around.nearby.map((n) => (
-            <div class="np"><span>{n.name}</span><span>{n.says}</span></div>
-          ))}
-        </div>
-        {around.finding && <p class="t-body measure" style="margin-top:16px">{around.finding}</p>}
-        <div class="tip" style="margin:16px 0 0"><small>{around.try_label}</small>{around.try}</div>
+
+      {/* One pane at a time, and the visitor chooses. No autoplay: a
+          panel that changes under a reader who is reading it is the one
+          thing a tab set must not do. */}
+      <div class="otabs" role="tablist" aria-label={out.nav_label}>
+        {out.tabs.map((t, i) => (
+          <button class="btn otab" type="button" role="tab" id={`tab-${t.key}`}
+                  aria-controls={`pane-${t.key}`} aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? undefined : '-1'}>{t.name}</button>
+        ))}
       </div>
+
+      {out.tabs.map((t, i) => (
+        <div class="opane" role="tabpanel" id={`pane-${t.key}`} aria-labelledby={`tab-${t.key}`}
+             tabindex="0" hidden={i === 0 ? undefined : true}>
+          <p class="t-body measure opane-lede">{t.lede}</p>
+          {t.stage === 'around' && <Around />}
+          {/* Without its Try this line, which names the fish tacos row
+              this page no longer shows. See the comment in the stage. */}
+          {t.stage === 'menu' && <MenuStage showTry={false} />}
+          {t.stage === 'discounts' && <Discounts />}
+          {t.stage === 'track-record' && <TrackRecord />}
+          {/* t-small, not .note: .note is 13px, and this is running text,
+              which rule 13 of CLAUDE.md keeps at 14px or over on a phone.
+              It also carries meaning, so it is not set in the muted ink
+              the site keeps for what a reader can skip. */}
+          <p class="t-small opane-also">{t.also}</p>
+        </div>
+      ))}
     </section>
 
-    {/* Track record is third, after This week and Around you. The
-        honest follow up is the thing a reader is most entitled to
-        doubt, so it comes early rather than at the end. */}
-    {/* -------------------------------------------------- track record --- */}
-    <section class="ch flip" id="track-record">
+    {/* ------------------------------------------------------ full list -- */}
+    <section class="ch-full" id="everything">
       <div class="txt">
-        <span class="eyebrow"><i></i>{rec.name}</span>
-        <h2>{rec.heading}</h2>
-        <p>{rec.body}</p>
+        <span class="eyebrow"><i></i>{list.eyebrow}</span>
+        <h2>{list.heading}</h2>
       </div>
-      <div class="stage">
-        <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
-        <div class="ans4" id="a4">
-          {verdicts.map((v, i) => {
-            /* The four answers are written with a full stop in pages.yaml and the
-               record's rows are not, so they are matched on the words. */
-            const row = record.rows.find((r) => r.answer === v.word.replace(/\.$/, ''));
-            return (
-              <button class="a4" type="button" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
-                      data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>
-                <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
-                <span>{v.meaning}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p class="a4ex" id="a4ex">{`${record.rows[0].action}. ${record.rows[0].answer}: ${record.rows[0].note}`}</p>
-      </div>
-    </section>
-
-{/* ----------------------------------------------------- discounts --- */}
-    <section class="ch flip" id="discounts">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{disc.name}</span>
-        <h2>{disc.heading}</h2>
-        <p>{disc.body}</p>
-      </div>
-      <div class="stage" data-fill>
-        <div class="sh"><span>{disc.rows_label}</span><span>{p.label}</span></div>
-        <div class="bars2">
-          {disc.bars.map((b) => (
-            <div class="b2">
-              <span>{b.name}</span><b>{b.figure}</b>
-              <span class="trk"><i class={b.kind === 'gap' ? 'cost' : undefined} style={`width:${b.width}%`}></i></span>
-            </div>
-          ))}
-        </div>
-        <p class="stage-foot" style="margin-bottom:6px">{disc.open_hint}</p>
-        <div data-rows="many">
-          {disc.rows.map((r, i) => (
-            <>
-              <button class={i === 0 ? 'row hot' : 'row'} type="button"><span>{r.name}</span><span>{r.figure}</span></button>
-              <div class="det"><div><p class="tip">{r.note}</p></div></div>
-            </>
-          ))}
-        </div>
-        {/* The hand changes are the part's finding. The Monday discount is
-            the second thing it has to say about discounts this week, not a
-            replacement for the first. */}
-        {disc.second && (
-          <p class="tip" style="margin:18px 0 0"><small>{disc.second_label}</small>{`${disc.second} ${disc.second_try}`}</p>
-        )}
-      </div>
-    </section>
-
-    {/* --------------------------------------------------------- costs --- */}
-    <section class="ch" id="costs">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{costs.name}</span>
-        <h2>{costs.heading}</h2>
-        <p>{costs.body}</p>
-        {/* Real, and outside every illustrative frame on this page. */}
-      </div>
-      <div class="stage" data-fill>
-        <div class="sh"><span>{costs.count_label}</span><span>{p.label}</span></div>
-        <div class="bars2">
-          {costs.flags.slice(0, 2).map((f, i) => (
-            <div class="b2">
-              <span>{`${f.name}, was ${f.was}`}</span><b>{f.now}</b>
-              <span class="trk"><i class={i === 0 ? 'cost' : undefined} style={`width:${i === 0 ? 86 : 64}%`}></i></span>
-            </div>
-          ))}
-        </div>
-        <p class="tip" style="margin:20px 0 0"><small>{home.app.why_label}</small>{costs.flags[0].note}</p>
-        {/* What to do about it. A price rise is a fact about an invoice; what
-            goes in the pan is the kitchen's call, so the suggestion is about
-            what the dish is sold with and never about the recipe. */}
-        {costs.lead_try && (
-          <p class="tip" style="margin:12px 0 0"><small>{home.app.try}</small>{costs.lead_try}</p>
-        )}
-        <div class="acts" id="costActs">
-          <button class="sb go" type="button" data-cost="flag">{costs.confirm}</button>
-          <button class="sb" type="button" data-cost="dismiss">{costs.dismiss}</button>
-        </div>
-        <p class="stage-foot" id="costMsg" data-flagged={`${costs.confirmed}. It will be on the Monday list.`}
-           data-dismissed={`${costs.dismissed}. Alfredo will not raise it again unless costs move.`}>{costs.foot_idle}</p>
-      </div>
-    </section>
-
-    {/* -------------------------------------------------------- guests --- */}
-    <section class="ch flip" id="guests">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{guests.name}</span>
-        <h2>{guests.heading}</h2>
-        <p>{guests.body}</p>
-      </div>
-      <div class="stage" data-fill>
-        <div class="sh"><span>{guests.quiet_name}</span><span>{p.label}</span></div>
-        <div class="kp">
-          {guests.tiles.map((t) => <div><small>{t.name}</small><b>{t.figure}</b><small>{t.note}</small></div>)}
-        </div>
-        <div class="bars2">
-          <div class="b2">
-            <span>{guests.quiet_name}</span><b>{guests.quiet_figure}</b>
-            <span class="trk"><i class="cost" style="width:34%"></i></span>
-          </div>
-        </div>
-        <p class="tip" style="margin:18px 0 0"><small>{guests.quiet_name}</small>{guests.quiet_note}</p>
-        {guests.second && (
-          <p class="tip" style="margin:12px 0 0"><small>{guests.second_label}</small>{`${guests.second} ${guests.second_try}`}</p>
-        )}
-        <p class="stage-foot">{guests.who_note}</p>
-      </div>
-    </section>
-
-    {/* ---------------------------------------------------------- reviews --
-        #intel used to land here, back when this part was Reviews and
-        places nearby. What is happening outside the four walls is its
-        own part now, so the alias went with it. */}
-    <section class="ch" id="reviews">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{reviews.name}</span>
-        <h2>{reviews.heading}</h2>
-        <p>{reviews.body}</p>
-      </div>
-      <div class="stage">
-        <div class="seg" id="rvSeg" role="group" aria-label={reviews.switch_label}>
-          <button type="button" data-side="you" aria-pressed="true">{reviews.you_label}</button>
-          <button type="button" data-side="near" aria-pressed="false">{reviews.near_label}</button>
-        </div>
-        {/* The two sets are stacked in one grid cell and crossfaded, so the
-            toggle changes the chips themselves rather than one word under an
-            unchanged set, and nothing below them moves when it is pressed.
-            The set that is off ends at visibility: hidden, not opacity 0, so
-            it is out of the page for a reader, for a screen reader and for
-            every check that walks the document. */}
-        <div class="chipstack">
-          <div class="chipset is-on" data-chips="you">
-            {(reviews.themes_you ?? reviews.pairs.flatMap((pr) => pr.themes_you)).map((t) => <span class="chip g">{t}</span>)}
-          </div>
-          <div class="chipset" data-chips="near" aria-hidden="true">
-            {(reviews.themes_near ?? reviews.pairs.flatMap((pr) => pr.themes_near)).map((t) => <span class="chip r">{t}</span>)}
-          </div>
-        </div>
-        {/* The ratings read "4.8 out of 5" with no window on them, so a
-            reader could not tell whether that was this month or ever.
-            product.yaml defines none and this site does not invent one,
-            so the themes carry the part. */}
-        <div class="saystack">
-          <p class="vs is-on" data-says="you">{reviews.says_you ?? `${reviews.themes_label}, ${reviews.you_label.toLowerCase()}.`}</p>
-          <p class="vs" data-says="near" aria-hidden="true">{reviews.says_near ?? `${reviews.themes_label}, ${reviews.near_label.toLowerCase()}.`}</p>
-        </div>
-        {reviews.finding && <p class="t-body measure" style="margin-top:16px">{reviews.finding}</p>}
-        <p class="tip" style="margin:18px 0 0"><small>{reviews.try_label ?? home.app.try}</small>{reviews.try}</p>
-        <p class="stage-foot">{p.label}</p>
-      </div>
-    </section>
-
-    {/* ------------------------------------------------------ pairings --- */}
-    <section class="ch flip" id="pairings">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{pairs.name}</span>
-        <h2>{pairs.heading}</h2>
-        <p>{pairs.body}</p>
-      </div>
-      <div class="stage">
-        <div class="sh"><span>{pairs.rate_label}</span><span>{p.label}</span></div>
-        <div class="pair">
-          <span class="pill">{pairs.rows[0].pair.split(' and ')[0]}</span>
-          <span class="plus" aria-hidden="true">+</span>
-          <span class="pill">{pairs.rows[0].pair.split(' and ')[1]}</span>
-        </div>
-        <div class="dots" aria-hidden="true"><i></i><i></i><i class="o"></i></div>
-        <p class="t-strong measure" style="text-align:center;margin-inline:auto">{pairs.together_line}</p>
-        <p class="tip" style="margin:18px 0 0"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
-      </div>
-    </section>
-
-    {/* ---------------------------------------------------------- menu --- */}
-    <section class="ch" id="menu">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{menu.name}</span>
-        <h2>{menu.heading}</h2>
-        <p>{menu.body}</p>
-      </div>
-      <div class="stage">
-        <div class="sh"><span>{menu.name}</span><span>{p.label}</span></div>
-        {/* "Menu score 68" and "$17.50 together" were two figures with
-            nothing in product.yaml saying what they measure or cover.
-            A number a reader cannot interpret is not information. */}
-        <p class="t-strong">{menu.score_note}</p>
-        {menu.finding && <p class="t-body measure" style="margin-top:10px">{menu.finding}</p>}
-        <div id="mn">
-          {menu.rows.map((r, i) => (
-            <button class="mi" type="button" aria-pressed={i < 2 ? 'true' : 'false'}>
-              <span>{`${r.name}, ${r.price}`}</span>
-              <span class={i < 2 ? 'tag f' : 'tag'} data-on={menu.featured_state} data-off={menu.demoted_state}>
-                {i < 2 ? menu.featured_state : menu.demoted_state}
-              </span>
-            </button>
-          ))}
-        </div>
-        {menu.try && <p class="tip" style="margin:16px 0 0"><small>{home.app.try}</small>{menu.try}</p>}
-        <div class="acts"><button class="sb go" type="button" id="mnOk">{menu.approve}</button></div>
-        <p class="stage-foot" id="mnMsg" data-dirty="Not saved yet. Approve when it looks right."
-           data-approved={menu.approved}>{`${menu.feature} or ${menu.demote.toLowerCase()}, then approve.`}</p>
-      </div>
-    </section>
-
-
-    {/* ----------------------------------------------------------- ask --- */}
-    <section class="ch" id="ask">
-      <span id="chat" class="sr-only" aria-hidden="true"></span>
-      <div class="txt">
-        <span class="eyebrow"><i></i>{p.ask.eyebrow}</span>
-        <h2>{p.ask.heading}</h2>
-        <p>{p.ask.body}</p>
-        <p style="margin-top:12px">{p.ask.note}</p>
-      </div>
-      <div class="stage">
-        <div class="chat" id="chat-log">
-          {/* The reply, not the part's own paragraph said again. */}
-          <p class="bub al">{p.ask.answer}</p>
-        </div>
-        <div class="qs" id="qs">
-          {asks.map((a) => (
-            <button class="sb" type="button" data-question={a.q} data-answer={a.a}>{a.q}</button>
-          ))}
-        </div>
-      </div>
+      <ul class="flist">
+        {list.items.map((it) => (
+          <li class="glass glass-solid">
+            <b class="t-strong">{it.name}</b>
+            <span class="t-small">{it.line}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="note flist-foot">{list.foot}</p>
     </section>
 
   </div></div>

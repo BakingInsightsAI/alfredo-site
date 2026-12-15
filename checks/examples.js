@@ -12,9 +12,10 @@
 
    Usage: node checks/examples.js                                        */
 const { chromium } = require('playwright');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 
 /* Where a suggestion's own title is written, and whether it is something a
    reader is being offered now or something already answered for. */
