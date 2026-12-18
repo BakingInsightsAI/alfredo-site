@@ -36,11 +36,11 @@ const p = industries.pages.find((x) => x.key === key);
     <div class="wrap phero-grid">
       <div>
         <h1>{p.heading}</h1>
-        <p class="lede" style="margin-top:14px">{p.lead}</p>
+        <p class="lede mt-para">{p.lead}</p>
       </div>
       <aside class="hero-vis">
-        <div class="glass glass-solid" style="padding:22px;border-radius:18px">
-          <h2 class="t-h3">{industries.looks_at_heading}</h2>
+        <div class="glass glass-solid pad-card">
+          <h2 class="t-h2">{industries.looks_at_heading}</h2>
           <ul class="looks">
             {p.looks_at.map((item) => <li>{item}</li>)}
           </ul>
@@ -49,11 +49,11 @@ const p = industries.pages.find((x) => x.key === key);
     </div>
   </section>
 
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band">
     <div class="wrap">
-      <div class="grid2" style="margin-top:0">
+      <div class="grid2 m-0">
         {p.examples.map((e) => (
-          <div class="ixcard glass glass-solid" style="padding:22px;border-radius:18px">
+          <div class="ixcard glass glass-solid">
             <p class="t-h3">{e.what}</p>
             {/* .tip is the product page's Try this block, and there it sits
                 inside the dark app screen, so its label is set in the
@@ -62,14 +62,14 @@ const p = industries.pages.find((x) => x.key === key);
                 of 4.5. .ixcard puts the label back on the page's own
                 muted ink, which is what every other label on a card here
                 uses. */}
-            <p class="tip" style="margin:14px 0 0"><small>{industries.try_label}</small>{e.do}</p>
+            <p class="tip mt-para"><small>{industries.try_label}</small>{e.do}</p>
             <p class="t-label card-label">{industries.label_illustrative}</p>
           </div>
         ))}
       </div>
 
-      <p class="t-body measure" style="margin-top:28px">{industries.closing}</p>
-      <p style="margin-top:20px"><a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a></p>
+      <p class="t-body measure mt-content">{industries.closing}</p>
+      <p class="mt-card"><a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a></p>
     </div>
   </section>
 

@@ -28,8 +28,9 @@
    to run longer are named below with a reason each, and printed on
    every run, so an exception cannot be added quietly.
 
-   With reduced motion on, every one of them must be instant. Two
-   frames of slack, because "instant" still has to be painted.
+   With reduced motion on, every one of them must be instant. Two frames
+   of slack, because "instant" still has to be painted, and two frames of
+   this sampler, not of a 60Hz screen: see the note on INSTANT.
 
        node checks/timings.js
        BASE=http://127.0.0.1:8806/alfredo-site-staging/ node checks/timings.js
@@ -38,7 +39,22 @@ const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const CEILING = 320;
-const INSTANT = 34;          // two frames at 60Hz
+/* Two frames of slack, as the comment above says, and the frames are the
+   sampler's. This was 34, which is two frames at 60Hz, and the note on
+   SLACK below already says why that is the wrong clock: headless Chromium
+   here paints at about 30 frames a second, so a change that is genuinely
+   instant is still first seen one sample later, 33 to 50ms on.
+
+   It showed. Measured over four runs on an idle machine, the ten instant
+   interactions read 0, 0, 0, 0, 0, 16, 16, 16, 17 and, at 1440, the press
+   of a button: 38, 39, 43, 48. Nine of them nowhere near the line and one
+   sitting on it, failing about half the time and passing the other half,
+   which is a gate nobody can read. It is two frames of the sampler now.
+
+   It still catches what it is for: the shortest thing this site animates
+   is the press at 100ms, which fails this by half as much again, and with
+   the reduced motion rule removed the press measures 101ms against 67. */
+const INSTANT = 67;          // two frames of a 30fps sampler
 /* One frame of slack against the ceiling, and only against the ceiling.
    The sampler can only see a change on a frame boundary, and headless
    Chromium here paints at about 30 frames a second, not 60: the gaps

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Alfredo site from src/templates into the repository root.
+"""Write the machine files the Astro build does not: robots, sitemap, llms.
 
 GitHub Pages serves the rendered files at the root, so the output is committed
 alongside the templates. .github/workflows/build-check.yml re-runs this with
@@ -27,14 +27,8 @@ try:
     import yaml
 except ImportError:
     sys.exit("pyyaml is required: pip install pyyaml")
-try:
-    from jinja2 import Environment, FileSystemLoader, StrictUndefined
-except ImportError:
-    sys.exit("jinja2 is required: pip install jinja2")
-
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
-TEMPLATES = SRC / "templates"
 DATA = SRC / "data"
 
 
@@ -443,6 +437,11 @@ def llms_txt(data):
         "Alfredo connects to the POS system you already use, with no new hardware and",
         "no staff training.",
         "",
+        # v32. Where Alfredo runs today, read from the same string the
+        # pricing page and About print, so the claim has one wording and
+        # this file cannot drift from the pages.
+        pricing["proof"],
+        "",
         "Customer data is private to each business. It is never sold, never shared, and",
         "never used to train AI models. Access is limited to the customer's own team and",
         "the Alfredo staff who run and support the account.",
@@ -499,20 +498,14 @@ def llms_txt(data):
 # --------------------------------------------------------------- the rendering
 
 def render_all(data):
-    env = Environment(
-        loader=FileSystemLoader(str(TEMPLATES)),
-        undefined=StrictUndefined,
-        keep_trailing_newline=True,
-        trim_blocks=False,
-        lstrip_blocks=False,
-    )
     site = data["site"]
     rendered = {}
-    # The pages are Astro's now; this writes what Astro does not. The machine
+    # The pages are Astro's; this writes what Astro does not. The machine
     # files come from the same YAML the pages do, so they cannot drift from
-    # them. The jinja templates stay because the per page structured data is
-    # still built through blocks_for, and tools/export.py hands that to the
-    # Astro build.
+    # them. v34: the jinja templates under src/templates are gone. They had
+    # been dead since the Astro build took the pages over, the environment
+    # that loaded them was built and never used, and the per page structured
+    # data comes from blocks_for in this file, not from a template.
     rendered["robots.txt"] = robots_txt(site)
     rendered["sitemap.xml"] = sitemap_xml(data)
     rendered["llms.txt"] = llms_txt(data)

@@ -34,7 +34,7 @@ const reviews = Object.fromEntries(p.chapters.map((c) => [c.id, c])).reviews;
     <p class="vs is-on" data-says="you">{reviews.says_you ?? `${reviews.themes_label}, ${reviews.you_label.toLowerCase()}.`}</p>
     <p class="vs" data-says="near" aria-hidden="true">{reviews.says_near ?? `${reviews.themes_label}, ${reviews.near_label.toLowerCase()}.`}</p>
   </div>
-  {reviews.finding && <p class="t-body measure" style="margin-top:16px">{reviews.finding}</p>}
-  <p class="tip" style="margin:18px 0 0"><small>{reviews.try_label ?? home.app.try}</small>{reviews.try}</p>
-  <p class="stage-foot">{p.label}</p>
+  {reviews.finding && <p class="t-body measure mt-h-lede">{reviews.finding}</p>}
+  <p class="tip mt-card"><small>{reviews.try_label ?? home.app.try}</small>{reviews.try}</p>
+  <p class="stage-foot is-label">{p.label}</p>
 </div>

@@ -1,8 +1,8 @@
 name: build check
 
-# The site is rendered from src/templates by build.py and the output is
-# committed so GitHub Pages can serve it directly. This job fails if the two
-# have drifted apart, which is what used to let a nav edit miss a page.
+# The pages are built by Astro (see checks/rootbuild.sh). build.py writes
+# robots.txt, sitemap.xml and llms.txt from the same YAML the pages read, and
+# commits them. This job fails if those three have drifted from the data.
 
 on:
   push:

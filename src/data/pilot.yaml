@@ -27,11 +27,11 @@ where_eyebrow: "Where we are"
 where_heading: "Early, and honest about it."
 # three plain statements, which is why they carry no titles
 where:
-  - "Live across every il forno location since October 2026. Tested with a brewpub."
+  - "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub."
   - "Patent pending with the USPTO."
   - "Now taking on a small number of partners, and we work with each of them directly."
 
-form_heading: "Request a demo"
+form_heading: "Request a call"
 form_lede: "Tell us a little about your place."
 # the price in this line is read from the pricing data
 form_pos_note: "Choose your system. We will confirm your setup on the demo call."
@@ -75,7 +75,8 @@ places:
     - stem: "bakery"
       label: "Cafes and bakeries"
       alt: "A baker shaping dough on a floured bench beside racks of bread."
-  # Five tiles for five kinds of place. There is no food truck picture in
-  # the repository and we do not invent one, so that tile carries its
-  # name and nothing else rather than borrowing somebody else's room.
-  trucks: "Food trucks"
+    # v33. There is a truck picture now, so the fifth tile is a
+    # photograph like the other four rather than a drawing among them.
+    - stem: "food-truck"
+      label: "Food trucks"
+      alt: "A food truck at dusk with its serving hatch open and lit."

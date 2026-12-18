@@ -25,7 +25,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
     <div class="wrap phero-grid">
       <div>
         <span class="eyebrow"><i></i>{h.eyebrow}</span>
-        <h1 style="margin-top:12px">{h.heading}</h1>
+        <h1 class="mt-h-lede">{h.heading}</h1>
         <p class="lede">{h.subline}</p>
       </div>
       {/* The four answers, which are the whole argument of this page,
@@ -36,9 +36,9 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <aside class="hero-vis">
         <div class="vis-record glass glass-solid">
           <span class="eyebrow"><i></i>{record.label_short ?? record.label}</span>
-          <p class="t-small vis-record-date" style="margin-top:12px">{record.rows[0].date}</p>
-          <p class="t-h3" style="margin-top:4px">{record.rows[0].action}</p>
-          <p class="t-strong vis-record-answer" style={`--c-ink:${INK[record.rows[0].phase]};margin-top:12px`}>{record.rows[0].answer}</p>
+          <p class="t-small vis-record-date mt-h-lede">{record.rows[0].date}</p>
+          <p class="t-h3 mt-tight">{record.rows[0].action}</p>
+          <p class="t-strong vis-record-answer mt-h-lede" style={`--c-ink:${INK[record.rows[0].phase]}`}>{record.rows[0].answer}</p>
         </div>
       </aside>
     </div>
@@ -48,7 +48,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   <section class="sec band">
     <div class="wrap">
       <span class="eyebrow"><i></i>{h.verdicts_eyebrow}</span>
-      <h2 style="margin-top:12px">{h.verdicts_heading}<span class="gradline">{h.verdicts_heading_em}</span></h2>
+      <h2 class="mt-h-lede">{h.verdicts_heading}<span class="gradline">{h.verdicts_heading_em}</span></h2>
       <div class="verdicts">
         {h.verdicts.map((v) => (
           <div class="verdict glass glass-solid" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
@@ -57,17 +57,17 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
           </div>
         ))}
       </div>
-      <p class="lede" style="margin-top:22px">{h.verdicts_close}</p>
-      <p class="note" style="margin-top:8px">{h.examples_honest}</p>
+      <p class="lede mt-card">{h.verdicts_close}</p>
+      <p class="note mt-tight">{h.examples_honest}</p>
     </div>
   </section>
 
   {/* ------------------------------------------------------ the record --- */}
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band sec-tight">
     <div class="wrap">
       <h2 class="t-h2">{record.heading}</h2>
-      <p class="lede" style="margin-top:12px">{record.intro}</p>
-      <div class="ledger glass glass-solid" style="margin-top:22px;padding:8px 18px;border-radius:18px">
+      <p class="lede mt-h-lede">{record.intro}</p>
+      <div class="ledger glass glass-solid mt-content rule-strip">
         {[...record.rows, record.extra].map((r) => (
           <>
             <div class="lrow" style={`--c:${COLOUR[r.phase]};--c-ink:${INK[r.phase]}`}>
@@ -79,27 +79,27 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
           </>
         ))}
       </div>
-      <p class="note" style="margin-top:12px">{record.label}</p>
+      <p class="note mt-h-lede is-label">{record.label}</p>
     </div>
   </section>
 
   {/* --------------------------------------------------- the 57 result --- */}
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band sec-tight">
     <div class="wrap">
       <div class="real glass glass-solid">
         <span class="eyebrow"><i></i>{h.real.label}</span>
-        <p class="figure" style="margin-top:10px">{h.real.heading}</p>
-        <p class="lede" style="margin-top:14px">{h.real.body}</p>
+        <p class="figure mt-tight">{h.real.heading}</p>
+        <p class="lede mt-para">{h.real.body}</p>
         {/* Three cards in a two column grid left a hole. Three columns. */}
-        <div class="grid3" style="margin-top:20px">
+        <div class="grid3 mt-content">
           {h.real.flags.map((f) => (
-            <div class="glass glass-solid" style="padding:16px 18px;border-radius:14px">
+            <div class="glass glass-solid pad-row">
               <b>{f.name}</b>
-              <p class="note" style="margin-top:4px">{`${f.was} to ${f.now}`}</p>
+              <p class="note mt-tight">{`${f.was} to ${f.now}`}</p>
             </div>
           ))}
         </div>
-        <p class="note" style="margin-top:16px">{h.real.note}</p>
+        <p class="note mt-h-lede">{h.real.note}</p>
       </div>
     </div>
   </section>
@@ -117,12 +117,21 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         <a class="ilf-link" href={h.ilforno_href} target="_blank" rel="noopener">
           <IlForno className="ilf-mark" />
         </a>
-        <h3 style="margin-top:14px">{h.ilforno_heading}</h3>
+        <h3 class="mt-para">{h.ilforno_heading}</h3>
         <p>{h.ilforno_body}</p>
+        {/* v32. A blockquote, so what a person said is read as quoted
+            speech rather than as the site's own sentence. The quote
+            carries its own quotation marks and is printed exactly as it
+            was given: no label on it, because this strip carries no
+            labels and the attribution under it says what it is. */}
+        <blockquote class="ilf-quote">
+          <p class="t-lead">{h.ilforno_quote}</p>
+          <footer>{h.ilforno_quote_by}</footer>
+        </blockquote>
       </div>
 
-      <h2 style="margin-top:34px">{h.promises_heading}</h2>
-      <div class="grid2" style="margin-top:28px">
+      <h2 class="mt-group">{h.promises_heading}</h2>
+      <div class="grid2 mt-content">
         {h.promises.map((p) => (
           <div class="promise glass glass-solid">
             <h3>{p.name}</h3>
@@ -130,17 +139,17 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
           </div>
         ))}
       </div>
-      <p class="note" style="margin-top:18px">{h.examples_note}</p>
+      <p class="note mt-card">{h.examples_note}</p>
       {/* Two codas to the promises, after the note that belongs to them,
           so the note is still read as a footnote to the four cards and not
           to these. Same surface and same type as a promise card, one card
           wide across the page, because each is a thing of the same kind
           rather than a new section. */}
-      <div class="promise glass glass-solid" style="margin-top:28px">
+      <div class="promise glass glass-solid mt-content">
         <h3>{h.privacy_heading}</h3>
         <p>{h.privacy}</p>
       </div>
-      <div class="promise glass glass-solid" style="margin-top:18px">
+      <div class="promise glass glass-solid mt-card">
         <h3>{h.notbot_heading}</h3>
         <p>{h.notbot}</p>
       </div>
@@ -148,20 +157,20 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   </section>
 
   {/* --------------------------------------------- the pairing story ----- */}
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band">
     <div class="wrap">
       <h2 class="t-h2">{h.quotes_heading}</h2>
-      <div class="grid2" style="margin-top:24px">
+      <div class="grid2 mt-content">
         {h.quotes.map((q) => (
-          <blockquote class="glass glass-solid" style="padding:22px;border-radius:18px;margin:0">
+          <blockquote class="glass glass-solid m-0 pad-card">
             {/* The type descends: the context is a label, the line itself is the
                 heading, and what it means and what came of it are body. It read
                 small, large, small, large before, which put the two halves of
                 the explanation at different weights for no reason. */}
             <p class="t-label">{q.intro}</p>
-            <p class="t-h3" style="margin-top:10px">{q.quote}</p>
-            <p class="t-body" style="margin-top:12px">{q.gloss}</p>
-            <p class="t-body" style="margin-top:10px">{q.close}</p>
+            {q.quote && <p class="t-h3 mt-tight">{q.quote}</p>}
+            {q.gloss && <p class="t-body mt-h-lede">{q.gloss}</p>}
+            <p class="t-body mt-tight">{q.close}</p>
             {/* Labelled per card. One blanket "Illustrative examples"
                 under both put the one real result on this site under a
                 label saying it was invented. */}
@@ -176,12 +185,12 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   {/* The origin story is About's, word for word. Told here as well it
       was the same block of text on two pages, which is what dup.js
       looks for. This points at it instead. */}
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band">
     <div class="wrap g12">
       <div class="c8">
         <h2 class="t-h2">{h.bridge_heading}</h2>
-        <p class="lede measure" style="margin-top:var(--gap-lead)">{h.bridge_teaser}</p>
-        <p style="margin-top:18px"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
+        <p class="lede measure mt-h-lede">{h.bridge_teaser}</p>
+        <p class="mt-content"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
       </div>
     </div>
   </section>
@@ -191,7 +200,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <h2>{h.cta_heading}</h2>
       <p>{h.cta_body}</p>
       <div class="cta">
-        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+        <a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a>
         <a class="btn" href="product.html">{home.app.more}</a>
       </div>
     </div>

@@ -215,6 +215,24 @@ and production subjects as they are, the four location pills, and the
 business placeholder "Your restaurant, brewery, cafe, or bakery".
 **Never send a real submission.** Test against a stubbed network.
 
+## 12b. Where the site actually comes from
+
+The pages are built by **Astro**, from `astro/src`, by
+`checks/rootbuild.sh`, which copies the result to the repository root by
+name. The root `.html` files are build output: editing one is editing a
+file the next build overwrites.
+
+The single stylesheet is **`astro/public/v15.css`**. The `v15.css` at the
+root is a copy the build writes, and `checks/css.js` reads the one in
+`astro/public`. The same holds for `v15.js`.
+
+`build.py` writes three files and nothing else: `robots.txt`,
+`sitemap.xml` and `llms.txt`, from the same YAML the pages read. v34
+deleted `src/templates`, which had been dead since Astro took the pages
+over, along with `alfredo.css`, `ember.css` and `glossy.css`, which
+nothing had loaded in a long time. `src/data` stays: it is where every
+page's words live.
+
 ## 13. How to build and what to check
 
 ```

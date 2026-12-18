@@ -8,10 +8,10 @@
    request that reaches us differently is a request we answer
    differently. */
 import V15 from '../layouts/V15.astro';
+import FoundingOffer from '../components/FoundingOffer.astro';
 import { site, pilot, pages } from '../lib/data.js';
 import { asset as A } from '../lib/shared.js';
 
-const spots = site.founding_spots_open;
 ---
 <V15 output="pilot.html">
   <Fragment slot="head">
@@ -27,10 +27,10 @@ const spots = site.founding_spots_open;
         {/* The H1 names the page. The line that used to be the H1 is the lead
             under it: it is a promise, not a title, and as a title it ran to
             four lines of display type where every other page's runs to two. */}
-        <h1 style="margin-top:12px">{pilot.h1}</h1>
-        <p class="lede" style="margin-top:var(--gap-lead)">{pilot.subhead}</p>
-        <p class="t-body measure" style="margin-top:var(--gap-lead)">{pilot.hero_line}</p>
-        <p class="lede t-h3" style="margin-top:18px;color:var(--ink)">{pilot.brand_line}</p>
+        <h1 class="mt-h-lede">{pilot.h1}</h1>
+        <p class="lede mt-h-lede">{pilot.subhead}</p>
+        <p class="t-body measure mt-h-lede">{pilot.hero_line}</p>
+        <p class="lede t-h3 mt-card story-line">{pilot.brand_line}</p>
       </div>
       {/* The steps are here and nowhere else on the page: they used to
           be in the hero and again in full below. */}
@@ -48,32 +48,28 @@ const spots = site.founding_spots_open;
   </section>
 
   {/* ------------------------------------------------ the founding offer -- */}
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band">
     <div class="wrap">
-      <div class="band-offer">
-        <span class="eyebrow"><i></i>{site.founding.label}</span>
-        <h2 class="t-h2" style="margin-top:12px">{site.founding.body}</h2>
-        <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience}`}</p>
-        <div class="spots" aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
-        </div>
-      </div>
+      {/* No terms here: the closing band at the foot of this page
+          carries the line about locations and price, and has since before
+          this panel existed. One page, one place for a sentence. */}
+      <FoundingOffer />
     </div>
   </section>
 
   {/* Getting started is in the hero, once. */}
 
   {/* ------------------------------------------------------ the form ----- */}
-  <section class="sec band" id="pilot" style="padding-top:0">
+  <section class="sec band" id="pilot">
     {/* The form takes 7 of 12 from the left edge; the 5 beside it carry
         what an owner wants to know before they fill it in, which used to
         be nowhere on the page. */}
     <div class="wrap g12">
       <div class="c12">
         <h2>{pilot.form_heading}</h2>
-        <p class="lede measure" style="margin-top:12px">{pilot.form_lede}</p>
+        <p class="lede measure mt-h-lede">{pilot.form_lede}</p>
       </div>
-      <div class="c7" style="margin-top:var(--gap-content)">
+      <div class="c8">
 
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       <form class="form glass glass-solid" action="https://api.web3forms.com/submit" method="POST" id="demoForm" novalidate>
@@ -134,10 +130,10 @@ const spots = site.founding_spots_open;
         <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
         <button type="submit" class="btn pri">{site.cta.label}</button>
         {/* What happens after they press it. */}
-        <p class="note" style="margin-top:10px">{site.cta_reply}</p>
+        <p class="note mt-tight">{site.cta_reply}</p>
       </form>
       </div>
-      <aside class="aside5 form-aside" style="margin-top:var(--gap-content)">
+      <aside class="aside4 form-aside">
         <h3 class="t-h3">{pilot.form_aside_heading}</h3>
         <ul>{pilot.form_aside.map((l) => <li>{l}</li>)}</ul>
         <p class="note">{pilot.form_data_note}</p>
@@ -147,29 +143,38 @@ const spots = site.founding_spots_open;
 
   {/* ------------------------------------------- built with the people ---- */}
   <section class="sec band">
-    <div class="wrap g12">
+    {/* v34. The two parts under the heading sit side by side. In one column
+        they ran 884px down the left 47% of the page and left the right half
+        of the section empty for the whole of that height. */}
+    <div class="wrap">
       <div class="c8">
-      <h2>{pilot.built_heading}</h2>
-      <p class="lede" style="margin-top:12px">{pilot.built_body}</p>
-      <h3 class="t-h3" style="margin-top:32px">{pilot.how_heading}</h3>
-      <p class="lede" style="margin-top:10px">{pilot.how_body}</p>
-      <p class="lede" style="margin-top:10px">{pilot.how_close}</p>
-      <h3 class="t-h3" style="margin-top:32px">{pilot.where_heading}</h3>
-      <ul class="compare" style="margin-top:14px">
-        {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
-      </ul>
+        <h2>{pilot.built_heading}</h2>
+        <p class="lede mt-h-lede">{pilot.built_body}</p>
+      </div>
+      <div class="grid2 mt-group">
+        <div>
+          <h3 class="t-h3">{pilot.how_heading}</h3>
+          <p class="lede mt-h-lede">{pilot.how_body}</p>
+          <p class="lede mt-h-lede">{pilot.how_close}</p>
+        </div>
+        <div>
+          <h3 class="t-h3">{pilot.where_heading}</h3>
+          <ul class="compare mt-para">
+            {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   {/* ------------------------------------------------------ the places ---- */}
-  <section class="sec band" style="padding-top:0">
+  <section class="sec band sec-tight">
     <div class="wrap">
       <span class="eyebrow"><i></i>{pilot.places.eyebrow}</span>
-      <h2 style="margin-top:12px">{pilot.places.heading}</h2>
+      <h2 class="mt-h-lede">{pilot.places.heading}</h2>
       <div class="places">
         {pilot.places.cards.map((c) => (
-          <figure class="place glass glass-solid" style="margin:0">
+          <figure class="place glass glass-solid m-0">
             <picture>
               <source type="image/webp" sizes="(max-width: 980px) 50vw, 25vw"
                       srcset={`${A('assets/' + c.stem + '-320.webp')} 320w, ${A('assets/' + c.stem + '-480.webp')} 480w, ${A('assets/' + c.stem + '-640.webp')} 640w`}>
@@ -178,23 +183,6 @@ const spots = site.founding_spots_open;
             <figcaption><span>{c.label}</span></figcaption>
           </figure>
         ))}
-        {/* Food trucks had one muted line under four photographed cards,
-            which read as an afterthought. There is no truck photograph
-            in assets/, so this is a card in the same frame with a
-            drawing in the site's own amber instead of a photograph. */}
-        <figure class="place place-drawn glass glass-solid" style="margin:0">
-          <div class="place-art" aria-hidden="true">
-            <svg viewBox="0 0 160 110" role="img" focusable="false">
-              <rect x="14" y="40" width="84" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="3"/>
-              <path d="M98 52h22l18 18v8H98z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M24 52h54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              <path d="M10 34h94" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="44" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="118" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
-            </svg>
-          </div>
-          <figcaption><span>{pilot.places.trucks}</span></figcaption>
-        </figure>
       </div>
     </div>
   </section>

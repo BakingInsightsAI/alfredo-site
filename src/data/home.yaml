@@ -276,8 +276,8 @@ proof:
   # v28. The line is in two halves because the partner's logo sits inside
   # it, between "every" and "location". The template puts the mark
   # between them, so the words stay here and the markup stays there.
-  claim_before: "Live across every"
-  claim_after: "location since October 2026. Tested with a brewpub."
+  claim_before: "Live across all 11"
+  claim_after: "locations since October 2026. Tested with a brewpub."
   real_label: "From a real client"
   day_one: "On day one, Alfredo found 57 ingredient cost errors."
 
@@ -297,6 +297,17 @@ price:
   link_href: "pricing.html"
 
 # --------------------------------------------------------- 05 the close
+# v34. The Il Forno strip on the home page, after the closing band.
+# One line of fact, one sentence pulled from the quote on Why trust it,
+# and a quiet way through to the page that carries the whole of it. No
+# claim here that is not already made there.
+ilforno:
+  line: "Running live at all 11 Il Forno locations since October 2026."
+  pull: "The beef alone costs more than we charge for the dish."
+  attribution: "Board member, Il Forno"
+  link: "Read why owners trust it"
+  link_href: "honesty.html"
+
 close:
   heading: "See what Alfredo finds in your numbers."
   cta: "Request a demo"

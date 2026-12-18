@@ -8,13 +8,13 @@ const p = product;
 const pairs = Object.fromEntries(p.chapters.map((c) => [c.id, c])).pairings;
 ---
 <div class="stage">
-  <div class="sh"><span>{pairs.rate_label}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{pairs.rate_label}</span><span class="is-label">{p.label}</span></div>
   <div class="pair">
     <span class="pill">{pairs.rows[0].pair.split(' and ')[0]}</span>
     <span class="plus" aria-hidden="true">+</span>
     <span class="pill">{pairs.rows[0].pair.split(' and ')[1]}</span>
   </div>
   <div class="dots" aria-hidden="true"><i></i><i></i><i class="o"></i></div>
-  <p class="t-strong measure" style="text-align:center;margin-inline:auto">{pairs.together_line}</p>
-  <p class="tip" style="margin:18px 0 0"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
+  <p class="t-strong measure center">{pairs.together_line}</p>
+  <p class="tip mt-card"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
 </div>

@@ -8,7 +8,7 @@ const p = product;
 const costs = Object.fromEntries(p.chapters.map((c) => [c.id, c])).costs;
 ---
 <div class="stage" data-fill>
-  <div class="sh"><span>{costs.count_label}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{costs.count_label}</span><span class="is-label">{p.label}</span></div>
   <div class="bars2">
     {costs.flags.slice(0, 2).map((f, i) => (
       <div class="b2">
@@ -17,12 +17,12 @@ const costs = Object.fromEntries(p.chapters.map((c) => [c.id, c])).costs;
       </div>
     ))}
   </div>
-  <p class="tip" style="margin:20px 0 0"><small>{home.app.why_label}</small>{costs.flags[0].note}</p>
+  <p class="tip mt-card"><small>{home.app.why_label}</small>{costs.flags[0].note}</p>
   {/* What to do about it. A price rise is a fact about an invoice; what
       goes in the pan is the kitchen's call, so the suggestion is about
       what the dish is sold with and never about the recipe. */}
   {costs.lead_try && (
-    <p class="tip" style="margin:12px 0 0"><small>{home.app.try}</small>{costs.lead_try}</p>
+    <p class="tip mt-h-lede"><small>{home.app.try}</small>{costs.lead_try}</p>
   )}
   <div class="acts" id="costActs">
     <button class="sb go" type="button" data-cost="flag">{costs.confirm}</button>

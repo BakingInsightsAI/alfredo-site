@@ -12,7 +12,7 @@ import { industryParts } from '../lib/shared.js';
     <div class="wrap phero-grid">
       <div>
         <span class="eyebrow"><i></i>{faq.eyebrow}</span>
-        <h1 style="margin-top:12px">{faq.heading}</h1>
+        <h1 class="mt-h-lede">{faq.heading}</h1>
         <p class="lede">{faq.lede}</p>
       </div>
       {/* Two of the questions, already open. They are on the page below
@@ -23,13 +23,13 @@ import { industryParts } from '../lib/shared.js';
           answer them, and it used to be a separate block at the end. */}
       <aside class="hero-vis">
         <div class="vis-ask glass glass-solid">
-          <h2 class="t-h3">{faq.cta_heading}</h2>
-          <p class="note" style="margin-top:10px">{faq.cta_body}</p>
-          <div class="cta" style="margin-top:16px">
+          <h2 class="t-h2">{faq.cta_heading}</h2>
+          <p class="note mt-tight">{faq.cta_body}</p>
+          <div class="cta mt-h-lede">
             <a class="btn pri" href={site.cta.href}>{site.cta.label}</a>
           </div>
-          <p class="note" style="margin-top:10px">{site.cta_reply}</p>
-          <p class="note" style="margin-top:6px"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+          <p class="note mt-hair">{site.cta_reply}</p>
+          <p class="note mt-tight"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
         </div>
       </aside>
     </div>

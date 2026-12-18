@@ -12,7 +12,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
 const verdicts = pages.honesty.verdicts;
 ---
 <div class="stage">
-  <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
+  <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span class="is-label">{record.label}</span></div>
   <div class="ans4" id="a4">
     {verdicts.map((v, i) => {
       /* The four answers are written with a full stop in pages.yaml and the

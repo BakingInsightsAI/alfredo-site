@@ -10,6 +10,7 @@
    product page, the proof line is in the hero, and pricing has its own
    page. Nothing was deleted from the YAML. */
 import V15 from '../layouts/V15.astro';
+import FoundingOffer from '../components/FoundingOffer.astro';
 import Clip from '../components/Clip.jsx';
 import { site, home, pages, industries } from '../lib/data.js';
 import { industryParts } from '../lib/shared.js';
@@ -18,7 +19,6 @@ import IlForno from '../components/IlForno.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
-const spots = site.founding_spots_open;
 /* The clip's three findings and the diagram's four are written out in
    home.yaml now rather than derived from the Action Center's cards.
    They were the cards' own "what" lines, filtered to drop any that open
@@ -48,7 +48,7 @@ const backTail = back.slice(cut + 1);
    price changes read Sales and the discounts inside it, and Discounts
    is part of a source rather than one of the five. */
 const fromList = (names) =>
-  names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+  names.length> 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
 const kindLabel = { in: v.kind_in, keep: v.kind_keep };
 ---
 <V15 output="index.html">
@@ -197,19 +197,32 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
         ))}
       </div>
 
-      <div class="offer" id="foundingOffer">
-        <div>
-          <h3>{site.founding.body}</h3>
-          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${site.founding.support}`}</p>
-          <div class="spots" aria-hidden="true">
-            {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
-          </div>
-          {/* The price is a term of the offer, not a footnote under it. */}
-          <p class="t-strong" style="margin-top:14px">{v.price_line}</p>
-        </div>
-        <div class="cta">
-          <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
-        </div>
+      {/* The price is a term of the offer, not a footnote under it. */}
+      <FoundingOffer
+        id="foundingOffer"
+        class="mt-group"
+        terms={[site.founding.support]}
+        price={v.price_line} />
+    </div>
+  </section>
+
+  {/* ---------------------------------------------------- Il Forno ------- */}
+  {/* v34. The one place on the home page where somebody other than us
+      speaks. A fact, a sentence of theirs, and the way to the page that
+      carries the whole quote and the promises around it. Nothing is
+      claimed here that Why trust it does not already say. */}
+  <section class="sec band sec-tight">
+    <div class="wrap">
+      <div class="ilf-home glass glass-solid pad-card">
+        <a class="ilf-link" href="https://www.ilfornotr.com" target="_blank" rel="noopener">
+          <IlForno className="ilf-mark" />
+        </a>
+        <p class="t-body mt-card">{home.ilforno.line}</p>
+        <blockquote class="ilf-quote">
+          <p class="t-lead">{home.ilforno.pull}</p>
+          <footer>{home.ilforno.attribution}</footer>
+        </blockquote>
+        <p class="mt-card"><a class="quiet-link" href={home.ilforno.link_href}>{home.ilforno.link}</a></p>
       </div>
     </div>
   </section>

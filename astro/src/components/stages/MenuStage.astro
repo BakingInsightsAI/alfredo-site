@@ -14,12 +14,12 @@ const menu = Object.fromEntries(p.chapters.map((c) => [c.id, c])).menu;
 const { showTry = true } = Astro.props;
 ---
 <div class="stage">
-  <div class="sh"><span>{menu.name}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{menu.name}</span><span class="is-label">{p.label}</span></div>
   {/* "Menu score 68" and "$17.50 together" were two figures with
       nothing in product.yaml saying what they measure or cover.
       A number a reader cannot interpret is not information. */}
   <p class="t-strong">{menu.score_note}</p>
-  {menu.finding && <p class="t-body measure" style="margin-top:10px">{menu.finding}</p>}
+  {menu.finding && <p class="t-body measure mt-tight">{menu.finding}</p>}
   <div id="mn">
     {menu.rows.map((r, i) => (
       <button class="mi" type="button" aria-pressed={i < 2 ? 'true' : 'false'}>
@@ -30,7 +30,7 @@ const { showTry = true } = Astro.props;
       </button>
     ))}
   </div>
-  {showTry && menu.try && <p class="tip" style="margin:16px 0 0"><small>{home.app.try}</small>{menu.try}</p>}
+  {showTry && menu.try && <p class="tip mt-h-lede"><small>{home.app.try}</small>{menu.try}</p>}
   <div class="acts"><button class="sb go" type="button" id="mnOk">{menu.approve}</button></div>
   <p class="stage-foot" id="mnMsg" data-dirty="Not saved yet. Approve when it looks right."
      data-approved={menu.approved}>{`${menu.feature} or ${menu.demote.toLowerCase()}, then approve.`}</p>

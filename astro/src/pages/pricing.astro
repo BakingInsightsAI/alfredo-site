@@ -5,9 +5,9 @@
    Every word is pages.pricing's own. */
 import V15 from '../layouts/V15.astro';
 import { site, pages, home } from '../lib/data.js';
+import FoundingOffer from '../components/FoundingOffer.astro';
 
 const pr = pages.pricing;
-const spots = site.founding_spots_open;
 ---
 <V15 output="pricing.html">
 
@@ -15,28 +15,18 @@ const spots = site.founding_spots_open;
     <div class="wrap phero-grid">
       <div>
         <span class="eyebrow"><i></i>{pr.eyebrow}</span>
-        <h1 style="margin-top:12px">{pr.heading}</h1>
+        <h1 class="mt-h-lede">{pr.heading}</h1>
         <p class="lede">{pr.lede}</p>
       </div>
       {/* The hero used to repeat the three plan cards that sit directly
           below it, which told the reader nothing twice. The founding
           offer is the one thing on this page with a deadline on it, and
           it used to be buried between the cards and the comparison. */}
-      <aside class="hero-vis band-offer" id="foundingOffer">
-        <span class="eyebrow"><i></i>{site.founding.label}</span>
-        <h2 class="t-h3" style="margin-top:10px">{site.founding.body}</h2>
-        <p class="note" style="margin-top:10px">{`${spots} of 10 ${site.founding.spots_tail}. ${pr.founding_who}`}</p>
-        <div class="spots" aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
-        </div>
-        <p class="note" style="margin-top:14px">{site.founding.support}</p>
-        {/* Sid's answer on when the year starts. Pricing only. */}
-        <p class="note" style="margin-top:8px">{site.founding.lock}</p>
-        <div class="cta" style="margin-top:18px">
-          <a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a>
-        </div>
-        <p class="note" style="margin-top:10px">{site.cta_reply}</p>
-      </aside>
+      <FoundingOffer
+        id="foundingOffer"
+        class="hero-vis"
+        who={pr.founding_who}
+        terms={[site.founding.support, site.founding.lock]} />
     </div>
   </section>
 
@@ -61,10 +51,10 @@ const spots = site.founding_spots_open;
           </div>
         ))}
       </div>
-      <p class="note" style="margin-top:20px">
+      <p class="note mt-card">
         {pr.more_lead} <a href={site.nav_cta.href}>{pr.more_link}</a> {pr.more_tail}
       </p>
-      <p class="note" style="margin-top:10px">{pr.proof}</p>
+      <p class="note mt-tight">{pr.proof}</p>
     </div>
   </section>
 
@@ -73,7 +63,7 @@ const spots = site.founding_spots_open;
   <section class="sec band">
     <div class="wrap">
       <span class="eyebrow"><i></i>{pr.compare_eyebrow}</span>
-      <h2 style="margin-top:12px">{pr.compare_heading}</h2>
+      <h2 class="mt-h-lede">{pr.compare_heading}</h2>
       {/* Five identical rows asked the reader to do the arithmetic. The
           same figures drawn to scale say it at a glance, and Alfredo's
           bar is the one in amber. */}
@@ -86,9 +76,9 @@ const spots = site.founding_spots_open;
           </div>
         ))}
       </div>
-      <p class="t-h3 compare-gold" style="margin-top:var(--gap-content)">{pr.compare_gold ?? pr.compare_gold}</p>
-      <p class="note" style="margin-top:14px">{pr.compare_consultant ?? pr.compare_rows[3]}</p>
-      <p class="note" style="margin-top:14px">{pr.compare_note}</p>
+      <p class="t-h3 compare-gold mt-content">{pr.compare_gold ?? pr.compare_gold}</p>
+      <p class="note mt-para">{pr.compare_consultant ?? pr.compare_rows[3]}</p>
+      <p class="note mt-para">{pr.compare_note}</p>
       {/* home.price.note said "Published prices, checked November 2026.",
           which compare_note above already says in full. One note, not two. */}
 
@@ -99,11 +89,11 @@ const spots = site.founding_spots_open;
   <section class="sec band">
     <div class="wrap g12">
       <div class="c12"><span class="eyebrow"><i></i>{pr.faq_eyebrow}</span>
-      <h2 style="margin-top:12px">{pr.faq_heading}</h2></div>
+      <h2 class="mt-h-lede">{pr.faq_heading}</h2></div>
       {/* On the grid, from the container's left edge. This was a
           centred 860px column, so the questions started further in
           than every other section on the page. */}
-      <div class="c8" style="margin-top:24px">
+      <div class="c8 mt-content">
         {pr.faq.map((q) => (
           <details class="qa glass glass-solid">
             <summary>{q.q}<b aria-hidden="true">+</b></summary>
@@ -119,7 +109,7 @@ const spots = site.founding_spots_open;
       <h2>{pr.cta_heading}</h2>
       <p>{pr.cta_body}</p>
       <div class="cta">
-        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+        <a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a>
         <a class="btn" href="product.html">{site.pages.find((x) => x.output === 'index.html').next.label}</a>
       </div>
     </div>

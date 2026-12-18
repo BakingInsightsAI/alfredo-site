@@ -49,7 +49,11 @@
      nothing there and the chapter strip is the only pinned bar. */
   var hdr = $('hdr');
   if (hdr && !document.body.classList.contains('pins-chapters')) {
-    var snap = function () { hdr.classList.toggle('is-stuck', window.scrollY > 20); };
+    /* v31. One pixel, not twenty. The band has to be painted as soon as
+       the page has moved at all: at a threshold of 20 the first twenty
+       pixels of scroll ran with the pill still floating and the strip
+       not yet there. */
+    var snap = function () { hdr.classList.toggle('is-stuck', window.scrollY > 1); };
     addEventListener('scroll', snap, { passive: true });
     snap();
   }
@@ -300,67 +304,6 @@
         show(i2, true);
       });
     });
-  }
-
-  /* ----------------------------------------------- the chapter strip ----
-     The strip follows the page. It never pins at the same time as the
-     header: on this page the header is not fixed at all. */
-  var chnav = $('chnav');
-  if (chnav && 'IntersectionObserver' in window) {
-    var links = all('a', chnav);
-    var parts = all('.ch');
-    /* Which part the strip points at is worked out from where the parts are,
-       every time, not accumulated as the observer reports crossings.
-       Two faults came out of accumulating it. The observer's first batch
-       arrives before the page has its final heights, so every part is stacked
-       near the top and reports as intersecting at once: the old code set the
-       strip once per entry and let the last one win, which told a reader at
-       the top of the page they were in Ask, the last part. And an id that
-       went into the set in that first batch never came out, because the
-       observer only reports changes, so at the bottom of the page the strip
-       still pointed at This week. */
-    var mark = function (id) {
-      links.forEach(function (a) {
-        var on = a.getAttribute('href') === '#' + id;
-        a.classList.toggle('on', on);
-        if (on) {
-          a.setAttribute('aria-current', 'true');
-          chnav.scrollTo({ left: a.offsetLeft - chnav.clientWidth / 2 + a.clientWidth / 2,
-                           behavior: reduced() ? 'auto' : 'smooth' });
-        } else {
-          a.removeAttribute('aria-current');
-        }
-      });
-    };
-    /* The same band the observer watches, read off the page itself. */
-    var pick = function () {
-      var top = window.innerHeight * 0.45, bottom = window.innerHeight * 0.50, i, r;
-      for (i = 0; i < parts.length; i++) {
-        r = parts[i].getBoundingClientRect();
-        if (r.bottom > top && r.top < bottom) return parts[i].id;
-      }
-      /* No part in the band: the reader is above the first one, in the hero,
-         or below the last one, in the closing band. */
-      return parts[0].getBoundingClientRect().top > window.innerHeight / 2
-        ? parts[0].id : parts[parts.length - 1].id;
-    };
-    var queued = false;
-    var update = function () {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () { queued = false; mark(pick()); });
-    };
-    var follow = new IntersectionObserver(update, { rootMargin: '-45% 0px -50% 0px' });
-    /* The observer alone is not enough. It reports crossings, and at both
-       ends of the page no part is in the band at all: jumping from the
-       bottom to the top changes nothing's intersection state, so nothing is
-       reported and the strip keeps pointing at the last part the reader was
-       in. A scroll listener, read once per frame at most, covers the ends.  */
-    window.addEventListener('scroll', update, { passive: true });
-    /* And say so before the first scroll, so the strip is never blank and
-       never points at a part the reader has not reached. */
-    if (parts.length) mark(pick());
-    parts.forEach(function (s) { follow.observe(s); });
   }
 
   /* Bars fill once, when their stage is on screen. */

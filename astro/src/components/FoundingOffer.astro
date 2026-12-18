@@ -1,0 +1,28 @@
+---
+/* v34. The founding offer, once.
+   It was written three times: a two column panel on home, an aside in the
+   pricing hero and a bare block on About, with the heading at three sizes,
+   the availability line at two and a button on two pages out of three. The
+   offer is one thing the reader is being made, so it is one component. The
+   page says where it sits and which terms apply; the shape, the sizes and
+   the button are the component's. */
+import { site } from '../lib/data.js';
+const spots = site.founding_spots_open;
+const { id, who = site.founding.audience, terms = [], price, class: cls = '' } = Astro.props;
+---
+<div class={`band-offer ${cls}`.trim()} id={id}>
+  <span class="eyebrow"><i></i>{site.founding.label}</span>
+  <h2 class="t-h2 mt-h-lede">{site.founding.body}</h2>
+  <p class="t-body mt-h-lede">{`${spots} of 10 ${site.founding.spots_tail}. ${who}`}</p>
+  <div class="spots" aria-hidden="true">
+    {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
+  </div>
+  {terms.map((t) => <p class="t-body mt-para">{t}</p>)}
+  {price && <p class="t-strong t-body mt-para">{price}</p>}
+  <div class="cta mt-card">
+    <a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a>
+  </div>
+  {/* v34. The reply promise is a sentence a reader acts on, not a legal
+       line, so it is supporting size, not the 13px label size. */}
+  <p class="t-small mt-tight muted">{site.cta_reply}</p>
+</div>

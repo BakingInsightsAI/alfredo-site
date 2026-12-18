@@ -42,7 +42,7 @@ entries:
   # answers that changed in substance are the ones Sid wrote out.
   - q: "What is Alfredo by BakingInsightsAI?"
     section: "what"
-    a: "Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across every il forno location since October 2026 and was tested with a brewpub."
+    a: "Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across all 11 Il Forno locations since October 2026 and was tested with a brewpub."
 
   - q: "Who is Alfredo for?"
     section: "what"

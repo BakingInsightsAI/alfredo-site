@@ -16,6 +16,8 @@ publicly. If we cannot trace it, you do not see it.
 Alfredo connects to the POS system you already use, with no new hardware and
 no staff training.
 
+Live across all 11 Il Forno locations since October 2026. Tested with a brewpub.
+
 Customer data is private to each business. It is never sold, never shared, and
 never used to train AI models. Access is limited to the customer's own team and
 the Alfredo staff who run and support the account.
@@ -60,4 +62,4 @@ The first 10 businesses get everything free for six months, and 9 of 10 spots ar
 ## Notes
 
 Every example on the site is labeled as an illustrative example.
-Example findings and numbers are illustrative and do not show a real business. Interface images are AI generated for illustration.
+Photographs and interface images are AI generated for illustration, and no person shown is real. Example findings and numbers are illustrative and do not show a real business.

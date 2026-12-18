@@ -43,6 +43,14 @@ mkdir -p "$W/out"
 : "${PREVIEW:=}"
 
 fail=0
+# v34. The five the suite is not allowed to run without. A suite that can
+# be whittled down to the quick checks is a suite that passes because
+# nobody asked it the hard questions, and three rounds of this project ran
+# a named subset and called it a pass. Each one ticks itself off below;
+# anything missing at the end fails the run whatever else passed.
+CORE="words qa type rhythm ai"
+RAN=""
+core_done () { case " $RAN " in *" $1 "*) ;; *) RAN="$RAN $1";; esac; }
 step () {
   local name="$1"; shift
   echo; echo "=============== $name"
@@ -54,6 +62,7 @@ step () {
   grep -qE 'BELOW THE FLOOR|FAIL|WRONG WITH THE PHONE|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING|PINNED BAR PROBLEM|WRONG WITH THE|OUTSIDE THEIR BAND|MISSING WORDS|HEADER FAULT|CONTROL\(S\) CAN BE TABBED|DECORATION CROSSES|LIST IS CUT OFF|WRONG WITH THE STYLESHEET|WERE SWALLOWED|WRONG WITH THE LOGO|HAS DRIFTED|HERO PROBLEM|WRONG WITH THE FOUR ANSWERS' "$log" && bad=1
   if [ $bad -eq 0 ]; then tail -4 "$log"
   else fail=1; echo "  FAILED. Full output in $log"; tail -25 "$log"; fi
+  core_done "$name"
 }
 # Build first, copy second, serve third, check last. The order matters and
 # used to be wrong: the trees the checks read were copied out before the
@@ -74,15 +83,20 @@ if [ -n "$PREVIEW" ]; then step astro bash "$HERE/astrobuild.sh"; fi
 # now rather than an instruction.
 step sync     bash "$HERE/sync.sh"
 
-bash "$HERE/prodshape.sh" >/dev/null   # the production shaped copy the last checks measure
+# v34. These three were run bare, with their output sent to /dev/null and
+# their exit codes unread: if prodshape failed to build the production
+# shaped tree, or serve failed to bind a port, the checks that read them
+# measured whatever was there from the run before, or nothing, and said so
+# in words nobody saw. They are steps now, like everything else.
+step prodshape bash "$HERE/prodshape.sh"   # the production shaped copy the last checks measure
 # prodshape rebuilds that tree from scratch, which takes the light copy
 # of it with it. So the copy is made here, after, rather than by whoever
 # called this: the speed gate reads it two steps later.
 # A pass that asks for a theme gets a copy of the tree with that theme
 # forced on. The first pass asks for none and reads the build as served,
 # which since v26 is light.
-if [ -n "$THEME" ]; then bash "$HERE/themecopy.sh" "$THEME" >/dev/null; fi
-bash "$HERE/serve.sh" >/dev/null
+if [ -n "$THEME" ]; then step themecopy bash "$HERE/themecopy.sh" "$THEME"; fi
+step serve    bash "$HERE/serve.sh"
 step words    env BASE="$BASE" node "$HERE/words.js"        # every copy rule, on every page
 step visible  env BASE="$BASE" node "$HERE/visible.js" --shots   # nothing with text left at opacity 0
 step fold     env BASE="$BASE" node "$HERE/fold.js"          # the 700px phone first screen
@@ -126,6 +140,7 @@ step css      env BASE="$BASE" node "$HERE/css.js"          # the stylesheet par
 step heroline env BASE="$BASE" node "$HERE/heroline.js"     # nothing decorative drawn across any words
 step clipfit  env BASE="$BASE" node "$HERE/clipfit.js"      # the final list fits inside the screen
 step logo     env BASE="$BASE" node "$HERE/logo.js"         # the logo on the page is the file in the repository
+step fonts    env BASE="$BASE" node "$HERE/fontmatch.js"    # the stand in face takes the same room as the brand face
 step heroes   env BASE="$BASE" node "$HERE/heroes.js"       # no hero is half empty, none has a trench under it
 step answers  env BASE="$BASE" node "$HERE/answers.js"      # every verdict draws its dot and its own colour
 step charts   env BASE="$BASE" node "$HERE/charts.js"       # every chart that fills is really drawn, scripted or not
@@ -148,6 +163,7 @@ step indlinks-wk env ENGINE=webkit BASE="$BASE" AI_TREE="$AI_TREE" node "$HERE/i
 step heroline-wk env ENGINE=webkit BASE="$BASE" node "$HERE/heroline.js"
 step clipfit-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/clipfit.js"
 step logo-wk     env ENGINE=webkit BASE="$BASE" node "$HERE/logo.js"
+step fonts-wk    env ENGINE=webkit BASE="$BASE" node "$HERE/fontmatch.js"
 step heroes-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/heroes.js"
 step answers-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/answers.js"
 step charts-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/charts.js"
@@ -156,11 +172,22 @@ step grid-wk     env ENGINE=webkit BASE="$BASE" node "$HERE/grid.js"
 step rhythm-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/rhythm.js"
 step external env BASE="$BASE" node "$HERE/external.js"     # nothing leaves this origin
 step console  env BASE="$BASE" node "$HERE/console.js"      # no errors, no hydration warnings
+# v34. parity reads any build, as its own header says, and it was inside
+# the PREVIEW block all the same. So it has not run since the Astro build
+# became the site, and it had been failing on About since v33 took a
+# string out of the YAML without anyone hearing about it.
+step parity env BASE="$BASE" node "$HERE/parity.js"       # every page still says what its YAML says
 if [ -n "$PREVIEW" ]; then
-  step parity env BASE="$BASE" node "$HERE/parity.js"       # every page still says what its YAML says
   step budget env BASE="$BASE" node "$HERE/budget.js"       # the home page's JavaScript, and no React elsewhere
   step timings env BASE="$BASE" node "$HERE/timings.js"     # what the motion actually takes, in the browser
 fi
 echo
+missing=""
+for c in $CORE; do case " $RAN " in *" $c "*) ;; *) missing="$missing $c";; esac; done
+if [ -n "$missing" ]; then
+  fail=1
+  echo "  THE CORE DID NOT RUN:$missing"
+  echo "  These five are not skippable. A run without them is not a pass."
+fi
 [ $fail -eq 0 ] && echo "  ALL CHECKS PASSED" || echo "  SOMETHING FAILED, see above"
 exit $fail

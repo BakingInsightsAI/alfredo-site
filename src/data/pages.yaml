@@ -10,8 +10,14 @@ honesty:
   # promises because it is a reason to trust the thing, which is what
   # that row of cards is for.
   ilforno_href: "https://www.ilfornotr.com"
-  ilforno_heading: "Running live at il forno."
-  ilforno_body: "Every il forno location has run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so."
+  ilforno_heading: "Running live at Il Forno."
+  # v32. Quoted speech from a real person, printed word for word with
+  # its own quotation marks. The house copy rules do not apply inside a
+  # quotation: this is what was said, not what the site says. The
+  # Turkish characters in Beğendili Tavuk are part of the dish's name.
+  ilforno_quote: "\"I had to look twice when Alfredo showed me this: one of our dishes, Beğendili Tavuk, had 700 grams of minced beef on its recipe card. The beef alone costs more than we charge for the dish. Alfredo also showed us what our guests already order together, like fries with our large mixed pizza. Now we know which recipe to check, which bundles to try first, and whether we are priced correctly.\""
+  ilforno_quote_by: "Board member, Il Forno"
+  ilforno_body: "All 11 Il Forno locations have run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so."
   promises_heading: "Our four promises"
   promises:
     - name: "No invented figures"
@@ -181,7 +187,7 @@ pricing:
   more_lead: "More than ten locations?"
   more_link: "Talk to us"
   more_tail: "and we will put together an arrangement that fits your group, with a straight number."
-  proof: "Live across every il forno location since October 2026. Tested with a brewpub."
+  proof: "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub."
   plan_details: "See what is included"
   compare_eyebrow: "For comparison"
   compare_heading: "What the same ground costs elsewhere"

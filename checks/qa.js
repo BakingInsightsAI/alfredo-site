@@ -53,9 +53,12 @@ const CONTRAST = `window.__sweep = function () {
     /* Text on a scrim over a photograph cannot be measured by walking
        ancestors: this sweep finds the section colour behind the picture and
        reports a ratio of 1, which means only that it cannot see the ground.
-       Those runs are handed to photo_contrast.js, which measures them off
+       Those runs are handed to checks/pixels.js, which measures them off
        the rendered pixels, and they are counted here so that a run can
-       never fall out of both sweeps unnoticed. */
+       never fall out of both sweeps unnoticed. The name used to be
+       photo_contrast.js, which is not a file in this repository and never
+       was: a deferral to a sweep that does not exist is the same as no
+       sweep at all. The run below asserts the file is there. */
     const onPhoto = e.closest('.hero, .invite') ||
       (document.body.classList.contains('hero-nav') && e.closest('.nav'));
     const t = [...e.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim())
@@ -119,16 +122,28 @@ const CONTRAST = `window.__sweep = function () {
           if (H < 44) small.push((e.className || e.tagName).toString().split(' ')[0] + ' ' +
             Math.round(Wd) + 'x' + Math.round(H) + ' "' + e.textContent.trim().slice(0, 18) + '"');
         });
-        const hs = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
+        const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+        const hs = heads.map(h => +h.tagName[1]);
         let skips = 0;
         for (let i = 1; i < hs.length; i++) if (hs[i] > hs[i-1] + 1) skips++;
+        /* v34. A heading with nothing in it is worse than no heading: a
+           reader moving by headings is given a stop with no name, and the
+           level still counts towards the skip rule above. Honesty had
+           three of them, from fields that were empty in the data. */
+        const emptyHeads = heads
+          .filter(h => { const cs = getComputedStyle(h); return cs.display !== 'none' && cs.visibility !== 'hidden'; })
+          .filter(h => !(h.textContent || '').trim() && !h.querySelector('img, svg'))
+          .map(h => h.tagName + '.' + String(h.className || '').split(' ')[0]);
         return { over: document.documentElement.scrollWidth - innerWidth, small,
-          h1: document.querySelectorAll('h1').length, skips, skip: !!document.querySelector('.skip'),
+          h1: document.querySelectorAll('h1').length, skips, emptyHeads, skip: !!document.querySelector('.skip'),
           /* v30: the line was reworded in v28, when a real partner's
              mark went on the site and "no business shown is real"
              stopped being true. The old pattern matched nothing and
              this failed on every page. */
-          disclosure: /Interface images are AI generated for illustration/.test(document.body.innerText) };
+          /* v33: the line says Photographs first now, so the word
+             that was capital is mid sentence and lower case. Matched
+             on the part that does not move. */
+          disclosure: /images are AI generated for illustration/.test(document.body.innerText) };
       });
       const line = String(W).padStart(4) + 'px ' + p.padEnd(13);
       ok(r.over <= 0, line + 'no horizontal overflow' + (r.over > 0 ? ' (' + r.over + 'px)' : ''));
@@ -137,6 +152,8 @@ const CONTRAST = `window.__sweep = function () {
       if (dead.length) ok(false, line + 'failed requests: ' + [...new Set(dead)].join(', '));
       if (W === 1440) {
         ok(r.h1 === 1 && r.skips === 0, '      ' + p.padEnd(13) + 'one h1, no heading skips');
+        ok(r.emptyHeads.length === 0, '      ' + p.padEnd(13) + 'no empty heading' +
+           (r.emptyHeads.length ? ': ' + r.emptyHeads.join(', ') : ''));
         ok(r.skip, '      ' + p.padEnd(13) + 'skip link present');
         ok(r.disclosure, '      ' + p.padEnd(13) + 'image disclosure present');
       }
@@ -167,7 +184,11 @@ const CONTRAST = `window.__sweep = function () {
     bad.slice(0, 8).forEach(x => console.log('          ' + x));
     console.log('    note  ' + deferred + ' further runs sit on a photograph or on a gradient whose');
     console.log('          stops this walk cannot composite. They are measured off the rendered');
-    console.log('          pixels by pixel_sweep.js, which is the only sweep that can read them.');
+    console.log('          pixels by checks/pixels.js, which is the only sweep that can read them.');
+    /* v34. A deferral is only a deferral if the thing deferred to exists.
+       This named pixel_sweep.js, which has never been a file here. */
+    ok(require('fs').existsSync(require('path').join(__dirname, 'pixels.js')),
+       'and the sweep those runs are handed to is a file in this repository');
   }
 
   /* --------------------------------------------------------- menu ------ */
